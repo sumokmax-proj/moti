@@ -123,6 +123,8 @@ Claude 와 대화하며 모은다. 후보를 원문에서 찾아 대조하고(`n
 
 `test:app` 은 Playwright 를 쓴다. 처음 한 번 `npm install` 이 필요하다(전역에 깔려 있으면 `NODE_PATH=$(npm root -g)` 로도 된다). 하나라도 실패하면 종료 코드 1.
 
+`verify:sources` 는 구텐베르크가 점검 중이면(503) 공식 미러(mirror.csclub.uwaterloo.ca, gutenberg.pglaf.org)에서 같은 책을 받는다. 오류 응답은 MISSING 이 아니라 FETCH-FAILED 로 센다.
+
 ## 배포
 
 `main` 이나 `staging` 에 푸시하면 GitHub Actions(`.github/workflows/pages.yml`)가 두 브랜치를 한 사이트로 묶어 Pages 에 올린다.
