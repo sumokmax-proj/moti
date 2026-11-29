@@ -11,7 +11,7 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 178
+// 다음 id: 188
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다.)
 //
-//  2) 공개된 정본 영역 (30개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (35개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -58,10 +58,15 @@
 //       id 168 자공      James Legge
 //       id 173 자하      James Legge
 //       id 177 공자      James Legge
+//       id 178 바뤼흐 스피노자 R. H. M. Elwes
+//       id 179 힐렐     Joseph I. Gorfinkle
+//       id 180 랍비 타르폰 Joseph I. Gorfinkle
+//       id 181 블레즈 파스칼 W. F. Trotter
+//       id 187 플라톤    Benjamin Jowett
 //
-//  3) 자체 번역 (33개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
-//     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,
-//     87,88,91,106,107,114,115,124,125,126,128,129,130,146,147,149,151,163,165,166,167,169,172. (59·114·115·129 는
+//  3) 자체 번역 (38개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
+//     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186. (59·114·115·129 는
 //     한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -72,7 +77,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~177
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -97,7 +102,13 @@
 //      171 엘리엇은 맺음말 문장의 앞부분을 발췌했다(v1.9). 174 키츠는 원문의 「--」를 「—」로,
 //      뒤 문장 머리의 대문자(Even·Proverb·Life)를 소문자로 적었다.
 //      177 은 『논어』 첫 구절로 motimoti 의 모토다. 저자당 상한을 전체의 3% 로 바꾼 뒤(v1.11)
-//      공자의 4번째로 실었다. 時 는 「때때로」(널리 알려진 풀이)로, Legge 는 「늘 꾸준히」로 읽었다.)
+//      공자의 4번째로 실었다. 時 는 「때때로」(널리 알려진 풀이)로, Legge 는 「늘 꾸준히」로 읽었다.
+//      178~ 은 2026-11 자율 작업으로 실었다(docs/quote-review-2026-11.md 에서 사람 검증 대기).
+//      178 스피노자는 끝 문장의 「Sed(그러나)」를 떼고 옮겼다(134 와 같은 방식). 179·180 은 『미쉬나』
+//      「아보트」로, 히브리어 위키문헌과 고핑클 영역(1913)을 대조했다 — 고핑클 평문의 각주 번호 「(33)」 는
+//      글자 단위로 빼고 대조했다. 181 파스칼은 위키문헌의 각주 표시 「[ 19 ]」 를 빼고 대조했다.
+//      187 은 플라톤이 기록한 소크라테스의 말이다(145 처럼 그 작품을 쓴 사람을 저자로 적는다).
+//      Jowett 영역은 문장 중간이라 첫 글자를 대문자로 올렸다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -135,7 +146,7 @@
 // 즐겨찾기 화면 맨 아래 「이 책에 대하여」(판권면)에 보인다. 편수·저자·언어·
 // 번역 경로는 앱이 QUOTES 에서 세고, 여기서는 사람이 정하는 두 가지만 둔다.
 // date 는 펴낸 날 — 수집기에서 명언을 승인하면 그날로 바뀐다(collector/server.js).
-const EDITION = { date: "2026-10-15", editor: "Max K." };
+const EDITION = { date: "2026-11-29", editor: "Max K." };
 
 const QUOTES = [
   {
@@ -3149,5 +3160,230 @@ const QUOTES = [
     circa: true,
     sourceUrl: "https://www.gutenberg.org/cache/epub/4094/pg4094.txt",
     tags: ["preparation", "passion"],
+  },
+  {
+    id: 178,
+    text: {
+      ko: "탁월한 것은 모두 드문 만큼 어렵다.",
+      en: "All things excellent are as difficult as they are rare.",
+    },
+    author: {
+      ko: "바뤼흐 스피노자",
+      en: "Baruch Spinoza",
+    },
+    translator: {
+      en: "R. H. M. Elwes",
+      enUrl: "https://www.gutenberg.org/cache/epub/3800/pg3800.txt",
+    },
+    original: "omnia præclara tam difficilia quam rara sunt.",
+    lang: "la",
+    source: {
+      ko: "『에티카』 5부 정리 42의 주석 — 책의 마지막 문장",
+      en: "*Ethics*, Part 5, Proposition 42, Scholium — the book's last sentence",
+    },
+    year: 1677,
+    sourceUrl: "https://la.wikisource.org/wiki/Ethica/Pars_quinta_-_De_potentia_intellectus_seu_de_libertate_humana",
+    tags: ["success", "perseverance"],
+  },
+  {
+    id: 179,
+    text: {
+      ko: "내가 나를 위하지 않으면 누가 나를 위하겠는가? 내가 나만을 위한다면 나는 무엇인가? 지금이 아니면 언제인가?",
+      en: "If I am not for myself, who will be for me? But if I care for myself only, what am I? And if not now, when?",
+    },
+    author: {
+      ko: "힐렐",
+      en: "Hillel",
+    },
+    translator: {
+      en: "Joseph I. Gorfinkle",
+      enUrl: "https://www.gutenberg.org/cache/epub/8547/pg8547.txt",
+    },
+    original: "אם אין אני לי, מי לי. וכשאני לעצמי, מה אני. ואם לא עכשיו, אימתי.",
+    lang: "he",
+    source: {
+      ko: "『미쉬나』 「아보트(조상들의 어록)」 1장 14절",
+      en: "*Mishnah*, Avot (Sayings of the Fathers) 1:14",
+    },
+    year: 200,
+    circa: true,
+    sourceUrl: "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%90%D7%91%D7%95%D7%AA_%D7%90",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 180,
+    text: {
+      ko: "일을 다 끝내는 것은 네 몫이 아니다. 그러나 그 일에서 손을 놓을 자유도 네게는 없다.",
+      en: "It is not thy duty to complete the work, but neither art thou free to desist from it.",
+    },
+    author: {
+      ko: "랍비 타르폰",
+      en: "Rabbi Tarfon",
+    },
+    translator: {
+      en: "Joseph I. Gorfinkle",
+      enUrl: "https://www.gutenberg.org/cache/epub/8547/pg8547.txt",
+    },
+    original: "לא עליך המלאכה לגמור, ולא אתה בן חורין ליבטל ממנה.",
+    lang: "he",
+    source: {
+      ko: "『미쉬나』 「아보트(조상들의 어록)」 2장 16절(고핑클 판 2장 21절)",
+      en: "*Mishnah*, Avot (Sayings of the Fathers) 2:16 (2:21 in Gorfinkle)",
+    },
+    year: 200,
+    circa: true,
+    sourceUrl: "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%90%D7%91%D7%95%D7%AA_%D7%91",
+    tags: ["perseverance", "meaning"],
+  },
+  {
+    id: 181,
+    text: {
+      ko: "인간은 자연에서 가장 약한 한 줄기 갈대일 뿐이다. 그러나 생각하는 갈대다.",
+      en: "Man is but a reed, the most feeble thing in nature; but he is a thinking reed.",
+    },
+    author: {
+      ko: "블레즈 파스칼",
+      en: "Blaise Pascal",
+    },
+    translator: {
+      en: "W. F. Trotter",
+      enUrl: "https://www.gutenberg.org/cache/epub/18269/pg18269.txt",
+    },
+    original: "L’homme n’est qu’un roseau, le plus faible de la nature ; mais c’est un roseau pensant.",
+    lang: "fr",
+    source: {
+      ko: "『팡세』 347(브룅슈비크 판)",
+      en: "*Pensées*, no. 347 (Brunschvicg)",
+    },
+    year: 1670,
+    sourceUrl: "https://fr.wikisource.org/wiki/Pens%C3%A9es_(Pascal,_%C3%A9d._Brunschvicg)/Pens%C3%A9es/Section_VI",
+    tags: ["meaning", "hope"],
+  },
+  {
+    id: 182,
+    text: {
+      ko: "삶이 그대를 속일지라도 슬퍼하거나 노여워하지 마라! 우울한 날에는 마음을 가라앉혀라. 믿어라, 기쁨의 날이 오리니.",
+      en: "If life deceives you, do not grieve, do not be angry! On the day of gloom, be calm: the day of joy, believe it, will come.",
+    },
+    author: {
+      ko: "알렉산드르 푸시킨",
+      en: "Alexander Pushkin",
+    },
+    original: "Если жизнь тебя обманет, / Не печалься, не сердись! / В день уныния смирись: / День веселья, верь, настанет.",
+    lang: "ru",
+    source: {
+      ko: "「삶이 그대를 속일지라도」(1825) 1연",
+      en: "\"If Life Deceives You\" (1825), first stanza",
+    },
+    year: 1825,
+    sourceUrl: "https://ru.wikisource.org/wiki/%D0%95%D1%81%D0%BB%D0%B8_%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C_%D1%82%D0%B5%D0%B1%D1%8F_%D0%BE%D0%B1%D0%BC%D0%B0%D0%BD%D0%B5%D1%82_(%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD)",
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 183,
+    text: {
+      ko: "늙은 천리마는 마구간에 엎드려 있어도 뜻은 천 리에 있고, 뜻 높은 사람은 늘그막에도 장한 마음이 그치지 않는다.",
+      en: "An old steed lies in its stable, but its will is a thousand li away; a man of spirit in his late years has an ardent heart that never ceases.",
+    },
+    author: {
+      ko: "조조",
+      en: "Cao Cao",
+    },
+    original: "老驥伏櫪，志在千里；烈士暮年，壯心不已。",
+    lang: "lzh",
+    source: {
+      ko: "「보출하문행」 중 「귀수수(거북이 오래 산다 해도)」",
+      en: "\"Though the Tortoise Lives Long,\" from \"Walking Out of the Xia Gate\"",
+    },
+    year: 207,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/zh-hant/%E9%BE%9C%E9%9B%96%E5%A3%BD",
+    tags: ["passion", "challenge"],
+  },
+  {
+    id: 184,
+    text: {
+      ko: "물이 두텁게 쌓이지 않으면 큰 배를 띄울 힘이 없다.",
+      en: "If water is not heaped up deep, it lacks the strength to bear a great boat.",
+    },
+    author: {
+      ko: "장자",
+      en: "Zhuangzi",
+    },
+    original: "水之積也不厚，則負大舟也無力。",
+    lang: "lzh",
+    source: {
+      ko: "『장자』 소요유편",
+      en: "*Zhuangzi*, \"Free and Easy Wandering\" (Xiaoyao You)",
+    },
+    year: -300,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/zh-hant/%E8%8E%8A%E5%AD%90/%E9%80%8D%E9%81%99%E9%81%8A",
+    tags: ["preparation", "perseverance"],
+  },
+  {
+    id: 185,
+    text: {
+      ko: "산 겹치고 물 굽이쳐 길이 없는가 했더니, 버들 짙고 꽃 환한 곳에 또 한 마을이 있구나.",
+      en: "Hills upon hills, streams winding on — I doubted there was a road; then, dark willows and bright flowers, and another village.",
+    },
+    author: {
+      ko: "육유",
+      en: "Lu You",
+    },
+    original: "山重水複疑無路，柳暗花明又一村。",
+    lang: "lzh",
+    source: {
+      ko: "「유산서촌(산서 마을에 노닐다)」",
+      en: "\"Visiting the Villages West of the Hills\"",
+    },
+    year: 1167,
+    sourceUrl: "https://zh.wikisource.org/zh-hant/%E9%81%8A%E5%B1%B1%E8%A5%BF%E6%9D%91",
+    tags: ["hope", "despair"],
+  },
+  {
+    id: 186,
+    text: {
+      ko: "아담의 자손은 서로의 지체이니, 창조될 때 한 근원에서 나왔기 때문이다. 세월이 한 지체를 아프게 하면 다른 지체도 편히 있지 못한다.",
+      en: "The children of Adam are limbs of one another, for in creation they are of one essence. When the world brings pain to one limb, the other limbs have no rest.",
+    },
+    author: {
+      ko: "사디",
+      en: "Saadi",
+    },
+    original: "بنی آدم اعضایِ یکدیگرند / که در آفرینش ز یک گوهرند / چو عضوی به درد آورد روزگار / دگر عضوها را نماند قرار",
+    lang: "fa",
+    source: {
+      ko: "『굴리스탄(장미 정원)』 1장 「왕들의 품행에 대하여」 열 번째 이야기",
+      en: "*Gulistan*, ch. 1, \"On the Manners of Kings,\" story 10",
+    },
+    year: 1258,
+    sourceUrl: "https://ganjoor.net/saadi/golestan/gbab1/sh10",
+    tags: ["meaning"],
+  },
+  {
+    id: 187,
+    text: {
+      ko: "검토하지 않는 삶은 사람이 살 만한 삶이 아니다.",
+      en: "The unexamined life is not worth living.",
+    },
+    author: {
+      ko: "플라톤",
+      en: "Plato",
+    },
+    translator: {
+      en: "Benjamin Jowett",
+      enUrl: "https://www.gutenberg.org/cache/epub/1656/pg1656.txt",
+    },
+    original: "ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ",
+    lang: "grc",
+    source: {
+      ko: "『소크라테스의 변론』 38a, 소크라테스의 말",
+      en: "*Apology* 38a, spoken by Socrates",
+    },
+    year: -390,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0169%3Atext%3DApol.%3Asection%3D38a",
+    tags: ["meaning", "challenge"],
   },
 ];

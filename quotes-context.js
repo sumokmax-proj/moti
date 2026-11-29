@@ -570,4 +570,44 @@ const QUOTES_CONTEXT = {
     ko: "『논어』는 공자가 세상을 떠난 뒤 제자들이 스승의 말을 모아 엮은 책이고, 이 문장은 그 맨 첫 줄이다. 바로 뒤에 「벗이 먼 곳에서 찾아오면 또한 즐겁지 아니한가」가 이어지니, 배움과 벗과 기쁨이 한자리에 놓인 셈이다. 주희는 익힐 습(習)을 어린 새가 날기 위해 날갯짓을 거듭하는 모습으로 풀었다. 한 번 읽고 끝내지 말고, 날갯짓하듯 다시 펼쳐 보자.",
     en: "The *Analects* were gathered by Confucius's students after his death, and this is their very first line. Right after it comes \"Is it not delightful to have friends coming from distant quarters?\" — learning, friendship and joy, set side by side. Zhu Xi read the character for practice, 習, as a young bird beating its wings again and again before it can fly. Don't read it once and stop; come back to it, the way a bird tries its wings.",
   },
+  178: {
+    ko: "『에티카』의 맨 마지막 문장이다. 스피노자는 이 책을 기하학책처럼 정의와 정리와 증명으로 쌓아 올려, 감정에 끌려다니는 예속에서 정신의 자유로 가는 길을 그렸다. 바로 앞에서 그는 털어놓는다. 「내가 보인 길이 몹시 험해 보여도 찾을 수는 있다. 이렇게 드물게 발견되니 험할 수밖에 없다.」 이 책은 그가 세상을 떠난 1677년에 유고집으로 나왔다.",
+    en: "This is the very last sentence of the *Ethics*. Spinoza built the book like a geometry text — definitions, propositions, proofs — to map a way out of bondage to the passions and into freedom of mind. Just before it he admits: \"If the way which I have pointed out as leading to this result seems exceedingly hard, it may nevertheless be discovered. Needs must it be hard, since it is so seldom found.\" The book appeared among his posthumous works in 1677, the year he died.",
+  },
+  179: {
+    ko: "「아보트」는 랍비들의 짧은 가르침을 스승에서 제자로 이어진 차례대로 모은 『미쉬나』의 한 편이다. 힐렐은 기원전 1세기 말 예루살렘의 이름난 스승으로, 조금 앞에서는 「평화를 사랑하고 평화를 좇으라」고 가르친다. 세 물음은 나를 지키는 일, 남을 향하는 일, 미루지 않는 일을 한 호흡에 묶는다. 그의 말은 200년쯤 입으로 전해지다 『미쉬나』에 글로 정리되었다.",
+    en: "Avot is the tractate of the *Mishnah* that gathers the rabbis' short teachings in the order they passed from teacher to student. Hillel was a famed teacher in Jerusalem in the late first century BCE; a few lines earlier he says, \"Love peace and pursue peace.\" These three questions bind together looking after yourself, turning toward others and not putting things off. His words were handed down by mouth for about two centuries before the *Mishnah* set them in writing.",
+  },
+  180: {
+    ko: "랍비 타르폰은 예루살렘 성전이 무너지던 1세기 후반을 산 스승이다. 「아보트」에서 이 말 바로 앞에 그의 다른 말이 있다. 「날은 짧고 일은 많은데, 일꾼들은 게으르고, 품삯은 크며, 집주인은 재촉한다.」 한 사람이 끝낼 수 없을 만큼 큰 일 앞에서, 그는 다 끝내라고 하지 않는다. 다만 손을 놓지는 말라고 한다.",
+    en: "Rabbi Tarfon was a teacher of the late first century, the time when the Temple in Jerusalem was destroyed. In Avot this saying comes right after another of his: \"The day is short, the task is great, the laborers are sluggish, the reward is much, and the Master of the house is urgent.\" Facing work too large for any one life, he does not ask you to finish it. He only asks you not to let go of it.",
+  },
+  181: {
+    ko: "파스칼은 그리스도교를 변호하는 책을 쓰려고 떠오르는 생각을 쪽지에 적어 두었지만, 서른아홉에 세상을 떠나 책을 끝내지 못했다. 남은 쪽지를 엮은 것이 『팡세(생각들)』다. 이 문장 뒤에는 이렇게 이어진다. 「우주가 그를 짓눌러도 인간은 자기를 죽이는 것보다 더 고귀하다. 자기가 죽는다는 것을 알기 때문이다.」 그리고 맺는다. 「그러니 잘 생각하도록 힘쓰자.」",
+    en: "Pascal jotted his thoughts on slips of paper for a book defending Christianity, but he died at thirty-nine before he could write it. The slips he left became the *Pensées* — \"thoughts.\" The passage goes on: \"if the universe were to crush him, man would still be more noble than that which killed him, because he knows that he dies.\" And it ends: \"Let us endeavour, then, to think well.\"",
+  },
+  182: {
+    ko: "1825년, 푸시킨은 황제의 눈 밖에 나 미하일롭스코예 영지에 유배되어 있었다. 이 시는 이웃 영지에 살던 열다섯 살 소녀 예브프락시야 불프의 앨범에 적어 준 여덟 줄이다. 둘째 연은 이렇게 이어진다. 「마음은 미래에 산다. 지금은 우울하다. 모든 것은 순간이고, 모든 것은 지나간다. 지나간 것은 그리워지리라.」 그해 잡지에 실렸다.",
+    en: "In 1825 Pushkin, out of favour with the tsar, was living in exile on the estate of Mikhailovskoye. He wrote these eight lines in the album of Evpraksia Wulf, a fifteen-year-old girl on the neighbouring estate. The second stanza runs: \"The heart lives in the future; the present is gloomy. Everything is fleeting, everything will pass; what passes will become dear.\" It was printed in a magazine that same year.",
+  },
+  183: {
+    ko: "조조가 북쪽 오환을 치고 돌아오던 207년 무렵 지은 악부 「보출하문행」의 마지막 노래다. 그는 이미 쉰을 넘긴 나이였다. 시는 「신령한 거북이 오래 산다 해도 끝날 때가 있다」로 시작한다. 목숨에 끝이 있음을 먼저 받아들이고 나서, 그래도 뜻은 멈추지 않는다고 노래한다. 그리고 덧붙인다. 「목숨이 길고 짧은 것은 하늘에만 달린 것이 아니다.」",
+    en: "This is the last song of Cao Cao's \"Walking Out of the Xia Gate,\" written around 207 as he returned from a campaign against the Wuhuan in the north. He was past fifty. The poem opens: \"Though the divine tortoise lives long, its time too has an end.\" He accepts that life is finite first, and only then sings that the will does not stop. Then he adds: \"Whether our span is long or short does not rest with Heaven alone.\"",
+  },
+  184: {
+    ko: "『장자』의 첫 편은 등 길이가 몇천 리인지 모를 큰 새 붕(鵬)의 이야기로 시작한다. 붕은 구만 리를 솟구쳐 남쪽 바다로 날아간다. 장자는 이 문장에 이어 말한다. 「잔의 물을 마루의 움푹한 데 부으면 겨자씨는 배가 되지만, 잔을 얹으면 바닥에 붙는다. 물은 얕고 배는 크기 때문이다.」 바람도 그렇게 두텁게 쌓여야 큰 날개를 띄운다는 것이다.",
+    en: "The *Zhuangzi* opens with Peng, a bird whose back stretches who knows how many thousand li, rising ninety thousand li to fly to the southern sea. Right after this line Zhuangzi goes on: \"Pour a cup of water into a hollow in the floor and a mustard seed will float as a boat; set the cup there and it sticks fast — the water is shallow and the boat is large.\" Wind, too, must be heaped up deep before it can carry great wings.",
+  },
+  185: {
+    ko: "1166년, 육유는 금나라와 맞서 싸우자고 주장하다 벼슬에서 쫓겨나 고향 산음(지금의 사오싱)으로 돌아왔다. 이듬해 봄 이웃 마을들을 거닐다 지은 시가 이것이다. 농가에서 탁한 섣달 술과 풍년의 닭과 돼지로 손님을 붙잡는 장면 다음에 이 두 줄이 놓인다. 길이 끊긴 듯한 자리에서 마을을 만난 것이다. 그는 여든다섯까지 살며 시를 만 편 가까이 남겼다.",
+    en: "In 1166 Lu You was dismissed from office for urging war against the Jin and went home to Shanyin, today's Shaoxing. The next spring he wrote this poem while wandering the nearby villages. Just before these two lines, farmers press their guest to stay with cloudy year-end wine and the chickens and pork of a good harvest. Where the road seemed to end, he found a village. He lived to eighty-five and left close to ten thousand poems.",
+  },
+  186: {
+    ko: "『굴리스탄』은 사디가 1258년에 산문과 시를 엮어 지은 이야기책이다. 이 시는 다마스쿠스의 대모스크에서 생긴 일로 나온다. 사디가 세례 요한(야히야)의 무덤 곁에 머물 때, 백성에게 가혹하다는 아랍의 한 왕이 찾아와 강한 적이 두렵다며 기도를 부탁한다. 사디는 약한 백성에게 자비를 베풀어야 강한 적에게 시달리지 않는다고 답하고 이 시를 읊는다.",
+    en: "Saadi finished the *Gulistan*, a book of tales in prose and verse, in 1258. These lines belong to a story set in the Great Mosque of Damascus. Saadi was keeping vigil by the tomb of John the Baptist (Yahya) when an Arab king known for his harshness came to pray and asked for his prayers too, saying he feared a powerful enemy. Saadi told him to show mercy to his weak subjects if he wished to be spared by the strong — and then recited these verses.",
+  },
+  187: {
+    ko: "기원전 399년, 일흔이 넘은 소크라테스는 신을 믿지 않고 젊은이를 타락시켰다는 죄로 아테네 법정에 섰다. 유죄가 정해진 뒤 형벌을 스스로 제안하는 자리에서, 그는 입 다물고 조용히 살 수는 없느냐는 물음에 답한다. 날마다 덕을 이야기하고 자신과 남을 캐묻는 것이 사람에게 가장 큰 좋은 일이라고. 그 자리에 있던 제자 플라톤이 이 변론을 글로 남겼다.",
+    en: "In 399 BCE Socrates, past seventy, stood trial in Athens for not believing in the city's gods and corrupting the young. Found guilty and asked to propose his own penalty, he was pressed: couldn't he simply hold his tongue and live quietly? No, he said — to talk about virtue every day, examining himself and others, is the greatest good for a human being. His student Plato, who was in the courtroom, wrote the defence down.",
+  },
 };
