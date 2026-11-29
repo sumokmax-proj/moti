@@ -489,7 +489,7 @@ const QUOTES = [
     },
     translator: {
       en: "Van Gogh Museum / Huygens ING",
-      enUrl: "https://vangoghletters.org/vg/letters/let400/letter.html",
+      enUrl: "https://web.archive.org/web/20260306045641/https://vangoghletters.org/vg/letters/let400/print.html",
     },
     original: "Als iets in U zelf zegt “gij zijt geen schilder” – SCHILDER DAN JUIST kerel, en die stem bedaart ook, maar slechts daardoor.",
     lang: "nl",
@@ -499,7 +499,7 @@ const QUOTES = [
     },
     kind: "letter",
     year: 1883,
-    sourceUrl: "https://vangoghletters.org/vg/letters/let400/print.html",
+    sourceUrl: "https://web.archive.org/web/20260306045641/https://vangoghletters.org/vg/letters/let400/print.html",
     tags: ["challenge", "fear"],
   },
   {
