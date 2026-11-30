@@ -11,22 +11,22 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 188
+// 다음 id: 198
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (78개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (79개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
 //     (82 페인, 84 스티븐슨, 101 앤 브론테, 104 메리 셸리, 정본 영역의
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
-//      대문자로 올렸다.)
+//      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (35개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (38개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -63,11 +63,14 @@
 //       id 180 랍비 타르폰 Joseph I. Gorfinkle
 //       id 181 블레즈 파스칼 W. F. Trotter
 //       id 187 소크라테스 Benjamin Jowett
+//       id 189 톨스토이   Louise and Aylmer Maude
+//       id 190 레오나르도 Jean Paul Richter
+//       id 195 위고      Isabel F. Hapgood
 //
-//  3) 자체 번역 (38개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (44개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
-//     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186. (59·114·115·129 는
-//     한국어 원문이라 text.en 만 자체 번역이다.)
+//     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197.
+//     (59·114·115·129·197 은 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
 // translator 가 없다는 것은 자체 번역이라는 뜻이다. 이 규칙을 바꾸지 말 것.
@@ -77,7 +80,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~197
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -103,7 +106,10 @@
 //      뒤 문장 머리의 대문자(Even·Proverb·Life)를 소문자로 적었다.
 //      177 은 『논어』 첫 구절로 motimoti 의 모토다. 저자당 상한을 전체의 3% 로 바꾼 뒤(v1.11)
 //      공자의 4번째로 실었다. 時 는 「때때로」(널리 알려진 풀이)로, Legge 는 「늘 꾸준히」로 읽었다.
-//      178~187 은 2026-11 자율 작업으로 실었다(검증 2026-11-30, docs/quote-review-2026-11.md).
+//      178~197 은 2026-11 자율 작업으로 실었다(검증 2026-11-30, docs/quote-review-2026-11.md).
+//      189 톨스토이·195 위고는 소설 속 인물(쿠투조프·마들렌)의 말로, 작가를 저자로 적는다.
+//      191 터브먼은 브래드퍼드가 받아 적은 본인의 말이다(137 과 같은 「직접 들은 사람의 기록」).
+//      190 레오나르도의 연도는 노트 전체에 걸친 대략값이다(circa).
 //      178 스피노자는 끝 문장의 「Sed(그러나)」를 떼고 옮겼다(134 와 같은 방식). 179·180 은 『미쉬나』
 //      「아보트」로, 히브리어 위키문헌과 고핑클 영역(1913)을 대조했다 — 고핑클 평문의 각주 번호 「(33)」 는
 //      글자 단위로 빼고 대조했다. 181 파스칼은 위키문헌의 각주 표시 「[ 19 ]」 를 빼고 대조했다.
@@ -114,7 +120,8 @@
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
 //     42(유묵, 보물 제569-2호), 50(Cook 1913 1권 506쪽),
-//     52(베겔러에게 보낸 편지 1801.11.16), 55(Harper's Monthly 1932, 165권 987호 406쪽)
+//     52(베겔러에게 보낸 편지 1801.11.16), 55(Harper's Monthly 1932, 165권 987호 406쪽),
+//     188(키르케고르 일기 1843, 『유고』 IV A 164 — 위키인용집 Sourced 칸. 덴마크어 원본 SKS 는 이 환경에서 열지 못했다)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -147,7 +154,7 @@
 // 즐겨찾기 화면 맨 아래 「이 책에 대하여」(판권면)에 보인다. 편수·저자·언어·
 // 번역 경로는 앱이 QUOTES 에서 세고, 여기서는 사람이 정하는 두 가지만 둔다.
 // date 는 펴낸 날 — 수집기에서 명언을 승인하면 그날로 바뀐다(collector/server.js).
-const EDITION = { date: "2026-11-29", editor: "Max K." };
+const EDITION = { date: "2026-11-30", editor: "Max K." };
 
 const QUOTES = [
   {
@@ -3385,5 +3392,223 @@ const QUOTES = [
     year: -399,
     sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0169%3Atext%3DApol.%3Asection%3D38a",
     tags: ["meaning", "challenge"],
+  },
+  {
+    id: 188,
+    text: {
+      ko: "삶은 뒤돌아보며 이해해야 한다는 철학의 말은 아주 옳다. 그러나 그러느라 사람들은 다른 명제를 잊는다. 삶은 앞을 향해 살아야 한다는 것을.",
+      en: "It is quite true, what philosophy says, that life must be understood backwards. But in that, one forgets the other proposition: that it must be lived forwards.",
+    },
+    author: {
+      ko: "쇠렌 키르케고르",
+      en: "Søren Kierkegaard",
+    },
+    original: "Det er ganske sandt, hvad Philosophien siger, at Livet maa forstaaes baglænds. Men derover glemmer man den anden Sætning, at det maa leves forlænds.",
+    lang: "da",
+    source: {
+      ko: "일기, 1843년(『유고』 IV A 164)",
+      en: "Journals, 1843 (*Papirer* IV A 164)",
+    },
+    kind: "diary",
+    year: 1843,
+    sourceUrl: "https://en.wikiquote.org/wiki/S%C3%B8ren_Kierkegaard",
+    cited: true,
+    tags: ["meaning", "energy"],
+  },
+  {
+    id: 189,
+    text: {
+      ko: "그 두 용사, 인내와 시간보다 강한 것은 없다. 그 둘이 모든 것을 해낸다.",
+      en: "There is nothing stronger than those two: patience and time, they will do it all.",
+    },
+    author: {
+      ko: "레프 톨스토이",
+      en: "Leo Tolstoy",
+    },
+    translator: {
+      en: "Louise and Aylmer Maude",
+      enUrl: "https://www.gutenberg.org/cache/epub/2600/pg2600.txt",
+    },
+    original: "нет сильнее тех двух воинов, терпение и время; те всё сделают",
+    lang: "ru",
+    source: {
+      ko: "『전쟁과 평화』 3권 2부 16장, 쿠투조프의 말",
+      en: "*War and Peace*, vol. 3, part 2, ch. 16 (Book Ten, ch. 16 in the Maude translation), spoken by Kutuzov",
+    },
+    year: 1869,
+    sourceUrl: "https://ru.wikisource.org/wiki/%D0%92%D0%BE%D0%B9%D0%BD%D0%B0_%D0%B8_%D0%BC%D0%B8%D1%80_(%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9)/%D0%A2%D0%BE%D0%BC_III/%D0%A7%D0%B0%D1%81%D1%82%D1%8C_II/%D0%93%D0%BB%D0%B0%D0%B2%D0%B0_XVI",
+    tags: ["perseverance", "preparation"],
+  },
+  {
+    id: 190,
+    text: {
+      ko: "잘 보낸 하루가 기쁜 잠을 주듯, 잘 쓴 삶은 기쁜 죽음을 준다.",
+      en: "As a day well spent procures a happy sleep, so a life well employed procures a happy death.",
+    },
+    author: {
+      ko: "레오나르도 다 빈치",
+      en: "Leonardo da Vinci",
+    },
+    translator: {
+      en: "Jean Paul Richter",
+      enUrl: "https://www.gutenberg.org/cache/epub/5000/pg5000.txt",
+    },
+    original: "Sì come una giornata bene spesa dà lieto dormire, così una vita bene usata dà lieto morire.",
+    lang: "it",
+    source: {
+      ko: "노트 — 리히터 편 『레오나르도 다 빈치의 노트』 1173, 솔미 편 『생각들』 「도덕에 대하여」 41",
+      en: "*Notebooks* — no. 1173 in Richter's edition; \"Thoughts on Morals\" 41 in Solmi's *I pensieri*",
+    },
+    year: 1500,
+    circa: true,
+    sourceUrl: "https://it.wikisource.org/wiki/I_pensieri_(Leonardo_da_Vinci,_1904)/Pensieri_sulla_morale",
+    tags: ["meaning", "energy"],
+  },
+  {
+    id: 191,
+    text: {
+      ko: "내게 권리가 있는 것은 둘 중 하나였다. 자유, 아니면 죽음.",
+      en: "There was one of two things I had a right to, liberty, or death.",
+    },
+    author: {
+      ko: "해리엇 터브먼",
+      en: "Harriet Tubman",
+    },
+    original: "there was one of two things I had a right to, liberty, or death",
+    lang: "en",
+    source: {
+      ko: "세라 H. 브래드퍼드 『해리엇, 백성의 모세』(1886), 터브먼이 들려준 말",
+      en: "Sarah H. Bradford, *Harriet, the Moses of Her People* (1886), in Tubman's words as she told them",
+    },
+    kind: "testimony",
+    year: 1886,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/9999/pg9999.txt",
+    tags: ["freedom", "fear"],
+  },
+  {
+    id: 192,
+    text: {
+      ko: "결의는 결의하는 사람의 크기만큼 오고, 고귀한 일은 고귀한 사람의 크기만큼 온다. 작은 사람 눈에는 작은 일도 커 보이고, 큰 사람 눈에는 큰일도 작아 보인다.",
+      en: "Resolve comes in the measure of the resolute, noble deeds in the measure of the noble; small things look great to the small, and great things look small to the great.",
+    },
+    author: {
+      ko: "알무타납비",
+      en: "al-Mutanabbi",
+    },
+    original: "عَلى قَدْرِ أهْلِ العَزْم تأتي العَزائِمُ / وَتأتي علَى قَدْرِ الكِرامِ المَكارمُ / وَتَعْظُمُ في عَينِ الصّغيرِ صغارُها / وَتَصْغُرُ في عَين العَظيمِ العَظائِمُ",
+    lang: "ar",
+    source: {
+      ko: "사이프 앗다울라를 기린 송시 「결의는 결의하는 이의 크기만큼 온다」 첫 두 행",
+      en: "Ode to Sayf al-Dawla, \"Resolve Comes in the Measure of the Resolute,\" first two lines",
+    },
+    year: 954,
+    sourceUrl: "https://ar.wikisource.org/wiki/%D8%B9%D9%84%D9%89_%D9%82%D8%AF%D8%B1_%D8%A3%D9%87%D9%84_%D8%A7%D9%84%D8%B9%D8%B2%D9%85_%D8%AA%D8%A3%D8%AA%D9%8A_%D8%A7%D9%84%D8%B9%D8%B2%D8%A7%D8%A6%D9%85",
+    tags: ["challenge", "passion"],
+  },
+  {
+    id: 193,
+    text: {
+      ko: "착한 뿌리는 우리 마음에 있으니, 마음 하나가 재주 셋과 맞먹는다.",
+      en: "The root of goodness lies within our own hearts; the word \"heart\" is worth three times the word \"talent.\"",
+    },
+    author: {
+      ko: "응우옌주",
+      en: "Nguyễn Du",
+    },
+    original: "Thiện căn ở tại lòng ta, / Chữ tâm kia mới bằng ba chữ tài.",
+    lang: "vi",
+    source: {
+      ko: "『쭈옌끼에우(끼에우 이야기)』 끝부분 3251~3252행",
+      en: "*The Tale of Kiều*, lines 3251–3252, near the end",
+    },
+    year: 1820,
+    circa: true,
+    sourceUrl: "https://vi.wikisource.org/wiki/Truy%E1%BB%87n_Ki%E1%BB%81u",
+    tags: ["meaning"],
+  },
+  {
+    id: 194,
+    text: {
+      ko: "자유, 사랑! 이 둘이 내게 필요하다. 사랑을 위해 나는 목숨을 바치리라. 자유를 위해 나는 사랑을 바치리라.",
+      en: "Freedom, love! These two I need. For my love I will give up my life; for freedom I will give up my love.",
+    },
+    author: {
+      ko: "페퇴피 샨도르",
+      en: "Sándor Petőfi",
+    },
+    original: "Szabadság, szerelem! / E kettő kell nekem. / Szerelmemért föláldozom / Az életet, / Szabadságért föláldozom / Szerelmemet.",
+    lang: "hu",
+    source: {
+      ko: "「자유, 사랑!」(페스트, 1847년 1월 1일)",
+      en: "\"Freedom, Love!\" (Pest, 1 January 1847)",
+    },
+    year: 1847,
+    sourceUrl: "https://hu.wikisource.org/wiki/Szabads%C3%A1g,_szerelem!",
+    tags: ["freedom", "passion"],
+  },
+  {
+    id: 195,
+    text: {
+      ko: "나쁜 풀도 나쁜 사람도 없다. 나쁜 농사꾼이 있을 뿐이다.",
+      en: "There are no such things as bad plants or bad men. There are only bad cultivators.",
+    },
+    author: {
+      ko: "빅토르 위고",
+      en: "Victor Hugo",
+    },
+    translator: {
+      en: "Isabel F. Hapgood",
+      enUrl: "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+    },
+    original: "il n’y a ni mauvaises herbes ni mauvais hommes. Il n’y a que de mauvais cultivateurs.",
+    lang: "fr",
+    source: {
+      ko: "『레 미제라블』 1부 5권 3장, 마들렌 씨의 말",
+      en: "*Les Misérables*, vol. 1, book 5, ch. 3, spoken by Monsieur Madeleine",
+    },
+    year: 1862,
+    sourceUrl: "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_5/03",
+    tags: ["meaning", "hope"],
+  },
+  {
+    id: 196,
+    text: {
+      ko: "진실은 행진하고 있고, 아무것도 그것을 멈추지 못할 것이다.",
+      en: "Truth is on the march, and nothing will stop it.",
+    },
+    author: {
+      ko: "에밀 졸라",
+      en: "Émile Zola",
+    },
+    original: "la vérité est en marche, et rien ne l’arrêtera.",
+    lang: "fr",
+    source: {
+      ko: "「나는 고발한다…!」 — 펠릭스 포르 대통령에게 보낸 공개 편지, 『로로르』 1898년 1월 13일",
+      en: "\"J'accuse…!\", open letter to President Félix Faure, *L'Aurore*, 13 January 1898",
+    },
+    kind: "letter",
+    year: 1898,
+    sourceUrl: "https://fr.wikisource.org/wiki/J%E2%80%99accuse%E2%80%A6!",
+    tags: ["hope", "challenge"],
+  },
+  {
+    id: 197,
+    text: {
+      ko: "지금 눈 내리고 매화 향기 홀로 아득하니 내 여기 가난한 노래의 씨를 뿌려라.",
+      en: "Now the snow falls, and the scent of plum blossoms is faint and far, alone; here I will sow the seed of my poor song.",
+    },
+    author: {
+      ko: "이육사",
+      en: "Yi Yuk-sa",
+    },
+    original: "지금 눈 내리고 / 매화 향기 홀로 아득하니 / 내 여기 가난한 노래의 씨를 뿌려라.",
+    lang: "ko",
+    source: {
+      ko: "「광야(曠野)」(1945) 4연",
+      en: "\"The Wilderness\" (Gwangya, 1945), fourth stanza",
+    },
+    year: 1945,
+    sourceUrl: "https://ko.wikisource.org/wiki/%EA%B4%91%EC%95%BC_(%EC%9D%B4%EC%9C%A1%EC%82%AC)",
+    tags: ["hope", "preparation"],
   },
 ];

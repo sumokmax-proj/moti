@@ -610,4 +610,44 @@ const QUOTES_CONTEXT = {
     ko: "기원전 399년, 일흔이 넘은 소크라테스는 신을 믿지 않고 젊은이를 타락시켰다는 죄로 아테네 법정에 섰다. 유죄가 정해진 뒤 형벌을 스스로 제안하는 자리에서, 그는 입 다물고 조용히 살 수는 없느냐는 물음에 답한다. 날마다 덕을 이야기하고 자신과 남을 캐묻는 것이 사람에게 가장 큰 좋은 일이라고. 그 자리에 있던 제자 플라톤이 이 변론을 글로 남겼다.",
     en: "In 399 BCE Socrates, past seventy, stood trial in Athens for not believing in the city's gods and corrupting the young. Found guilty and asked to propose his own penalty, he was pressed: couldn't he simply hold his tongue and live quietly? No, he said — to talk about virtue every day, examining himself and others, is the greatest good for a human being. His student Plato, who was in the courtroom, wrote the defence down.",
   },
+  188: {
+    ko: "키르케고르는 평생 수천 쪽에 이르는 일기를 썼다. 1843년은 『이것이냐 저것이냐』와 『공포와 전율』을 낸 해다. 일기의 이 대목은 이렇게 이어진다. 이 명제를 깊이 생각할수록, 삶은 어느 순간에도 온전히 이해될 수 없다는 결론에 이른다고. 뒤돌아보려고 시간이 완전히 멈추는 순간은 없기 때문이다. 이해를 다 마친 뒤에 살려 하면 늦는다는 것이다.",
+    en: "Kierkegaard kept journals that ran to thousands of pages. 1843 was the year he published *Either/Or* and *Fear and Trembling*. In the journal the thought goes on: the more you think it through, the more you conclude that life at any given moment can never really be fully understood — because there is no moment when time stops completely so that you can take your stand and look back. Wait to understand everything before you live, and you will wait too long.",
+  },
+  189: {
+    ko: "1812년 여름, 나폴레옹의 군대가 모스크바로 다가오던 때다. 막 총사령관이 된 늙은 장군 쿠투조프가 안드레이 공작에게 하는 말이다. 그는 튀르크와 싸울 때 요새를 무리하게 치지 않고 기다려서 더 많은 요새를 얻었다고 회상한다. 「서둘러 봐야 오래 걸린다」, 「기다릴 줄 아는 사람에게 모든 것은 제때 온다」. 톨스토이는 이 기다림을 소설 끝까지 그의 힘으로 그린다.",
+    en: "It is the summer of 1812 and Napoleon's army is closing on Moscow. Kutuzov, the old general just made commander-in-chief, is talking to Prince Andrew. He recalls how, against the Turks, he took more fortresses by waiting than others did by storming them: \"more haste, less speed,\" and \"everything comes in time to him who knows how to wait.\" Tolstoy makes that patience Kutuzov's strength to the end of the novel.",
+  },
+  190: {
+    ko: "레오나르도는 평생 수천 쪽의 노트를 거울 글씨로 채웠지만 책으로 내지는 않았다. 그가 죽은 뒤 흩어진 노트에서 사람들이 문장을 골라 엮었다. 리히터의 판에서 이 문장은 「삶을 어떻게 쓸까」 언저리에 놓이고, 바로 뒤에는 이런 문장이 온다. 「잘 쓴 삶은 길다.」 그림 그리는 법과 물의 흐름 사이사이에 이런 생각이 끼어 있다.",
+    en: "Leonardo filled thousands of pages of notebooks in mirror writing but never published a book. After his death the notebooks were scattered, and later editors gathered sentences from them. In Richter's edition this one sits among thoughts on how to spend a life, and right after it comes: \"Life if well spent, is long.\" Thoughts like these turn up between notes on painting and the flow of water.",
+  },
+  191: {
+    ko: "1849년, 메릴랜드의 노예였던 터브먼은 북극성 하나를 길잡이 삼아 혼자 북쪽으로 달아났다. 이 문장은 그때 무슨 생각이었는지를 브래드퍼드에게 들려준 말이다. 그는 이렇게 이어 말했다. 「하나를 가질 수 없다면 다른 하나를 갖겠다. 누구도 나를 산 채로 잡아가지 못할 테니까.」 그 뒤로 그는 여러 번 남부로 되돌아가 다른 노예들을 이끌어 냈다.",
+    en: "In 1849 Tubman, enslaved in Maryland, fled north alone with only the North Star for her guide. This is how she later described her thinking to Sarah Bradford, who first published her story in 1869. She went on: if she could not have one, she would have the other, \"for no man should take me alive; I should fight for my liberty as long as my strength lasted.\" Afterwards she went back south again and again to lead others out.",
+  },
+  192: {
+    ko: "알무타납비는 아랍어 시의 가장 큰 이름 가운데 하나다. 「예언자를 자처한 자」라는 뜻의 별명으로 불린다. 954년, 알레포의 군주 사이프 앗다울라는 비잔티움과의 국경에 있는 하다스 요새를 다시 쌓고, 그곳을 치러 온 비잔티움 군을 물리쳤다. 이 시는 그 승리를 기린 송시의 첫머리다. 뒤에서 시인은 큰 군대도 감당하지 못한 일을 군주의 뜻이 해냈다고 노래한다.",
+    en: "Al-Mutanabbi is one of the greatest names in Arabic poetry; his nickname means \"the one who claimed to be a prophet.\" In 954 Sayf al-Dawla, ruler of Aleppo, rebuilt the frontier fortress of al-Hadath and beat off the Byzantine army sent against it. These are the opening lines of the ode celebrating that victory. Further on, the poet sings that the prince's will achieved what great armies could not.",
+  },
+  193: {
+    ko: "『쭈옌끼에우』는 베트남 사람이면 누구나 몇 구절은 외는 3,254행의 시다. 재주와 미모를 타고난 끼에우가 아버지를 구하려고 몸을 팔고, 열다섯 해를 떠돈 끝에 돌아오는 이야기다. 끝부분에서 응우옌주는 재주(才)와 재앙(災)이 같은 운으로 이어진다며 재주를 믿지 말라고 한 뒤, 이 두 줄로 맺는다. 「마음」은 한자 心, 「재주」는 才를 가리킨다.",
+    en: "*The Tale of Kiều* is a poem of 3,254 lines that most Vietnamese can quote in part. Kiều, gifted with talent and beauty, sells herself to save her father and wanders fifteen years before coming home. Near the end Nguyễn Du warns against trusting talent — the word for talent, he notes, rhymes with the word for disaster — and then closes with these two lines. \"Heart\" is the character 心, \"talent\" is 才.",
+  },
+  194: {
+    ko: "1847년 새해 첫날, 스물셋의 페퇴피가 페스트에서 쓴 여섯 줄짜리 시다. 이듬해 3월 15일 그는 헝가리 혁명의 첫날 군중 앞에서 「민족의 노래」를 읽었다. 그리고 1849년 7월, 독립 전쟁의 한 전투에서 스물여섯의 나이로 돌아오지 않았다. 사랑보다 자유를 위에 둔 이 짧은 시를 그는 그대로 살았다.",
+    en: "Petőfi wrote these six lines in Pest on New Year's Day 1847, at twenty-three. On 15 March of the next year he read his \"National Song\" to the crowds on the first day of the Hungarian revolution. In July 1849, aged twenty-six, he fell in a battle of the war of independence. He lived out the order this short poem sets — freedom above love.",
+  },
+  195: {
+    ko: "마들렌 씨는 공장을 세워 작은 도시를 일으킨 존경받는 시장이다. 사실 그는 빵 한 덩이를 훔친 죄로 열아홉 해를 감옥에서 보낸 장 발장이다. 그는 쐐기풀을 뽑는 농부들에게 말한다. 조금만 손을 쓰면 쓸모 있는 풀인데, 내버려 두니 해로워지고, 그러면 뽑아 버린다고. 「쐐기풀을 닮은 사람이 얼마나 많은가!」 그리고 잠시 말을 멈췄다가 이 말을 덧붙인다.",
+    en: "Monsieur Madeleine is the respected mayor who built a factory and revived a small town. In truth he is Jean Valjean, who spent nineteen years in prison for stealing a loaf of bread. He tells villagers pulling up nettles that with a little care the nettle could be made useful; neglected, it becomes hurtful, and then it is exterminated. \"How many men resemble the nettle!\" After a pause he adds these words.",
+  },
+  196: {
+    ko: "1894년, 유대인 장교 드레퓌스는 간첩죄로 몰려 종신형을 받고 악마의 섬에 갇혔다. 진범이 따로 있다는 증거가 나왔는데도 군은 그를 무죄로 풀어 주었다. 졸라는 신문 첫 면에 대통령에게 보내는 편지를 실어 책임자들을 하나하나 고발했다. 이 문장 앞에 그는 「다시 말하지만」이라고 쓴다. 그는 명예훼손으로 유죄를 받고 영국으로 피했고, 드레퓌스는 1906년에야 결백을 인정받았다.",
+    en: "In 1894 Alfred Dreyfus, a Jewish army officer, was convicted of spying and shut away on Devil's Island. When evidence pointed to the real culprit, the army acquitted that man instead. Zola filled a newspaper's front page with an open letter to the President, naming those responsible one by one. Before this sentence he writes \"I repeat it.\" He was convicted of libel and fled to England; Dreyfus was cleared only in 1906.",
+  },
+  197: {
+    ko: "이육사는 독립운동으로 여러 차례 옥에 갇혔고, 1944년 1월 베이징의 감옥에서 세상을 떠났다. 「광야」는 그가 죽은 뒤인 1945년 12월 『자유신문』에 실렸다. 시는 하늘이 처음 열리던 까마득한 날에서 시작해, 눈 내리는 지금 이 자리에 노래의 씨를 뿌리고, 천 년 뒤 백마 타고 올 초인이 그 노래를 목놓아 부르게 하리라는 다짐으로 끝난다. 해방은 그가 죽고 1년 반 뒤에 왔다.",
+    en: "Yi Yuk-sa was jailed again and again for the independence movement and died in a Beijing prison in January 1944. \"The Wilderness\" was printed after his death, in December 1945. The poem starts on the far-off day the sky first opened, sows the seed of a song here, now, in the falling snow — and ends vowing that a thousand years on a superman riding a white horse will sing it aloud in this wilderness. Liberation came a year and a half after he died.",
+  },
 };

@@ -16,3 +16,9 @@
 
 ## 이어서 할 때
 `node <scratch>/addbatch.js` 대신 초안을 quotes.js·quotes-context.js·quotes-vi.js 에 옮기고, 머리 주석(다음 id·번역 경로·[B]에 188)을 고친 뒤 check → verify --ids → test:app 순서로 돌린다.
+
+## 2026-11-30 — 이어서 마침
+- 묶음 2(188~197)를 초안에서 데이터로 옮기고 검증했다(docs/quote-review-2026-11.md). 초안 파일은 지웠다 — 내용은 quotes.js·quotes-context.js·quotes-vi.js 에 있다
+- 20편(178~197)을 staging 과 main 에 반영했다. 161편
+- 배포에서 docs/ 를 뺐다(pages.yml)
+- CI 워크플로(auto/ci-workflows)는 여전히 로컬에만 있다
