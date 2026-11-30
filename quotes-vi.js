@@ -169,5 +169,5 @@ const QUOTES_VI = {
   184: { text: "Nước tích tụ không đủ dày thì không đủ sức chở thuyền lớn.", author: "Trang Tử", via: "original", reviewed: false },
   185: { text: "Núi non trùng điệp, sông nước quanh co, ngỡ đã hết đường; liễu rợp bóng, hoa rực sáng, lại hiện ra một làng.", author: "Lục Du", via: "original", reviewed: false },
   186: { text: "Con cháu Adam là tay chân của nhau, vì khi tạo dựng họ cùng chung một cốt lõi. Khi thời thế làm đau một chi, các chi khác cũng chẳng được yên.", author: "Saadi", via: "original", reviewed: false },
-  187: { text: "Một cuộc đời không được tự vấn thì không đáng sống đối với con người.", author: "Platon", via: "original", reviewed: false },
+  187: { text: "Một cuộc đời không được tự vấn thì không đáng sống đối với con người.", author: "Socrates", via: "original", reviewed: false },
 };

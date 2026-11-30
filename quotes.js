@@ -62,7 +62,7 @@
 //       id 179 힐렐     Joseph I. Gorfinkle
 //       id 180 랍비 타르폰 Joseph I. Gorfinkle
 //       id 181 블레즈 파스칼 W. F. Trotter
-//       id 187 플라톤    Benjamin Jowett
+//       id 187 소크라테스 Benjamin Jowett
 //
 //  3) 자체 번역 (38개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
@@ -107,7 +107,8 @@
 //      178 스피노자는 끝 문장의 「Sed(그러나)」를 떼고 옮겼다(134 와 같은 방식). 179·180 은 『미쉬나』
 //      「아보트」로, 히브리어 위키문헌과 고핑클 영역(1913)을 대조했다 — 고핑클 평문의 각주 번호 「(33)」 는
 //      글자 단위로 빼고 대조했다. 181 파스칼은 위키문헌의 각주 표시 「[ 19 ]」 를 빼고 대조했다.
-//      187 은 플라톤이 기록한 소크라테스의 말이다(145 처럼 그 작품을 쓴 사람을 저자로 적는다).
+//      187 은 플라톤이 기록한 소크라테스의 말이다. 말한 사람을 저자로, 기록한 책을 출처로 적는다
+//      (공자·힐렐처럼 제자가 남긴 말과 같은 방식. 145 처럼 소설 속 인물의 대사는 작가가 저자다).
 //      Jowett 영역은 문장 중간이라 첫 글자를 대문자로 올렸다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
@@ -3368,8 +3369,8 @@ const QUOTES = [
       en: "The unexamined life is not worth living.",
     },
     author: {
-      ko: "플라톤",
-      en: "Plato",
+      ko: "소크라테스",
+      en: "Socrates",
     },
     translator: {
       en: "Benjamin Jowett",
@@ -3378,11 +3379,10 @@ const QUOTES = [
     original: "ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ",
     lang: "grc",
     source: {
-      ko: "『소크라테스의 변론』 38a, 소크라테스의 말",
-      en: "*Apology* 38a, spoken by Socrates",
+      ko: "플라톤 『소크라테스의 변론』 38a, 재판정에서",
+      en: "Plato, *Apology* 38a — at his trial",
     },
-    year: -390,
-    circa: true,
+    year: -399,
     sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0169%3Atext%3DApol.%3Asection%3D38a",
     tags: ["meaning", "challenge"],
   },
