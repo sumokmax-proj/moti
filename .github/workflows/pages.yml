@@ -59,11 +59,12 @@ jobs:
           mkdir _site
           cp -a main-src/. _site/
           # extension/ 은 크롬 익스텐션의 원본이다(웹 스토어로 간다) — 사이트에는 내지 않는다.
-          rm -rf _site/.git _site/.github _site/node_modules _site/extension
+          # docs/ 는 작업 기록(재감사·검증 체크리스트·초안)이다 — 저장소에만 둔다.
+          rm -rf _site/.git _site/.github _site/node_modules _site/extension _site/docs
           if [ -d staging-src ]; then
             mkdir -p _site/staging
             cp -a staging-src/. _site/staging/
-            rm -rf _site/staging/.git _site/staging/.github _site/staging/node_modules _site/staging/collector _site/staging/extension
+            rm -rf _site/staging/.git _site/staging/.github _site/staging/node_modules _site/staging/collector _site/staging/extension _site/staging/docs
             sed -i 's|<head>|<head>\n  <meta name="robots" content="noindex, nofollow" />|' _site/staging/index.html
           fi
           touch _site/.nojekyll
