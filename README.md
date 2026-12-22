@@ -125,6 +125,8 @@ Claude 와 대화하며 모은다. 후보를 원문에서 찾아 대조하고(`n
 
 `verify:sources` 는 구텐베르크가 점검 중이면(503) 공식 미러(mirror.csclub.uwaterloo.ca, gutenberg.pglaf.org)에서 같은 책을 받는다. 오류 응답은 MISSING 이 아니라 FETCH-FAILED 로 센다.
 
+**CI** — 모든 브랜치의 푸시와 pull request 에서 GitHub Actions 가 `npm test` 와 `npm run test:extension` 을 돌린다(`.github/workflows/test.yml`). `verify:sources` 는 바깥 사이트에 기대므로 따로 두어 주 1회 또는 손으로 돌린다(`verify-sources.yml`) — GitHub 는 이 파일이 저장소의 기본 브랜치에 있을 때만 돌려 준다.
+
 ## 배포
 
 `main` 이나 `staging` 에 푸시하면 GitHub Actions(`.github/workflows/pages.yml`)가 두 브랜치를 한 사이트로 묶어 Pages 에 올린다.
