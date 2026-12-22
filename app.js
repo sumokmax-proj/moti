@@ -479,6 +479,7 @@ function applyLang() {
   aboutBtn.textContent = ui.about;
   if (noteOpen) fillNote(noteQuote);
   if (paperEl === colophonEl) fillColophon();
+  document.dispatchEvent(new Event("motimoti:lang")); // sync.js 가 로그인 문구를 바꾼다
   langBtns.forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     btn.classList.toggle("active", btn.dataset.lang === lang);
@@ -1351,15 +1352,16 @@ function closeNote(instant = false) {
 quoteAuthorEl.addEventListener("click", () => (noteOpen ? closeNote() : openNote()));
 noteVeilEl.addEventListener("click", () => closePaper());
 
-[noteEl, colophonEl, goalEl].filter(Boolean).forEach((el) => {
+// 종이의 닫기·끌기·Tab. sync.js 의 로그인 종이도 이것을 쓴다.
+function wirePaper(el) {
   el.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       e.preventDefault();
       closePaper();
     } else if (e.key === "Tab") {
-      // 종이 안에서만 돈다: 종이 → 링크들 → 종이.
+      // 종이 안에서만 돈다: 종이 → 링크·버튼들 → 종이.
       e.preventDefault();
-      const stops = [el, ...el.querySelectorAll("a[href]")];
+      const stops = [el, ...[...el.querySelectorAll("a[href], button:not([disabled])")].filter((n) => n.getClientRects().length)];
       const at = stops.indexOf(document.activeElement);
       const step = e.shiftKey ? -1 : 1;
       stops[(at + step + stops.length) % stops.length].focus();
@@ -1413,7 +1415,8 @@ noteVeilEl.addEventListener("click", () => closePaper());
     if (drag && drag.active && paperEl === el) clearPaperDrag(el);
     drag = null;
   }, { passive: true });
-});
+}
+[noteEl, colophonEl, goalEl].filter(Boolean).forEach(wirePaper);
 
 /* ── 판권면 ────────────────────────────────────────────
    즐겨찾기 화면 맨 아래 「이 책에 대하여」. 책의 맨 뒤 한 쪽처럼 모토와 이 책에

@@ -28,6 +28,8 @@
  *             · 「다음」 뒤 첫 주소 · 공유 주소 · 스테이징 · 뺀 쪽 · og.png
  *   명언 카드 모든 명언이 카드에 들어감 · 이름의 지문 · 1200×630 · 캐시 · 페이지가 카드를(없으면 공용 그림)
  *   보태기    한국어 카카오페이·베트남어 VietQR(저장·복사)·영어는 둘 다 · 받는 사람 이름 없음
+ *   로그인    본 앱에는 없음 · 누르기 전에는 Firebase 요청 0건 · 세 언어 · 로그인·새로고침·로그아웃 · 취소·막힘·연결 실패
+ *             · 카카오톡 안에서는 안내만 · 320x568 (Firebase 는 가짜로 바꿔 넣는다)
  *   공통      페이지 에러 없음, 가로 스크롤 없음 */
 
 const fs = require("fs");
@@ -1125,6 +1127,111 @@ async function suiteCards(browser) {
   }
 }
 
+/* ── 로그인 (sync.js, 스테이징의 시험판) ─────────────
+   진짜 구글 로그인은 여기서 할 수 없다. Firebase 파일을 가짜로 바꿔 넣고 앱의 동작만 본다. */
+const FAKE_AUTH = `
+  const KEY = "fake-user";
+  let user = JSON.parse(localStorage.getItem(KEY)), tell = () => {};
+  export const getAuth = () => ({ authStateReady: async () => {} });
+  export class GoogleAuthProvider { setCustomParameters() {} }
+  export const onAuthStateChanged = (_, fn) => { tell = fn; fn(user); };
+  export const signInWithPopup = async () => {
+    window.popupInGesture = navigator.userActivation.isActive;
+    if (window.failWith) throw { code: window.failWith };
+    user = { email: "reader@example.com" }; localStorage.setItem(KEY, JSON.stringify(user)); tell(user);
+  };
+  export const signOut = async () => { user = null; localStorage.removeItem(KEY); tell(null); };`;
+
+async function suiteLogin(browser) {
+  const open = async (opts = {}, sub = "staging/", offline = false) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ko-KR", ...opts });
+    const calls = [];
+    const net = { offline };
+    await ctx.route(/gstatic\.com\/firebasejs|googleapis\.com\/(?!css)|firebaseapp\.com/, (route) => {
+      calls.push(route.request().url());
+      if (net.offline) return route.abort();
+      return route.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" },
+        body: /firebase-auth/.test(route.request().url()) ? FAKE_AUTH : "export const initializeApp = (c) => c;" });
+    });
+    const page = await ctx.newPage();
+    page.on("pageerror", (e) => pageErrors.push(e.message));
+    await page.goto(appUrl + sub, { waitUntil: "networkidle" });
+    return { page, calls, net };
+  };
+  const label = (p) => p.locator("#login-btn").textContent();
+  const action = (p, name) => p.locator("#login-action", { hasText: name });
+
+  const m = await open({}, "");
+  report.check("본 앱 — 로그인 버튼·종이·Firebase 요청 없음",
+    (await m.page.locator("#login-btn, #login-sheet").count()) === 0 && m.calls.length === 0);
+  await m.page.context().close();
+
+  const { page: p, calls } = await open();
+  await p.click("#favorite-btn");
+  await tapNext(p);
+  await p.click("#favorites-nav-btn");
+  const labels = [];
+  for (const code of ["ko", "en", "vi", "ko"]) {
+    await p.click(`#favorites-view .lang-btn[data-lang="${code}"]`);
+    labels.push(await label(p));
+  }
+  report.check("스테이징 — 즐겨찾기 화면에 「로그인」 한 줄(세 언어)", labels.join("|") === "로그인|Log in|Đăng nhập|로그인", labels.join("|"));
+  report.check("누르기 전에는 Firebase 요청 0건", calls.length === 0, calls[0]);
+  const saved = await p.evaluate(() => localStorage.getItem(FAVORITES_KEY));
+
+  await p.click("#login-btn");
+  await action(p, "Google로 계속하기").waitFor({ timeout: 5000 });
+  report.check("종이가 올라오고 초점이 종이로", await p.evaluate(() => paperEl?.id === "login-sheet" && document.activeElement.id === "login-sheet"));
+  await p.keyboard.press("Tab");
+  report.check("Tab 으로 버튼에 닿음", (await p.evaluate(() => document.activeElement.id)) === "login-action");
+
+  for (const [code, words] of [["auth/popup-closed-by-user", "마치지 않았습니다"], ["auth/popup-blocked", "막았습니다"], ["auth/internal-error", "auth/internal-error"]]) {
+    await p.evaluate((c) => { window.failWith = c; }, code);
+    await p.click("#login-action");
+    await p.locator("#login-status", { hasText: words }).waitFor({ timeout: 3000 });
+  }
+  report.check("취소·막힘·오류를 한 줄로 알리고 다시 누를 수 있음", await p.locator("#login-action").isEnabled() && (await label(p)) === "로그인");
+
+  await p.evaluate(() => { window.failWith = null; });
+  await p.click("#login-action");
+  await action(p, "로그아웃").waitFor({ timeout: 3000 });
+  const inn = await p.evaluate(() => ({ email: document.getElementById("login-text").textContent, gesture: window.popupInGesture, status: document.getElementById("login-status").hidden }));
+  report.check("로그인 — 이메일과 「계정」, 팝업은 누른 그 순간에", inn.email === "reader@example.com" && inn.gesture && inn.status && (await label(p)) === "계정");
+
+  await p.reload({ waitUntil: "networkidle" });
+  await p.click("#favorites-nav-btn");
+  await p.click("#login-btn");
+  await action(p, "로그아웃").waitFor({ timeout: 3000 });
+  report.check("새로고침해도 로그인되어 있음", (await p.locator("#login-text").textContent()) === "reader@example.com");
+  await p.click("#login-action");
+  await action(p, "Google로 계속하기").waitFor({ timeout: 3000 });
+  report.check("로그아웃 — 「로그인」으로 돌아가고 즐겨찾기는 그대로",
+    (await label(p)) === "로그인" && saved !== null && (await p.evaluate(() => localStorage.getItem(FAVORITES_KEY))) === saved);
+  const before = calls.length;
+  await p.reload({ waitUntil: "networkidle" });
+  report.check("로그아웃한 기기는 다시 Firebase 에 접속하지 않음", calls.length === before);
+  await p.context().close();
+
+  const f = await open({}, "staging/", true);
+  await f.page.click("#favorites-nav-btn");
+  await f.page.click("#login-btn");
+  await action(f.page, "다시 시도").waitFor({ timeout: 5000 });
+  report.check("연결 실패 — 알리고 「다시 시도」", (await f.page.locator("#login-status").textContent()).includes("연결하지 못했습니다"));
+  await f.page.context().close();
+
+  const k = await open({ userAgent: "Mozilla/5.0 (iPhone) AppleWebKit/605 KAKAOTALK 11.0", viewport: { width: 320, height: 568 } });
+  await k.page.click("#favorites-nav-btn");
+  await k.page.click("#login-btn");
+  await k.page.waitForTimeout(400);
+  const kakao = await k.page.evaluate(() => {
+    const r = document.getElementById("login-sheet").getBoundingClientRect();
+    return { text: document.getElementById("login-status").textContent, hidden: document.getElementById("login-action").hidden, inside: r.top >= 0 && r.bottom <= innerHeight + 1 };
+  });
+  report.check("카카오톡 안 — 버튼 대신 바깥 브라우저 안내, 320x568 화면 안",
+    kakao.hidden && kakao.text.includes("Safari나 Chrome") && kakao.inside && k.calls.length === 0 && (await hScroll(k.page)) <= 0);
+  await k.page.context().close();
+}
+
 /* ── 실행 ─────────────────────────────────────────── */
 (async () => {
   const { server, url } = await startServer();
@@ -1133,7 +1240,7 @@ async function suiteCards(browser) {
   let browser;
   try {
     browser = await chromium.launch(launchOpts);
-    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport]]) {
+    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin]]) {
       try {
         await suite(browser);
       } catch (err) {

@@ -874,6 +874,48 @@ button.favorite-item-author:focus-visible {
   outline-offset: 3px;
 }
 
+/* 로그인(sync.js) — 「이 책에 대하여」 바로 위의 한 줄. 맨 아래로 미는 일은 이 줄이 맡는다. */
+.login-btn + .about-btn {
+  margin-top: 0;
+}
+
+.login-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere; /* 긴 이메일 */
+}
+
+.login-action {
+  align-self: stretch;
+  min-height: 48px;
+  border: 1px solid var(--accent-text);
+  border-radius: var(--radius);
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+.login-action:disabled {
+  border-color: var(--hairline);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.login-action:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.login-status {
+  color: var(--accent-text);
+}
+
 .source-note.colophon {
   max-height: 88vh;
   max-height: 88dvh;
