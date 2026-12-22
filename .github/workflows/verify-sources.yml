@@ -1,0 +1,49 @@
+# 출처 원문 대조 — 기록한 sourceUrl 을 실제로 열어 original 이 거기 있는지 본다.
+#
+# 구텐베르크·위키문헌 같은 바깥 사이트에 기대므로 점검·차단·느린 응답에 흔들린다.
+# 그래서 push 마다 돌리지 않고, 손으로(Actions → Verify sources → Run workflow) 또는
+# 주 1회만 돌린다. 실패하면 먼저 FETCH-FAILED(받지 못함)인지 MISSING(없음)인지 본다.
+
+name: Verify sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "verify:sources 에 넘길 인자 (예: --from 178, --ids 59,63). 비우면 전체"
+        required: false
+        default: ""
+  schedule:
+    - cron: "0 21 * * 0" # 매주 월요일 06:00 KST
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      # verify-sources.js 는 Node 표준 라이브러리와 curl 만 쓴다 — npm install 이 필요 없다.
+      - name: npm run verify:sources
+        shell: bash
+        env:
+          ARGS: ${{ github.event.inputs.args }}
+        run: |
+          # shellcheck disable=SC2086
+          node tools/verify-sources.js $ARGS 2>&1 | tee verify-output.txt; exit "${PIPESTATUS[0]}"
+
+      - name: 결과 남기기
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-sources-output
+          path: verify-output.txt
+          if-no-files-found: ignore
+          retention-days: 30

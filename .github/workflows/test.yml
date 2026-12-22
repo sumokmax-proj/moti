@@ -1,0 +1,74 @@
+# 시험 — 모든 브랜치의 push 와 pull request 에서 npm test 와 익스텐션 시험을 돌린다.
+#
+#   npm test             데이터 점검(check) + 앱 시험(test:app, Playwright)
+#   npm run test:extension  크롬 익스텐션을 실제 Chromium 에 올려 본다
+#
+# 출처 원문 대조(verify:sources)는 바깥 사이트에 기대 흔들리므로 여기서 돌리지 않는다 —
+# verify-sources.yml(수동·주 1회)에 따로 있다.
+
+name: Test
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # pages.yml 과 같은 이유: ubuntu-latest(26.04)는 Playwright 1.56 이 아직 지원하지 않는다.
+    # Playwright 를 올릴 때 함께 풀어 본다.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: 의존성
+        run: npm install --no-audit --no-fund
+
+      - name: Playwright 캐시
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-1.56.1-ubuntu-24.04
+
+      - name: Chromium 받기
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      # 캐시에서 브라우저를 꺼냈어도 시스템 라이브러리는 러너마다 다시 깔아야 한다.
+      - name: Chromium 시스템 라이브러리
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: npm test
+        run: npm test 2>&1 | tee test-output.txt; exit "${PIPESTATUS[0]}"
+        shell: bash
+
+      - name: npm run test:extension
+        if: success() || failure()
+        run: npm run test:extension 2>&1 | tee test-extension-output.txt; exit "${PIPESTATUS[0]}"
+        shell: bash
+
+      - name: 실패하면 출력 남기기
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output
+          path: |
+            test-output.txt
+            test-extension-output.txt
+          if-no-files-found: ignore
+          retention-days: 14
