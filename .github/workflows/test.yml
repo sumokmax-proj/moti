@@ -30,9 +30,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Playwright 1.56 의 install 은 Node 24.16 이후와 26 에서 압축을 풀다 멈춘다
+      # (microsoft/playwright#40724, #41092). pages.yml 이 쓰는 러너 기본값과 같은 22 에 묶어 둔다.
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 22
 
       - name: 의존성
         run: npm install --no-audit --no-fund
@@ -46,6 +48,7 @@ jobs:
 
       - name: Chromium 받기
         if: steps.pw-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 5
         run: npx playwright install --with-deps chromium
 
       # 캐시에서 브라우저를 꺼냈어도 시스템 라이브러리는 러너마다 다시 깔아야 한다.
