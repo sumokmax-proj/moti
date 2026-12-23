@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 208
+// 다음 id: 218
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (80개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (82개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -67,10 +67,11 @@
 //       id 190 레오나르도 Jean Paul Richter
 //       id 195 위고      Isabel F. Hapgood
 //
-//  3) 자체 번역 (53개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (61개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
-//     198,199,200,201,202,203,204,206,207.
+//     198,199,200,201,202,203,204,206,207,
+//     208,209,210,211,212,213,214,217.
 //     (59·114·115·129·197 은 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -81,7 +82,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~207
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~217
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -119,7 +120,9 @@
 //      Jowett 영역은 문장 중간이라 첫 글자를 대문자로 올렸다.
 //      198~227 은 2026-12 자율 작업으로 실었다(docs/quote-review-2026-12.md).
 //      198 광무제는 『후한서』가 전하는 말로, 말한 사람을 저자로 적는다(187 과 같은 방식). 201 범중엄은 「其必曰」 뒤의 말을 옮겼다.
-//      202 의 조조(鼂錯)는 한나라 대신이다. 205 멜빌은 앞의 「But」 을 떼고 첫 글자를 대문자로 올렸다.)
+//      202 의 조조(鼂錯)는 한나라 대신이다. 205 멜빌은 앞의 「But」 을 떼고 첫 글자를 대문자로 올렸다.
+//      208 겐코는 활쏘기 스승의 말을 겐코가 적은 것으로, 문장 뒤가 쉼표로 이어지는 데서 발췌했다. 211 실러·212 세네카·213 테렌티우스는
+//      희곡 인물의 대사라 작가를 저자로 적는다. 216 베이컨은 문장 중간이라 첫 글자를 대문자로 올렸다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -3819,5 +3822,211 @@ const QUOTES = [
     year: 1762,
     sourceUrl: "https://fr.wikisource.org/wiki/%C3%89mile,_ou_De_l%E2%80%99%C3%A9ducation/%C3%89dition_1852/Livre_I",
     tags: ["energy", "freedom"],
+  },
+  {
+    id: 208,
+    text: {
+      ko: "처음 배우는 사람은 화살 두 대를 지니지 마라. 뒤의 화살을 믿고 첫 화살을 소홀히 하는 마음이 생긴다.",
+      en: "A beginner should not hold two arrows. Trusting in the second, he grows careless with the first.",
+    },
+    author: {
+      ko: "요시다 겐코",
+      en: "Yoshida Kenkō",
+    },
+    original: "初心の人二つの矢を持つことなかれ。後の矢を頼みて、初めの矢になほざりの心あり",
+    lang: "ja",
+    source: {
+      ko: "『쓰레즈레구사』 92단, 활쏘기 스승의 말",
+      en: "*Essays in Idleness* (Tsurezuregusa), section 92, spoken by an archery teacher",
+    },
+    year: 1331,
+    circa: true,
+    sourceUrl: "https://ja.wikisource.org/wiki/%E5%BE%92%E7%84%B6%E8%8D%89_(%E6%A0%A1%E8%A8%BB%E6%97%A5%E6%9C%AC%E6%96%87%E5%AD%B8%E5%A4%A7%E7%B3%BB)",
+    tags: ["preparation", "challenge"],
+  },
+  {
+    id: 209,
+    text: {
+      ko: "천 번 갈리고 만 번 맞아도 여전히 굳세니, 동서남북 어느 바람이든 불 테면 불어라.",
+      en: "Ground a thousand times, struck ten thousand, it is still firm and strong — let the wind blow from east, west, south or north.",
+    },
+    author: {
+      ko: "정섭",
+      en: "Zheng Xie",
+    },
+    original: "千磨萬擊還堅勁，任爾東西南北風。",
+    lang: "lzh",
+    source: {
+      ko: "「대나무와 바위(竹石)」 3~4구",
+      en: "\"Bamboo and Rock,\" lines 3–4",
+    },
+    year: 1750,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E7%AB%B9%E7%9F%B3",
+    tags: ["perseverance", "fear"],
+  },
+  {
+    id: 210,
+    text: {
+      ko: "떨어진 꽃은 무정한 것이 아니니, 봄 진흙이 되어 다시 꽃을 지킨다.",
+      en: "Fallen blossoms are not without feeling: turned to spring soil, they go on to shelter the flowers.",
+    },
+    author: {
+      ko: "공자진",
+      en: "Gong Zizhen",
+    },
+    original: "落紅不是無情物，化作春泥更護花。",
+    lang: "lzh",
+    source: {
+      ko: "「기해잡시(己亥雜詩)」 5수",
+      en: "*Miscellaneous Poems of the Year Jihai*, no. 5",
+    },
+    year: 1839,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%B7%B1%E4%BA%A5%E9%9B%9C%E8%A9%A9",
+    tags: ["hope", "meaning"],
+  },
+  {
+    id: 211,
+    text: {
+      ko: "네 운명의 별은 네 가슴속에 있다.",
+      en: "In your own breast are the stars of your fate.",
+    },
+    author: {
+      ko: "프리드리히 실러",
+      en: "Friedrich Schiller",
+    },
+    original: "In deiner Brust sind deines Schicksals Sterne.",
+    lang: "de",
+    source: {
+      ko: "『발렌슈타인』 2부 「피콜로미니 부자」 2막 6장, 일로의 대사",
+      en: "*Wallenstein*, part 2, *The Piccolomini*, act 2, scene 6, spoken by Illo",
+    },
+    year: 1799,
+    circa: true,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/6525/pg6525.txt",
+    tags: ["freedom", "fear"],
+  },
+  {
+    id: 212,
+    text: {
+      ko: "땅에서 별에 이르는 평탄한 길은 없다.",
+      en: "There is no easy road from the earth to the stars.",
+    },
+    author: {
+      ko: "세네카",
+      en: "Seneca",
+    },
+    original: "Non est ad astra mollis e terris via.",
+    lang: "la",
+    source: {
+      ko: "비극 『미친 헤라클레스(Hercules furens)』 437행, 메가라의 대사",
+      en: "*Hercules furens*, line 437, spoken by Megara",
+    },
+    year: 54,
+    circa: true,
+    sourceUrl: "https://la.wikisource.org/wiki/Hercules_furens",
+    tags: ["challenge", "perseverance"],
+  },
+  {
+    id: 213,
+    text: {
+      ko: "나는 사람이다. 사람의 일은 무엇 하나 남의 일로 여기지 않는다.",
+      en: "I am human: nothing human do I count as foreign to me.",
+    },
+    author: {
+      ko: "테렌티우스",
+      en: "Terence",
+    },
+    original: "homo sum: humani nil a me alienum puto.",
+    lang: "la",
+    source: {
+      ko: "희극 『자기 자신을 벌하는 사람(Heauton Timorumenos)』 77행, 크레메스의 대사",
+      en: "*The Self-Tormentor* (Heauton Timorumenos), line 77, spoken by Chremes",
+    },
+    year: -163,
+    circa: true,
+    sourceUrl: "https://la.wikisource.org/wiki/Heautontimorumenos",
+    tags: ["meaning"],
+  },
+  {
+    id: 214,
+    text: {
+      ko: "교양을 갖추는 것이 자유로워지는 단 하나의 길이다.",
+      en: "To be cultured is the only way to be free.",
+    },
+    author: {
+      ko: "호세 마르티",
+      en: "José Martí",
+    },
+    original: "Ser culto es el único modo de ser libre.",
+    lang: "es",
+    source: {
+      ko: "「순회 교사들(Maestros ambulantes)」, 뉴욕, 1884년 5월",
+      en: "\"Wandering Teachers\" (Maestros ambulantes), New York, May 1884",
+    },
+    year: 1884,
+    sourceUrl: "https://es.wikisource.org/wiki/Maestros_ambulantes",
+    tags: ["freedom", "preparation"],
+  },
+  {
+    id: 215,
+    text: {
+      ko: "위험에서 지켜 달라고 빌지 않고, 위험을 두려움 없이 마주하게 해 달라고 빌게 하소서.",
+      en: "Let me not pray to be sheltered from dangers but to be fearless in facing them.",
+    },
+    author: {
+      ko: "라빈드라나트 타고르",
+      en: "Rabindranath Tagore",
+    },
+    original: "Let me not pray to be sheltered from dangers but to be fearless in facing them.",
+    lang: "en",
+    source: {
+      ko: "『과일 따기(Fruit-Gathering)』 79",
+      en: "*Fruit-Gathering*, no. 79",
+    },
+    year: 1916,
+    sourceUrl: "https://en.wikisource.org/wiki/Fruit_Gathering_(Tagore)/79",
+    tags: ["fear", "challenge"],
+  },
+  {
+    id: 216,
+    text: {
+      ko: "확신에서 시작하려는 사람은 의심으로 끝날 것이다. 그러나 기꺼이 의심에서 시작하면 확신으로 끝날 것이다.",
+      en: "If a man will begin with certainties, he shall end in doubts; but if he will be content to begin with doubts, he shall end in certainties.",
+    },
+    author: {
+      ko: "프랜시스 베이컨",
+      en: "Francis Bacon",
+    },
+    original: "if a man will begin with certainties, he shall end in doubts; but if he will be content to begin with doubts, he shall end in certainties.",
+    lang: "en",
+    source: {
+      ko: "『학문의 진보』 1권 5장 8절",
+      en: "*The Advancement of Learning*, book 1, ch. 5, sec. 8",
+    },
+    year: 1605,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/5500/pg5500.txt",
+    tags: ["preparation", "success"],
+  },
+  {
+    id: 217,
+    text: {
+      ko: "힘에 맞추어 뜻을 재지 말고, 뜻에 맞추어 힘을 재라.",
+      en: "Measure your strength by your aims, not your aims by your strength.",
+    },
+    author: {
+      ko: "아담 미츠키에비치",
+      en: "Adam Mickiewicz",
+    },
+    original: "Mierz siłę na zamiary, / Nie zamiar podług sił!",
+    lang: "pl",
+    source: {
+      ko: "「필라레트의 노래(Pieśń filaretów)」",
+      en: "\"Song of the Filarets\" (Pieśń filaretów)",
+    },
+    year: 1820,
+    circa: true,
+    sourceUrl: "https://pl.wikisource.org/wiki/Pie%C5%9B%C5%84_filaret%C3%B3w",
+    tags: ["passion", "challenge"],
   },
 ];

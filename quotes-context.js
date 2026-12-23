@@ -690,4 +690,44 @@ const QUOTES_CONTEXT = {
     ko: "아이를 지키기만 하려는 부모에게 루소가 하는 말이다. 바로 앞에서 그는 「죽지 않게 막는 것보다 살게 하는 것이 중요하다」고 쓴다. 이어서 산다는 것은 우리의 기관과 감각과 능력, 우리 자신의 모든 부분을 쓰는 일이라고 풀이한다. 그가 가장 아낀 이 책은 종교를 다룬 대목 때문에 나온 해에 파리와 제네바에서 금지되고 불태워졌다.",
     en: "Rousseau is speaking to parents who only want to keep a child safe. Just before this he writes that the point is less to keep him from dying than to make him live. To live, he goes on, is to use our organs, our senses, our faculties, every part of ourselves. He thought this the best of all his books. Because of a section on religion it was banned in Paris and Geneva and publicly burned in the year it appeared.",
   },
+  208: {
+    ko: "활쏘기를 배우는 사람이 화살 두 대를 쥐고 과녁 앞에 서자 스승이 한 말이다. 스승 앞에서 한 대라도 허투루 쏠 생각이었겠느냐고 겐코는 묻는다. 게으른 마음은 자기도 모르게 생기고, 스승은 그것을 안다. 그는 이 가르침이 모든 일에 통한다고 쓴다. 저녁에는 아침이 있다고, 아침에는 저녁이 있다고 미루는 우리 이야기다.",
+    en: "A man learning archery stood before the target with two arrows in his hand, and his teacher said this. Would anyone, Kenkō asks, mean to waste a shot in front of his teacher? The slackness comes without our knowing it, and the teacher knows. The lesson, he writes, holds for everything: in the evening we count on the morning, in the morning on the evening, always meaning to do it properly later.",
+  },
+  209: {
+    ko: "바위틈에 뿌리내린 대나무를 두고 쓴 시다. 앞의 두 줄은 「푸른 산을 꽉 물고 놓지 않으니, 본디 깨진 바위 속에 뿌리를 내렸다」이다. 정섭은 판교라는 호로 더 알려진 화가로, 대나무와 난초와 바위를 즐겨 그렸다. 산둥에서 고을 수령을 지낼 때 흉년이 들자, 말리는 이들을 물리치고 곳간을 열어 백성을 살린 사람이기도 하다.",
+    en: "The poem is about bamboo rooted in a cleft of rock. Its first two lines say it bites into the green hill and will not let go, its roots set from the start in broken stone. Zheng Xie, better known by his art name Banqiao, was a painter who loved to draw bamboo, orchids and rocks. As a magistrate in Shandong in a famine year, he overrode those who objected and opened the granary to keep the people alive.",
+  },
+  210: {
+    ko: "1839년, 공자진은 조정을 바꿀 수 없다는 데 실망해 벼슬을 내려놓고 베이징을 떠났다. 그 길에서 쓴 연작시의 다섯째 수다. 앞의 두 줄에서 그는 해 질 녘, 채찍이 동쪽을 가리키면 이미 하늘 끝이라며 끝없는 이별의 시름을 말한다. 그러고는 떨어진 꽃에 자신을 비춘다. 자리에서는 내려왔지만 할 일이 끝난 것은 아니라는 말이다.",
+    en: "In 1839 Gong Zizhen, disillusioned at how little he could change at court, gave up his post and left Beijing. This is the fifth in the sequence of poems he wrote that year. In its first two lines the sun is setting, and wherever his whip points east is already the edge of the world. Then he sees himself in the fallen blossoms. He has come down from the branch, but his work is not over.",
+  },
+  211: {
+    ko: "발렌슈타인은 삼십 년 전쟁을 이끄는 총사령관이지만, 중요한 결정을 앞두고 별자리가 맞을 때를 기다린다. 부하 일로가 답답해하며 이 말을 한다. 하늘의 시간을 기다리다 땅의 시간을 놓치겠다고. 그리고 덧붙인다. 「그대를 해치는 단 하나의 흉성은 의심이다.」 그 결정이 황제에 대한 반역이라는 것이 이 연극의 무서운 점이다.",
+    en: "Wallenstein is the supreme commander in the Thirty Years' War, yet with a great decision before him he waits for the stars to be right. His officer Illo loses patience: waiting for the hour in the heavens, he says, you will miss the hour on earth. Then comes this line, and after it: the only evil star that harms you is doubt. What makes the scene chilling is that the decision is whether to turn against the Emperor.",
+  },
+  212: {
+    ko: "헤라클레스가 저승에 내려간 사이, 폭군 리쿠스가 그의 아내 메가라를 윽박지른다. 남편은 지금 어둠에 눌려 있지 않으냐고. 메가라는 물러서지 않고 이 한 줄로 받아친다. 조금 앞에서는 이렇게 말했다. 「모두가 떠는 것을 다스리는 일이 용기다.」 철학자로 알려진 세네카는 비극도 썼고, 이 말은 그 연극 한복판의 말싸움에서 나왔다.",
+    en: "While Hercules is down in the underworld, the tyrant Lycus bullies his wife Megara: your husband lies crushed under the dark. She does not give way, and answers with this single line. A moment earlier she had said that courage is mastering what everyone else fears. Seneca, known as a philosopher, also wrote tragedies, and this comes from a quarrel in the middle of one.",
+  },
+  213: {
+    ko: "희극 첫머리, 이웃 노인이 밭에서 제 몸을 혹사하는 것을 보고 크레메스가 말을 건다. 노인은 쏘아붙인다. 자네와 아무 상관 없는 남의 일까지 돌볼 만큼 한가하냐고. 크레메스의 대답이 이 말이다. 참견을 둘러대는 말로도 들려 웃음이 나는 자리인데, 뒷사람들은 여기서 사람다움의 뜻을 읽었다. 전하는 말로 테렌티우스는 노예로 로마에 끌려왔다가 자유를 얻은 사람이다.",
+    en: "At the start of the comedy Chremes sees his old neighbour wearing himself out in the fields and speaks to him. The old man snaps: have you so much time to spare from your own affairs that you look after other people's, which are nothing to you? This is the reply. It half sounds like a busybody's excuse, but later readers found in it what it means to be human. Terence, by ancient accounts, was brought to Rome a slave and then freed.",
+  },
+  214: {
+    ko: "시골로 찾아가는 교사를 두자는 글이다. 마르티는 공공의 평화를 여는 열쇠인 진실들이 「벌새의 날개에 다 들어갈」 만큼 짧다고 쓴다. 바로 앞 문장은 「선하게 사는 것이 행복해지는 단 하나의 길이다」이다. 쿠바의 독립을 위해 싸우며 뉴욕에서 이 글을 썼고, 열한 해 뒤인 1895년 마흔둘에 쿠바의 도스리오스에서 전사했다.",
+    en: "The essay calls for teachers who would travel out to the countryside. The truths that hold the key to public peace, Martí writes, are few enough to fit on a hummingbird's wing. The sentence just before this one says that to be good is the only way to be happy. He wrote it in New York while working for Cuba's independence, and eleven years later, in 1895, was killed in the fighting at Dos Ríos in Cuba. He was forty-two.",
+  },
+  215: {
+    ko: "기도로 된 짧은 시의 첫 줄이다. 다음 줄들도 같은 모양으로 이어진다. 고통을 가라앉혀 달라고 빌지 않고 그것을 이길 마음을 달라고, 삶의 싸움터에서 동맹을 찾지 않고 자기 힘을 찾게 해 달라고. 마지막에는 성공에서만 신의 자비를 느끼는 겁쟁이가 되지 않게, 실패 속에서 「당신이 쥔 손」을 느끼게 해 달라고 빈다.",
+    en: "This is the first line of a short poem in the form of a prayer. The lines that follow keep the same shape: not to beg for pain to be stilled but for the heart to conquer it; not to look for allies in life's battlefield but to one's own strength. It ends by asking not to be a coward who feels God's mercy in success alone, but to find \"the grasp of your hand in my failure.\"",
+  },
+  216: {
+    ko: "베이컨은 학자들이 빠지는 잘못을 하나하나 꼽는다. 이 문장은 그중 「의심을 참지 못하고 서둘러 단정하는 버릇」을 다룬 대목이다. 그는 길 두 갈래를 견준다. 하나는 처음에 평탄하지만 끝에 가서 막히고, 다른 하나는 들머리가 거칠지만 조금 지나면 고르고 넓어진다. 생각하는 일도 그와 같다고 한 뒤 이 말로 맺는다.",
+    en: "Bacon is listing the errors scholars fall into, one by one. This sentence closes the entry on \"an impatience of doubt, and haste to assertion.\" He compares two roads known to the ancients: one plain and smooth at the start but impassable in the end, the other rough and troublesome at the entrance but after a while fair and even. So it is with thinking, he says, and then writes this.",
+  },
+  217: {
+    ko: "대학 시절의 미츠키에비치가 벗들의 모임을 위해 지은 노래다. 바로 앞 구절은 컴퍼스와 저울과 자는 죽은 덩어리에나 쓰라고 한다. 뒤에는 「가슴이 불타는 곳에서는」이라는 말이 이어진다. 나라를 잃은 폴란드의 학생들은 비밀 모임에서 함께 공부했고, 훗날 당국의 조사를 받았다. 미츠키에비치도 갇혔다가 러시아로 추방되었다.",
+    en: "Mickiewicz wrote this song for a circle of friends in his student days. The lines just before say to keep compass, scales and measures for dead blocks of matter; the next stanza begins \"for where hearts are burning.\" Poland had lost its state, and its students met in secret societies to study together. The authorities later investigated them, and Mickiewicz was imprisoned and then exiled to Russia.",
+  },
 };
