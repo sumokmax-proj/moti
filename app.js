@@ -1462,7 +1462,10 @@ function fillColophon() {
   mail.href = `mailto:${FEEDBACK_EMAIL}`;
   mail.textContent = FEEDBACK_EMAIL;
   fb.replaceChildren(ui.feedback[0], mail, ui.feedback[1]);
-  document.getElementById("colophon-text-3").textContent = ui.text3;
+  // 로그인을 연 곳에서만 계정 이야기와 처리방침 링크가 붙는다(sync.js).
+  const privacy = document.getElementById("colophon-text-3");
+  if (typeof loginOpen === "function" && loginOpen()) privacy.replaceChildren(`${LOGIN_UI[lang].privacyLine} `, privacyLink());
+  else privacy.textContent = ui.text3;
   fillSupport(ui.support);
 
   const year = (q) => t().note.year(q.year, q.circa === true);

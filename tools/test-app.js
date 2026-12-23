@@ -31,6 +31,7 @@
  *   로그인    본 앱에는 없음 · 누르기 전에는 Firebase 요청 0건 · 세 언어 · 로그인·새로고침·로그아웃 · 취소·막힘·연결 실패
  *             · 카카오톡 안에서는 안내만 · 320x568 (Firebase 는 가짜로 바꿔 넣는다)
  *   동기화    기기 두 대와 가짜 서버 — 합치기 · 빼기 · 오프라인 · 도중에 담기 · 늦은 시계 · 다른 계정 · 계정 삭제
+ *   처리방침  /privacy/ 세 언어 · 판권면과 로그인 종이의 링크 · 본 앱 문구는 그대로
  *   공통      페이지 에러 없음, 가로 스크롤 없음 */
 
 const fs = require("fs");
@@ -1408,6 +1409,52 @@ async function suiteSync(browser) {
   await s.context().close();
 }
 
+/* ── 개인정보 처리방침 (/privacy/) ─────────────────── */
+async function suitePrivacy(browser) {
+  const p = await freshPage(browser, { viewport: { width: 320, height: 568 }, locale: "ko-KR" }, "privacy/");
+  const looks = [];
+  for (const code of ["ko", "en", "vi"]) {
+    await p.click(`nav a[href="#${code}"]`);
+    await p.waitForFunction((c) => document.documentElement.lang === c, code, { timeout: 3000 });
+    looks.push(await p.evaluate((c) => {
+      const open = [...document.querySelectorAll("article")].filter((a) => !a.hidden);
+      return { only: open.length === 1 && open[0].id === c && document.documentElement.lang === c, h2: open[0].querySelectorAll("h2").length, dt: open[0].querySelectorAll("dt").length,
+        links: open[0].querySelectorAll("a[href^=https]").length, mail: open[0].querySelector(".mail a")?.getAttribute("href"), wide: document.documentElement.scrollWidth - innerWidth };
+    }, code));
+  }
+  report.check("처리방침 — 고른 언어 하나만, 320px 에서 옆 넘침 없음", looks.every((l) => l.only && l.wide <= 0), JSON.stringify(looks.map((l) => [l.only, l.wide])));
+  report.check("처리방침 — 세 언어의 항목 수가 같고 연락처가 있음", looks.every((l) => l.h2 === 7 && l.dt === 14 && l.links === 3 && l.mail === "mailto:hello@motimoti.page"), JSON.stringify(looks.map((l) => [l.h2, l.dt, l.links])));
+  await p.context().close();
+  const raw = fs.readFileSync(path.join(ROOT, "privacy", "index.html"), "utf8");
+  report.check("처리방침 — HTML 에 메일 주소 없음, 스크립트가 꺼져도 읽힘", !/hello@/.test(raw) && !/<article[^>]*hidden/.test(raw));
+
+  const m = await freshPage(browser, { locale: "ko-KR" });
+  const mainLine = await m.evaluate(() => { fillColophon(); const el = document.getElementById("colophon-text-3"); return { same: el.textContent === t().colophon.text3, links: el.querySelectorAll("a").length }; });
+  report.check("본 앱 — 로그인을 열기 전에는 판권면 문구 그대로", mainLine.same && mainLine.links === 0);
+  await m.context().close();
+
+  const { page: s } = await openDevice(browser, { sub: "staging/ko/3/", viewport: { width: 320, height: 568 } });
+  const lines = await s.evaluate(() => ["en", "vi", "ko"].map((code) => {
+    setLang(code); fillColophon();
+    const el = document.getElementById("colophon-text-3");
+    return el.textContent.startsWith(LOGIN_UI[code].privacyLine) && new URL(el.querySelector("a").href).pathname + new URL(el.querySelector("a").href).hash === `/staging/privacy/#${code}`;
+  }));
+  report.check("스테이징 — 판권면에 계정 이야기와 처리방침 링크(명언 주소에서도, 세 언어)", lines.every(Boolean));
+  await s.click("#favorites-nav-btn");
+  await s.click("#login-btn");
+  await s.locator("#login-action", { hasText: "Google로 계속하기" }).waitFor({ timeout: 5000 });
+  await s.waitForTimeout(400);
+  const legal = await s.evaluate(() => { const r = document.getElementById("login-sheet").getBoundingClientRect(); return { text: document.getElementById("login-legal").textContent, inside: r.top >= 0 && r.bottom <= innerHeight + 1 }; });
+  report.check("로그인 종이 — 만 14세 이상 한 줄과 처리방침 링크, 화면 안", legal.text === "만 14세 이상만 로그인할 수 있습니다. 개인정보 처리방침" && legal.inside, legal.text);
+  const [policy] = await Promise.all([s.context().waitForEvent("page"), s.click("#login-legal a")]);
+  await policy.waitForLoadState();
+  report.check("링크를 누르면 처리방침이 열림", (await policy.locator("article:visible h1").textContent()) === "motimoti 개인정보 처리방침");
+  await s.locator("#login-action").click();
+  await s.locator("#login-action", { hasText: "로그아웃" }).waitFor({ timeout: 3000 });
+  report.check("로그인한 뒤에는 그 줄이 사라짐", await s.locator("#login-legal").isHidden());
+  await s.context().close();
+}
+
 /* ── 실행 ─────────────────────────────────────────── */
 (async () => {
   const { server, url } = await startServer();
@@ -1417,7 +1464,7 @@ async function suiteSync(browser) {
   try {
     browser = await chromium.launch(launchOpts);
     const only = process.argv.slice(2); // 이름을 주면 그것만: node tools/test-app.js 로그인 동기화
-    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin], ["동기화", suiteSync]]) {
+    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin], ["동기화", suiteSync], ["처리방침", suitePrivacy]]) {
       if (only.length && !only.includes(name)) continue;
       try {
         await suite(browser);

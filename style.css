@@ -935,6 +935,28 @@ button.favorite-item-author:focus-visible {
   outline-offset: 3px;
 }
 
+.login-legal {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.login-legal a,
+.colophon-privacy a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.login-legal a:focus-visible,
+.colophon-privacy a:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
 .login-status {
   color: var(--accent-text);
 }

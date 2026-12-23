@@ -34,6 +34,9 @@ const BACKUP_KEY = `${KEY_PREFIX}motimoti-favorites-backup`;
 const LOGIN_UI = {
   ko: {
     login: "로그인",
+    age: "만 14세 이상만 로그인할 수 있습니다.",
+    privacy: "개인정보 처리방침",
+    privacyLine: "즐겨찾기와 설정은 이 기기에 저장됩니다. 로그인하면 즐겨찾기는 계정에도 저장됩니다. 방문은 쿠키 없이, 누구인지 모르게 셉니다.",
     account: "계정",
     why: "구글 계정으로 로그인하면 즐겨찾기를 다른 기기에서도 볼 수 있습니다.",
     optional: "로그인하지 않아도 모든 기능을 그대로 쓸 수 있습니다.",
@@ -67,6 +70,9 @@ const LOGIN_UI = {
   },
   en: {
     login: "Log in",
+    age: "You must be 14 or older to log in.",
+    privacy: "Privacy policy",
+    privacyLine: "Favorites and settings are stored on this device. If you log in, favorites are also stored in your account. We count visits without cookies and without knowing who you are.",
     account: "Account",
     why: "Log in with Google to see your favorites on your other devices.",
     optional: "Everything here works without logging in.",
@@ -100,6 +106,9 @@ const LOGIN_UI = {
   },
   vi: {
     login: "Đăng nhập",
+    age: "Bạn phải từ 14 tuổi trở lên để đăng nhập.",
+    privacy: "Chính sách quyền riêng tư",
+    privacyLine: "Mục yêu thích và cài đặt được lưu trên thiết bị này. Nếu bạn đăng nhập, mục yêu thích cũng được lưu trong tài khoản. Chúng tôi đếm lượt truy cập không dùng cookie và không biết bạn là ai.",
     account: "Tài khoản",
     why: "Đăng nhập bằng Google để xem mục yêu thích trên các thiết bị khác.",
     optional: "Không đăng nhập vẫn dùng được mọi tính năng.",
@@ -132,6 +141,20 @@ const LOGIN_UI = {
     retry: "Thử lại",
   },
 };
+
+// 로그인을 연 곳인가 — 판권면(app.js)도 이것을 보고 개인정보 한 줄을 고른다.
+function loginOpen() {
+  return Boolean(IS_STAGING ? FIREBASE_CONFIG.staging : FIREBASE_CONFIG.main);
+}
+
+function privacyLink() {
+  const a = document.createElement("a");
+  a.href = new URL(`privacy/#${lang}`, APP_BASE).href;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = LOGIN_UI[lang].privacy;
+  return a;
+}
 
 (function startLogin() {
   const config = IS_STAGING ? FIREBASE_CONFIG.staging : FIREBASE_CONFIG.main;
@@ -409,7 +432,8 @@ const LOGIN_UI = {
   [action, second, third].forEach((b) => { b.type = "button"; });
   const links = make("div", "login-links");
   links.append(second, third);
-  sheet.append(grip, title, text, small, status, action, links);
+  const legal = make("p", "login-legal", "login-legal");
+  sheet.append(grip, title, text, small, status, action, links, legal);
   document.body.append(sheet);
   wirePaper(sheet);
 
@@ -472,6 +496,11 @@ const LOGIN_UI = {
       node.disabled = Boolean(b && b[2]);
     });
     links.hidden = !shown.second;
+    legal.hidden = Boolean(user) || inAppBrowser;
+    if (legal.lang !== lang) {
+      legal.lang = lang;
+      legal.replaceChildren(`${s.age} `, privacyLink());
+    }
   }
 
   const press = (which) => () => {
