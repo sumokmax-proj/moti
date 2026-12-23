@@ -32,6 +32,7 @@
  *             · 카카오톡 안에서는 안내만 · 320x568 (Firebase 는 가짜로 바꿔 넣는다)
  *   동기화    기기 두 대와 가짜 서버 — 합치기 · 빼기 · 오프라인 · 도중에 담기 · 늦은 시계 · 다른 계정 · 계정 삭제
  *   처리방침  /privacy/ 세 언어 · 판권면과 로그인 종이의 링크 · 본 앱 문구는 그대로
+ *   글꼴      파일·라이선스 · 모든 페이지가 fonts/ 로 그려짐 · Google 글꼴 요청 0건
  *   공통      페이지 에러 없음, 가로 스크롤 없음 */
 
 const fs = require("fs");
@@ -56,7 +57,7 @@ const QUOTE_COUNT = loadQuotes().quotes.length;
    앱은 정적 파일뿐이다(GitHub Pages 와 같다). 저장소 폴더를 그대로 내준다.
    명언별 페이지(/ko/42/ 등)는 배포 때처럼 tools/build-pages.js 로 임시 폴더에 만들어
    그 폴더를 먼저 찾는다. 시험용 「뺀 쪽」 하나(id 9999)도 함께 만든다. */
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain" };
 const PAGES = fs.mkdtempSync(path.join(os.tmpdir(), "moti-pages-"));
 const RETIRED_SAMPLE = { 9999: { date: "2026-11-14", reason: { ko: "시험용으로 뺀 쪽입니다.", en: "A page taken out for the test." } } };
 const BUILT = build({ out: PAGES, site: "https://motimoti.page/", retired: RETIRED_SAMPLE });
@@ -1455,6 +1456,31 @@ async function suitePrivacy(browser) {
   await s.context().close();
 }
 
+/* ── 글꼴 (fonts/) — Google 에서 부르지 않는다 ─────────── */
+async function suiteFonts(browser) {
+  const css = fs.readFileSync(path.join(ROOT, "fonts", "hahmlet.css"), "utf8");
+  const files = [...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+  const missing = files.filter((f) => !fs.existsSync(path.join(ROOT, "fonts", f)));
+  report.check("글꼴 파일이 모두 있고 라이선스도 함께", files.length === 184 && missing.length === 0 && fs.existsSync(path.join(ROOT, "fonts", "OFL.txt")), missing[0]);
+  const ctx = await browser.newContext({ locale: "ko-KR" });
+  const google = [];
+  const bad = [];
+  ctx.on("request", (r) => { if (/googleapis|gstatic/.test(r.url())) google.push(r.url()); });
+  ctx.on("response", (r) => { if (/\/fonts\//.test(r.url()) && r.status() !== 200) bad.push(r.url()); });
+  const page = await ctx.newPage();
+  const drawn = [];
+  for (const sub of ["", "ko/3/", "staging/", "staging/en/3/", "privacy/", "ig/"]) {
+    const res = await page.goto(appUrl + sub, { waitUntil: "networkidle" });
+    drawn.push([sub || "/", res.status(), await page.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.fonts].filter((f) => f.status === "loaded").length;
+    })]);
+  }
+  report.check("모든 페이지가 사이트 안의 글꼴로 그려짐", bad.length === 0 && drawn.every(([, status, n]) => status === 200 && n > 0), drawn.map((d) => `${d[0]} ${d[2]}`).join(" · "));
+  report.check("Google 글꼴 요청 0건", google.length === 0, google[0]);
+  await ctx.close();
+}
+
 /* ── 실행 ─────────────────────────────────────────── */
 (async () => {
   const { server, url } = await startServer();
@@ -1464,7 +1490,7 @@ async function suitePrivacy(browser) {
   try {
     browser = await chromium.launch(launchOpts);
     const only = process.argv.slice(2); // 이름을 주면 그것만: node tools/test-app.js 로그인 동기화
-    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin], ["동기화", suiteSync], ["처리방침", suitePrivacy]]) {
+    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin], ["동기화", suiteSync], ["처리방침", suitePrivacy], ["글꼴", suiteFonts]]) {
       if (only.length && !only.includes(name)) continue;
       try {
         await suite(browser);

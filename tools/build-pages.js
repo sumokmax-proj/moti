@@ -196,9 +196,7 @@ function igPage(template, posts, byId) {
   <title>인스타그램에 올린 문장 · motimoti</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;600&display=swap" />
+  <link rel="stylesheet" href="fonts/hahmlet.css?v=${v}" />
   <link rel="stylesheet" href="tokens.css?v=${v}" />
   <style>
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-kr); -webkit-font-smoothing: antialiased; }
