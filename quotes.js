@@ -11,7 +11,7 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 218
+// 다음 id: 228
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (38개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (40개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -66,13 +66,16 @@
 //       id 189 톨스토이   Louise and Aylmer Maude
 //       id 190 레오나르도 Jean Paul Richter
 //       id 195 위고      Isabel F. Hapgood
+//       id 223 미겔 데 세르반테스 John Ormsby
+//       id 226 붓다 F. Max Müller
 //
-//  3) 자체 번역 (61개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (69개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
-//     208,209,210,211,212,213,214,217.
-//     (59·114·115·129·197 은 한국어 원문이라 text.en 만 자체 번역이다.)
+//     208,209,210,211,212,213,214,217,
+//     218,219,220,221,222,224,225,227.
+//     (59·114·115·129·197·221 은 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
 // translator 가 없다는 것은 자체 번역이라는 뜻이다. 이 규칙을 바꾸지 말 것.
@@ -82,7 +85,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~217
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -122,13 +125,18 @@
 //      198 광무제는 『후한서』가 전하는 말로, 말한 사람을 저자로 적는다(187 과 같은 방식). 201 범중엄은 「其必曰」 뒤의 말을 옮겼다.
 //      202 의 조조(鼂錯)는 한나라 대신이다. 205 멜빌은 앞의 「But」 을 떼고 첫 글자를 대문자로 올렸다.
 //      208 겐코는 활쏘기 스승의 말을 겐코가 적은 것으로, 문장 뒤가 쉼표로 이어지는 데서 발췌했다. 211 실러·212 세네카·213 테렌티우스는
-//      희곡 인물의 대사라 작가를 저자로 적는다. 216 베이컨은 문장 중간이라 첫 글자를 대문자로 올렸다.)
+//      희곡 인물의 대사라 작가를 저자로 적는다. 216 베이컨은 문장 중간이라 첫 글자를 대문자로 올렸다.
+//      218 진승은 『사기』가 전하는 말이다. 219 묵자는 짝을 이룬 문장의 앞 절, 220 홍자성은 뒷짝을 발췌했다.
+//      221 양사언은 『가곡원류』의 표기를 original 에 두고 text.ko 는 표준 표기로 적었다(115 와 같다). 『청구영언』에는 무명씨로 실려 있다.
+//      223 세르반테스는 문장의 앞부분(원문·영역 모두 쌍반점 앞)을 발췌하고 마침표를 찍었다. 225 룩셈부르크의 손글씨 원고에는
+//      「der Andersdenkenden」 으로 적혀 있다고 한다(독일어 위키인용집) — sourceUrl 의 인쇄본 문구를 따랐다. 226 은 『법구경』으로 붓다의 말로 전한다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
 //     42(유묵, 보물 제569-2호), 50(Cook 1913 1권 506쪽),
 //     52(베겔러에게 보낸 편지 1801.11.16), 55(Harper's Monthly 1932, 165권 987호 406쪽),
-//     188(키르케고르 일기 1843, 『유고』 IV A 164 — 위키인용집 Sourced 칸. 덴마크어 원본 SKS 는 이 환경에서 열지 못했다)
+//     188(키르케고르 일기 1843, 『유고』 IV A 164 — 위키인용집 Sourced 칸. 덴마크어 원본 SKS 는 이 환경에서 열지 못했다),
+//     222(『잡기장』 K 293 — 독일어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -4028,5 +4036,221 @@ const QUOTES = [
     circa: true,
     sourceUrl: "https://pl.wikisource.org/wiki/Pie%C5%9B%C5%84_filaret%C3%B3w",
     tags: ["passion", "challenge"],
+  },
+  {
+    id: 218,
+    text: {
+      ko: "왕후장상에 어찌 씨가 따로 있겠는가!",
+      en: "Kings and lords, generals and ministers — are they born of some special seed?",
+    },
+    author: {
+      ko: "진승",
+      en: "Chen Sheng",
+    },
+    original: "王侯將相寧有種乎！",
+    lang: "lzh",
+    source: {
+      ko: "『사기』 권48 「진섭세가」, 대택향에서 무리에게 한 말(기원전 209년)",
+      en: "*Records of the Grand Historian*, vol. 48, House of Chen She — to his men at Dazexiang (209 BCE)",
+    },
+    kind: "speech",
+    year: -209,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B7048",
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 219,
+    text: {
+      ko: "뜻이 굳세지 않은 사람은 지혜가 끝까지 이르지 못한다.",
+      en: "If the will is not strong, the wisdom will not reach its end.",
+    },
+    author: {
+      ko: "묵자",
+      en: "Mozi",
+    },
+    original: "志不彊者智不達",
+    lang: "lzh",
+    source: {
+      ko: "『묵자』 수신편",
+      en: "*Mozi*, \"Self-Cultivation\" (Xiushen)",
+    },
+    year: -400,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%A2%A8%E5%AD%90/%E4%BF%AE%E8%BA%AB",
+    tags: ["perseverance", "success"],
+  },
+  {
+    id: 220,
+    text: {
+      ko: "지난 잘못을 뉘우치는 것은, 앞으로의 잘못을 막는 것만 못하다.",
+      en: "Regretting past mistakes is not as good as preventing future ones.",
+    },
+    author: {
+      ko: "홍자성",
+      en: "Hong Zicheng",
+    },
+    original: "悔既往之失，不如防將來之非。",
+    lang: "lzh",
+    source: {
+      ko: "『채근담』",
+      en: "*Caigentan* (Vegetable Root Discourse)",
+    },
+    year: 1590,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%8F%9C%E6%A0%B9%E8%AD%9A",
+    tags: ["failure", "preparation"],
+  },
+  {
+    id: 221,
+    text: {
+      ko: "태산이 높다 하되 하늘 아래 뫼이로다. 오르고 또 오르면 못 오를 리 없건마는, 사람이 제 아니 오르고 뫼를 높다 하도다.",
+      en: "They say Mount Tai is high, yet it is a hill beneath the sky. Climb, and climb again, and there is no reason you cannot reach the top; but people do not climb, and say the hill is high.",
+    },
+    author: {
+      ko: "양사언",
+      en: "Yang Sa-eon",
+    },
+    original: "泰山이 놉다 ᄒᆞ되 하늘 아ᄅᆡ 뫼히로다 / 오르고 ᄯᅩ 오르면 못 오를 理 업건마는 / ᄉᆞᄅᆞᆷ이 제 아니 오르고 뫼흘 놉다 ᄒᆞ돗다",
+    lang: "ko",
+    source: {
+      ko: "시조 「태산이 높다 하되」, 『가곡원류』에 양사언의 작품으로 실림",
+      en: "Sijo \"They Say Mount Tai Is High,\" given as Yang Sa-eon's in the anthology *Gagok wollyu*",
+    },
+    year: 1560,
+    circa: true,
+    sourceUrl: "https://ko.wikisource.org/wiki/%ED%83%9C%EC%82%B0%EC%9D%B4_%EB%86%92%EB%8B%A4_%ED%95%98%EB%90%98",
+    tags: ["challenge", "perseverance"],
+  },
+  {
+    id: 222,
+    text: {
+      ko: "달라지면 더 나아질지는 물론 말할 수 없다. 그러나 이만큼은 말할 수 있다. 좋아지려면 달라져야 한다.",
+      en: "I cannot say, of course, whether things will get better if they change; but this much I can say: they must change if they are to be good.",
+    },
+    author: {
+      ko: "게오르크 크리스토프 리히텐베르크",
+      en: "Georg Christoph Lichtenberg",
+    },
+    original: "Ich kann freilich nicht sagen, ob es besser werden wird wenn es anders wird; aber so viel kann ich sagen, es muß anders werden, wenn es gut werden soll.",
+    lang: "de",
+    source: {
+      ko: "『잡기장(Sudelbücher)』 K권 293",
+      en: "*Sudelbücher* (Waste Books), notebook K, no. 293",
+    },
+    year: 1793,
+    circa: true,
+    sourceUrl: "https://de.wikiquote.org/wiki/Georg_Christoph_Lichtenberg",
+    cited: true,
+    tags: ["challenge", "hope"],
+  },
+  {
+    id: 223,
+    text: {
+      ko: "산초여, 자유는 하늘이 사람들에게 준 가장 귀한 선물 가운데 하나다.",
+      en: "Freedom, Sancho, is one of the most precious gifts that heaven has bestowed upon men.",
+    },
+    author: {
+      ko: "미겔 데 세르반테스",
+      en: "Miguel de Cervantes",
+    },
+    translator: {
+      en: "John Ormsby",
+      enUrl: "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+    },
+    original: "La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos",
+    lang: "es",
+    source: {
+      ko: "『돈키호테』 2부 58장, 돈키호테의 말",
+      en: "*Don Quixote*, part 2, ch. 58, spoken by Don Quixote",
+    },
+    year: 1615,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2000/pg2000.txt",
+    tags: ["freedom"],
+  },
+  {
+    id: 224,
+    text: {
+      ko: "나는 쓰려고 공부하지 않고, 가르치려고는 더더욱 아니다(내게는 지나친 교만일 것이다). 다만 공부하면 덜 무지해지는지 보려는 것이다.",
+      en: "I do not study in order to write, still less to teach (which in me would be boundless pride), but only to see whether by studying I may be less ignorant.",
+    },
+    author: {
+      ko: "소르 후아나 이네스 데 라 크루스",
+      en: "Sor Juana Inés de la Cruz",
+    },
+    original: "Yo no estudio para escribir, ni menos para enseñar (que fuera en mí desmedida soberbia), sino sólo por ver si con estudiar ignoro menos.",
+    lang: "es",
+    source: {
+      ko: "「소르 필로테아에게 보내는 답신」(1691)",
+      en: "*Reply to Sor Filotea de la Cruz* (1691)",
+    },
+    kind: "letter",
+    year: 1691,
+    sourceUrl: "https://es.wikisource.org/wiki/Respuesta_a_sor_Filotea_de_la_Cruz",
+    tags: ["passion", "preparation"],
+  },
+  {
+    id: 225,
+    text: {
+      ko: "자유란 언제나 오직, 다르게 생각하는 사람의 자유다.",
+      en: "Freedom is always only the freedom of the one who thinks differently.",
+    },
+    author: {
+      ko: "로자 룩셈부르크",
+      en: "Rosa Luxemburg",
+    },
+    original: "Freiheit ist immer nur Freiheit des anders Denkenden.",
+    lang: "de",
+    source: {
+      ko: "『러시아 혁명에 대하여』(1918년 옥중 집필, 유고) 4장 난외 주",
+      en: "*The Russian Revolution* (written in prison, 1918; published posthumously), ch. 4, marginal note",
+    },
+    year: 1918,
+    sourceUrl: "https://www.marxists.org/deutsch/archiv/luxemburg/1918/russrev/teil4.htm",
+    tags: ["freedom"],
+  },
+  {
+    id: 226,
+    text: {
+      ko: "자기야말로 자기의 주인이다. 다른 누가 주인이 될 수 있겠는가?",
+      en: "Self is the lord of self, who else could be the lord?",
+    },
+    author: {
+      ko: "붓다",
+      en: "The Buddha",
+    },
+    translator: {
+      en: "F. Max Müller",
+      enUrl: "https://www.gutenberg.org/cache/epub/2017/pg2017.txt",
+    },
+    original: "Attā hi attano nātho, ko hi nātho paro siyā?",
+    lang: "pi",
+    source: {
+      ko: "『법구경(담마파다)』 160",
+      en: "*Dhammapada*, verse 160",
+    },
+    year: -250,
+    circa: true,
+    sourceUrl: "https://ancient-buddhist-texts.net/Texts-and-Translations/Dhammapada/12-Self.htm",
+    tags: ["freedom", "perseverance"],
+  },
+  {
+    id: 227,
+    text: {
+      ko: "하려는 마음이 큰 곳에는 큰 어려움이 있을 수 없다.",
+      en: "Where there is great willingness, there cannot be great difficulty.",
+    },
+    author: {
+      ko: "니콜로 마키아벨리",
+      en: "Niccolò Machiavelli",
+    },
+    original: "nè può essere, dove è grande disposizione, grande difficultà",
+    lang: "it",
+    source: {
+      ko: "『군주론』 26장",
+      en: "*The Prince*, ch. 26",
+    },
+    year: 1532,
+    sourceUrl: "https://it.wikisource.org/wiki/Il_Principe/Capitolo_XXVI",
+    tags: ["success", "challenge"],
   },
 ];

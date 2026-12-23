@@ -730,4 +730,44 @@ const QUOTES_CONTEXT = {
     ko: "대학 시절의 미츠키에비치가 벗들의 모임을 위해 지은 노래다. 바로 앞 구절은 컴퍼스와 저울과 자는 죽은 덩어리에나 쓰라고 한다. 뒤에는 「가슴이 불타는 곳에서는」이라는 말이 이어진다. 나라를 잃은 폴란드의 학생들은 비밀 모임에서 함께 공부했고, 훗날 당국의 조사를 받았다. 미츠키에비치도 갇혔다가 러시아로 추방되었다.",
     en: "Mickiewicz wrote this song for a circle of friends in his student days. The lines just before say to keep compass, scales and measures for dead blocks of matter; the next stanza begins \"for where hearts are burning.\" Poland had lost its state, and its students met in secret societies to study together. The authorities later investigated them, and Mickiewicz was imprisoned and then exiled to Russia.",
   },
+  218: {
+    ko: "진승은 남의 밭을 갈던 사람이다. 기원전 209년, 변방으로 끌려가던 구백 명이 큰비에 길이 막혀 기한을 놓쳤다. 진나라 법으로는 모두 목을 베일 죄였다. 진승은 무리를 모아 어차피 죽을 바에는 큰 이름을 남기자며 이렇게 외쳤다. 사마천은 그가 젊은 날 밭두렁에서 「제비와 참새가 어찌 기러기와 고니의 뜻을 알겠는가」 하고 탄식한 일도 적어 두었다.",
+    en: "Chen Sheng had been a hired hand in other men's fields. In 209 BCE nine hundred conscripts bound for the frontier were cut off by heavy rain and missed their deadline; under Qin law that meant beheading for all. Chen called them together, said that if they must die they should die for a great name, and cried out these words. Sima Qian also records his sigh as a young labourer: how should sparrows know the ambition of the wild swan?",
+  },
+  219: {
+    ko: "「몸을 닦음」이라는 제목의 짧은 글에 나온다. 바로 뒤에는 「말에 믿음이 없는 사람은 행동도 열매를 맺지 못한다」가 이어지고, 「근원이 흐리면 흐르는 물도 맑지 않다」는 말도 나온다. 묵자는 말로만 가르치지 않았다. 초나라가 송나라를 치려 한다는 소식에 열흘을 걸어가, 모의 공성전으로 상대를 거듭 막아 내 전쟁을 말렸다고 전한다.",
+    en: "This comes from a short chapter called \"Self-Cultivation.\" The next words are that one whose speech cannot be trusted will not see his actions bear fruit, and a little later: when the source is muddy, the stream does not run clear. Mozi did not teach by words alone. It is told that, hearing Chu meant to attack Song, he walked ten days to Chu and beat its strategist again and again in a mock siege until the war was called off.",
+  },
+  220: {
+    ko: "『채근담』은 짧은 글을 모은 책이다. 제목의 「채근」은 나물 뿌리를 뜻한다. 이 문장은 짝을 이룬 글의 뒷짝이고, 앞짝은 「아직 이루지 못한 공을 꾀하는 것은 이미 이룬 일을 지키는 것만 못하다」이다. 뉘우치지 말라는 말은 아니다. 뒤를 돌아보던 힘을 앞으로 돌려 보라는 권유다. 한 줄씩 아무 데나 펼쳐 읽기 좋은 책이니 직접 펼쳐 보자.",
+    en: "The *Caigentan* is a book of short sayings; the title means \"vegetable roots.\" This is the second half of a pair. The first half says that planning a success not yet won is not as good as keeping what has already been achieved. It does not forbid regret. It suggests turning the strength spent on looking back toward what is still to come. It is a good book to open anywhere and read a line at a time.",
+  },
+  221: {
+    ko: "한국 사람이라면 한 번쯤 외워 본 시조다. 태산은 옛사람들이 높은 산의 대명사로 부르던 중국의 산이다. 지은이는 조선의 문인 양사언으로 알려져 있지만, 옛 노래책의 기록이 서로 다르다. 『가곡원류』는 양사언의 작품이라 하고, 『청구영언』은 이름 모를 이의 작품으로 싣는다. 끝 줄의 낱말도 책마다 조금씩 다르다. 여기서는 『가곡원류』를 따랐다.",
+    en: "Most Koreans have learned this sijo, a traditional three-line poem, by heart at some point. Mount Tai, in China, was the old byword for a high mountain. The poem is known as the work of Yang Sa-eon, a writer of the Joseon dynasty, but the old songbooks disagree: *Gagok wollyu* gives it to him, while *Cheonggu yeongeon* prints it as anonymous. The wording of the last line also varies. The text here follows *Gagok wollyu*.",
+  },
+  222: {
+    ko: "리히텐베르크는 괴팅겐의 실험 물리학 교수였다. 번개가 갈라지는 듯한 방전 무늬 「리히텐베르크 도형」에 그의 이름이 남아 있다. 그는 떠오르는 생각을 공책에 적어 두고 스스로 「잡기장」이라 불렀는데, 이 글들은 죽은 뒤에야 세상에 나왔다. 약속할 수 없는 것은 약속하지 않고, 말할 수 있는 것만 말한다. 실험하는 사람다운 문장이다.",
+    en: "Lichtenberg was a professor of experimental physics at Göttingen; the branching, lightning-like discharge patterns called Lichtenberg figures keep his name. He jotted down passing thoughts in notebooks he called his \"waste books,\" and they were published only after his death. He does not promise what he cannot promise, and says only as much as he can. It is a sentence worthy of a man of experiments.",
+  },
+  223: {
+    ko: "돈키호테와 산초는 공작 부부의 성에서 오래 대접을 받다가 마침내 길을 나섰다. 탁 트인 들판에 서자 돈키호테는 되살아난 듯 산초를 돌아보며 이 말을 한다. 땅이 품은 보물도 바다가 감춘 보물도 자유와는 견줄 수 없고, 자유를 위해서라면 목숨도 걸 만하다고. 푸짐한 대접도 갚아야 할 빚이 되면 마음을 묶는다는 것이 그의 생각이다.",
+    en: "Don Quixote and Sancho have been guests for a long while at the castle of a duke and duchess and are at last on the road again. Out in the open country the knight feels himself revive, and he turns to Sancho with these words. No treasure held by the earth or hidden in the sea can compare with freedom, he says, and life itself may be ventured for it. Even generous hospitality, to him, had been a kind of tie.",
+  },
+  224: {
+    ko: "멕시코의 수녀이자 시인이던 소르 후아나는 학문에 매달린다는 꾸짖음을 받았다. 「필로테아 수녀」라는 이름으로 편지를 보낸 사람은 사실 푸에블라의 주교였다. 이 답신에서 그는 겸손한 말투로, 그러나 물러서지 않고 자신이 왜 공부하는지 밝힌다. 몇 해 뒤 그는 아끼던 책들을 팔아야 했고, 전염병에 걸린 수녀들을 돌보다 1695년 세상을 떠났다.",
+    en: "Sor Juana, a nun and poet in Mexico, had been reproached for giving herself to learning. The letter came signed \"Sor Filotea,\" but its author was in fact the Bishop of Puebla. In this reply she explains, in humble tones and without giving ground, why she studies. A few years later she was forced to sell her books, and in 1695 she died of plague caught while nursing her sisters.",
+  },
+  225: {
+    ko: "감옥에서 쓴 원고의 왼쪽 여백에 적힌 메모다. 룩셈부르크는 혁명을 지지하면서도, 혁명 정부가 반대하는 목소리를 막는 것을 비판했다. 바로 앞 문장은 이렇다. 「정부를 따르는 이들만의 자유, 한 당의 당원들만의 자유는, 그들이 아무리 많아도 자유가 아니다.」 그는 1919년 1월 베를린에서 살해되었고, 이 원고는 그가 죽은 뒤에 책으로 나왔다.",
+    en: "This is a note in the left margin of a manuscript written in prison. Luxemburg supported the revolution in Russia, and criticised its government for silencing opposition. The sentence before it reads: freedom only for the supporters of the government, only for the members of one party, however numerous they may be, is no freedom. She was murdered in Berlin in January 1919, and the manuscript was published after her death.",
+  },
+  226: {
+    ko: "『법구경』은 붓다의 말로 전해 오는 짧은 시를 모은 팔리어 경전이다. 이 구절은 「자기」를 다룬 장에 있다. 뒤이어 「자기를 잘 다스린 사람은 얻기 어려운 주인을 얻는다」고 한다. 바로 앞 구절은 남을 가르치는 대로 먼저 자신이 행하라면서, 「참으로 자기를 다스리기가 어렵다」고 털어놓는다. 「주인」으로 옮긴 나타(nātha)에는 의지할 곳이라는 뜻도 있다.",
+    en: "The *Dhammapada* is a Pali collection of short verses handed down as the Buddha's words. This one stands in the chapter on the self, and goes on: with self well subdued, a man finds a lord such as few can find. The verse before it tells us to act as we teach others to act, and admits that \"one's own self is indeed difficult to subdue.\" The word rendered \"lord,\" *nātha*, also means a protector, someone to rely on.",
+  },
+  227: {
+    ko: "『군주론』의 마지막 장이다. 차갑게 권력을 분석하던 글이 여기서 뜨거운 호소로 바뀐다. 마키아벨리는 외세에 짓밟힌 이탈리아를 구할 때가 무르익었다며 메디치 가문에 나서라고 권한다. 그는 이 책을 쓰기 얼마 전 메디치에 맞선 음모에 얽혔다는 누명으로 고문을 받고 풀려났다. 책은 그가 죽은 뒤인 1532년에 인쇄되었다.",
+    en: "This is the last chapter of *The Prince*, where the cool analysis of power turns into a burning appeal. The time is ripe, Machiavelli says, to rescue an Italy trampled by foreign powers, and he urges the Medici to take the lead. Not long before writing the book he had been falsely implicated in a plot against that same family, tortured, and released. It was printed in 1532, after his death.",
+  },
 };
