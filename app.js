@@ -508,6 +508,7 @@ function getFavorites() {
 
 function saveFavorites(favorites) {
   localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+  document.dispatchEvent(new Event("motimoti:favorites")); // sync.js 가 듣는다
 }
 
 function isFavorite(id) {

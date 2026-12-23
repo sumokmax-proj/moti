@@ -1,11 +1,14 @@
-/* 로그인 — 「어느 기기에서든 즐겨찾기」 (FAVORITES_SYNC_PLAN.md)
- *
- * 지금은 로그인만 되는 시험판이다(기획서 9장 2단계). 즐겨찾기는 아직 맞추지 않는다.
+/* 로그인과 즐겨찾기 동기화 — 「어느 기기에서든 즐겨찾기」 (FAVORITES_SYNC_PLAN.md)
  *
  * - 설정이 있는 곳에서만 보인다. 본 앱(main)은 null 이라 버튼도 종이도 만들지 않는다.
  * - Firebase 는 「로그인」을 누르거나 이미 로그인한 기기에서만 불러온다. 나머지 사람은
  *   Firebase 에 접속하지 않는다.
  * - firebaseConfig 는 공개되는 값이다(비밀 키가 아니다). 데이터는 접근 규칙이 지킨다.
+ *
+ * - 기기의 목록(motimoti-favorites)이 먼저다. 모양을 바꾸지 않고, 언제 담고 뺐는지만
+ *   motimoti-sync 에 따로 적는다. 이 파일을 떼어 내도 즐겨찾기는 멀쩡하다.
+ * - 서버에는 사람마다 문서 하나: users/{uid} = { v: 1, items: { "42": { on, at } } }.
+ *   뺀 것도 on: false 로 남긴다 — 지우면 다른 기기 때문에 되살아난다.
  *
  * app.js 다음에 불러온다 — 종이(openPaper·wirePaper)와 언어(lang)를 함께 쓴다. */
 const FIREBASE_CONFIG = {
@@ -22,6 +25,11 @@ const FIREBASE_CONFIG = {
 const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/13.5.1";
 // 이 기기에서 로그인했다는 표시. 이것이 있을 때만 앱을 열며 Firebase 를 불러온다.
 const SIGNED_IN_KEY = `${KEY_PREFIX}motimoti-signed-in`;
+// { uid, synced, items: { id: { on, at } }, seen: [id] } — 로그인한 적이 있는 기기에만 있다.
+// seen 은 마지막으로 적을 때의 목록이다. 지금 목록과 견줘 무엇을 담고 뺐는지 안다.
+const SYNC_KEY = `${KEY_PREFIX}motimoti-sync`;
+// 목록을 합치거나 바꾸기 직전의 한 벌. 화면에는 없다 — 잘못됐을 때 손으로 되살리려고 둔다.
+const BACKUP_KEY = `${KEY_PREFIX}motimoti-favorites-backup`;
 
 const LOGIN_UI = {
   ko: {
@@ -29,7 +37,22 @@ const LOGIN_UI = {
     account: "계정",
     why: "구글 계정으로 로그인하면 즐겨찾기를 다른 기기에서도 볼 수 있습니다.",
     optional: "로그인하지 않아도 모든 기능을 그대로 쓸 수 있습니다.",
-    trial: "시험판 — 지금은 로그인만 됩니다. 즐겨찾기는 아직 맞춰지지 않습니다.",
+    synced: (n) => `즐겨찾기 ${n}편 · 동기화됨`,
+    syncing: "즐겨찾기를 맞추는 중…",
+    offline: "이 기기에는 저장되어 있습니다. 연결되면 맞춥니다.",
+    syncFailed: (code) => `즐겨찾기를 맞추지 못했습니다. 이 기기에는 저장되어 있습니다. (${code})`,
+    ask: (n) => `이 기기의 즐겨찾기 ${n}편을 이 계정에 더할까요?`,
+    askNote: "더하지 않으면 이 기기의 목록이 이 계정의 목록으로 바뀝니다.",
+    askYes: "더하기",
+    askNo: "더하지 않기",
+    remove: "계정 삭제",
+    removeAsk: "계정을 삭제할까요?",
+    removeNote: "서버에 저장된 즐겨찾기와 계정이 지워집니다. 이 기기의 즐겨찾기는 남습니다. 확인을 위해 구글 로그인 창이 한 번 더 뜰 수 있습니다.",
+    removeYes: "삭제하기",
+    removing: "삭제하는 중…",
+    removed: "계정을 삭제했습니다.",
+    removeFailed: (code) => `계정을 삭제하지 못했습니다. 다시 해 주세요. (${code})`,
+    keep: "취소",
     google: "Google로 계속하기",
     loading: "준비하는 중…",
     working: "로그인하는 중…",
@@ -47,7 +70,22 @@ const LOGIN_UI = {
     account: "Account",
     why: "Log in with Google to see your favorites on your other devices.",
     optional: "Everything here works without logging in.",
-    trial: "Trial — only logging in works for now. Favorites are not synced yet.",
+    synced: (n) => `${n} ${n === 1 ? "favorite" : "favorites"} · synced`,
+    syncing: "Syncing favorites…",
+    offline: "Saved on this device. It will sync when you’re back online.",
+    syncFailed: (code) => `Couldn’t sync. Your favorites are still saved on this device. (${code})`,
+    ask: (n) => `Add the ${n} ${n === 1 ? "favorite" : "favorites"} on this device to this account?`,
+    askNote: "If you don’t, the list on this device is replaced with this account’s list.",
+    askYes: "Add",
+    askNo: "Don’t add",
+    remove: "Delete account",
+    removeAsk: "Delete your account?",
+    removeNote: "Your account and the favorites stored on the server will be deleted. Favorites on this device stay. Google may ask you to log in once more to confirm.",
+    removeYes: "Delete",
+    removing: "Deleting…",
+    removed: "Your account was deleted.",
+    removeFailed: (code) => `Couldn’t delete the account. Please try again. (${code})`,
+    keep: "Cancel",
     google: "Continue with Google",
     loading: "Getting ready…",
     working: "Logging in…",
@@ -65,7 +103,22 @@ const LOGIN_UI = {
     account: "Tài khoản",
     why: "Đăng nhập bằng Google để xem mục yêu thích trên các thiết bị khác.",
     optional: "Không đăng nhập vẫn dùng được mọi tính năng.",
-    trial: "Bản thử — hiện chỉ đăng nhập được. Mục yêu thích chưa được đồng bộ.",
+    synced: (n) => `${n} câu yêu thích · đã đồng bộ`,
+    syncing: "Đang đồng bộ mục yêu thích…",
+    offline: "Đã lưu trên thiết bị này. Khi có mạng sẽ tự đồng bộ.",
+    syncFailed: (code) => `Không đồng bộ được. Mục yêu thích vẫn được lưu trên thiết bị này. (${code})`,
+    ask: (n) => `Thêm ${n} câu yêu thích trên thiết bị này vào tài khoản này?`,
+    askNote: "Nếu không, danh sách trên thiết bị này sẽ được thay bằng danh sách của tài khoản này.",
+    askYes: "Thêm",
+    askNo: "Không thêm",
+    remove: "Xóa tài khoản",
+    removeAsk: "Xóa tài khoản của bạn?",
+    removeNote: "Tài khoản và mục yêu thích lưu trên máy chủ sẽ bị xóa. Mục yêu thích trên thiết bị này vẫn còn. Google có thể yêu cầu đăng nhập lại một lần để xác nhận.",
+    removeYes: "Xóa",
+    removing: "Đang xóa…",
+    removed: "Đã xóa tài khoản.",
+    removeFailed: (code) => `Không xóa được tài khoản. Vui lòng thử lại. (${code})`,
+    keep: "Hủy",
     google: "Tiếp tục với Google",
     loading: "Đang chuẩn bị…",
     working: "Đang đăng nhập…",
@@ -84,16 +137,243 @@ const LOGIN_UI = {
   const config = IS_STAGING ? FIREBASE_CONFIG.staging : FIREBASE_CONFIG.main;
   if (!config) return;
 
+  let app = null;
   let auth = null;     // { api, instance } — Firebase 를 불러온 뒤에만 있다
   let loading = null;  // 불러오는 중인 약속. 두 번 불러오지 않는다
+  let db = null;       // Firestore. 로그인한 뒤에만 불러온다
   let user = null;
-  let working = false; // 로그인 창이 떠 있다
+  let working = false; // 로그인 창이 떠 있거나 계정을 지우는 중
+  let confirming = false; // 「계정을 삭제할까요?」
+  let removing = false;
   let problem = null;  // 화면에 보일 한 줄을 만드는 함수(언어가 바뀌면 다시 만든다)
+  let syncProblem = null;
 
   const ui = () => LOGIN_UI[lang] || LOGIN_UI.en;
   const wasSignedIn = () => readStored(SIGNED_IN_KEY) === "1";
+  const codeOf = (err) => (err && err.code) || "unknown";
   // 앱 안의 브라우저(카카오톡·인스타그램 등) — 구글이 여기서의 로그인을 막는다.
   const inAppBrowser = /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp|Zalo/i.test(navigator.userAgent);
+
+  /* ── 기기에 적는 것 ────────────────────────────────── */
+
+  function store(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
+    } catch {
+      // 저장소가 막히면 다음에 열 때 처음 로그인처럼 합친다
+    }
+  }
+
+  // 늘 저장소에서 읽는다 — 다른 탭에서도 바뀔 수 있다.
+  function readState() {
+    try {
+      const s = JSON.parse(localStorage.getItem(SYNC_KEY));
+      return s && s.uid && s.items && Array.isArray(s.seen) ? s : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // 화면에 보여 줄 수 있는 명언. 이 기기의 데이터가 옛것이면 새 명언을 모를 수 있다 —
+  // 그때는 기록만 간직하고, 데이터가 새로워지면 그때 목록에 나타난다.
+  function known(id) {
+    const live = QUOTES.find((q) => q.id === id);
+    if (live) return live;
+    const gone = typeof QUOTES_RETIRED !== "undefined" && QUOTES_RETIRED[id];
+    return gone && gone.text ? { id, text: gone.text, author: gone.author } : null;
+  }
+
+  /* 지금 목록과 마지막으로 본 목록을 견줘, 담고 뺀 것에 시각을 적는다.
+     시각은 이미 아는 시각보다 늘 뒤다 — 기기의 시계가 늦어도 방금 한 일이 이긴다. */
+  function record(state) {
+    const now = Date.now();
+    const list = getFavorites().map((f) => f.id);
+    const stamp = (id, on) => {
+      const prev = state.items[id];
+      state.items[id] = { on, at: Math.max(now, prev ? prev.at + 1 : 0) };
+      state.dirty = true;
+    };
+    // 문장을 모르는 옛 명언은 다른 기기에서 보여 줄 수 없다. 이 기기에만 둔다.
+    list.forEach((id) => { if (!state.seen.includes(id) && known(id)) stamp(id, true); });
+    state.seen.forEach((id) => { if (!list.includes(id) && state.items[id]) stamp(id, false); });
+    state.seen = list;
+    return state;
+  }
+
+  function beginState(uid) {
+    backup();
+    const state = record({ uid, synced: false, items: {}, seen: [] });
+    store(SYNC_KEY, state);
+    return state;
+  }
+
+  function backup() {
+    const list = getFavorites();
+    if (list.length) store(BACKUP_KEY, list);
+  }
+
+  // 기록대로 목록을 맞춘다. 원래 있던 것의 차례는 그대로 두고, 새로 온 것은 담은 차례로 붙인다.
+  let applying = false;
+  function applyToList(state) {
+    const before = getFavorites();
+    const list = before.filter((f) => !state.items[f.id] || state.items[f.id].on);
+    Object.keys(state.items).map(Number)
+      .filter((id) => state.items[id].on && !list.some((f) => f.id === id) && known(id))
+      .sort((a, b) => state.items[a].at - state.items[b].at)
+      .forEach((id) => {
+        const q = known(id);
+        list.push({ id, text: q.text, author: q.author });
+      });
+    state.seen = list.map((f) => f.id);
+    if (JSON.stringify(list.map((f) => f.id)) === JSON.stringify(before.map((f) => f.id))) return;
+    applying = true;
+    try {
+      saveFavorites(list);
+    } finally {
+      applying = false;
+    }
+    updateFavoriteButton();
+    if (!favoritesView.classList.contains("hidden")) renderFavoritesList();
+  }
+
+  /* ── 합치기 ────────────────────────────────────────── */
+
+  // 서버에서 온 것은 모양을 확인하고 받는다.
+  function cleanItems(raw) {
+    const out = {};
+    for (const [id, it] of Object.entries(raw || {})) {
+      if (/^\d+$/.test(id) && it && typeof it.on === "boolean" && Number.isFinite(it.at)) out[id] = { on: it.on, at: it.at };
+    }
+    return out;
+  }
+
+  /* 명언마다 나중에 한 일이 이긴다. 처음 맞출 때(first)만은 이 기기에 담긴 것이 늘
+     이긴다 — 처음 로그인은 합치기만 하고 아무것도 잃지 않는다. */
+  function merge(mine, theirs, first = false) {
+    const out = { ...theirs };
+    for (const [id, a] of Object.entries(mine)) {
+      const b = theirs[id];
+      if (!b) out[id] = a;
+      else if (first && a.on && !b.on) out[id] = { on: true, at: Math.max(a.at, b.at + 1) };
+      else if (a.at > b.at || (a.at === b.at && a.on)) out[id] = a;
+    }
+    return out;
+  }
+
+  const sameItems = (a, b) => {
+    const keys = Object.keys(a);
+    return keys.length === Object.keys(b).length && keys.every((k) => b[k] && a[k].on === b[k].on && a[k].at === b[k].at);
+  };
+
+  /* ── 서버와 맞추기 ─────────────────────────────────── */
+
+  const needsAnswer = () => {
+    const state = readState();
+    return Boolean(user && state && state.uid !== user.uid && getFavorites().length);
+  };
+
+  async function loadDb() {
+    if (!db) {
+      const api = await import(`${FIREBASE_SDK}/firebase-firestore-lite.js`);
+      db = { api, store: api.getFirestore(app) };
+    }
+    return db;
+  }
+
+  let syncing = null;
+  let again = false;
+  let syncTimer = null;
+
+  function syncNow() {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+    if (!user || removing || needsAnswer()) return Promise.resolve();
+    if (syncing) {
+      again = true;
+      return syncing;
+    }
+    if (!navigator.onLine) {
+      syncProblem = (s) => s.offline;
+      render();
+      return Promise.resolve();
+    }
+    syncing = syncOnce(user).then(() => {
+      syncProblem = null;
+    }, (err) => {
+      const code = codeOf(err);
+      syncProblem = /unavailable|network|deadline/.test(code) || (err instanceof TypeError) || !navigator.onLine
+        ? (s) => s.offline
+        : (s) => s.syncFailed(code);
+    }).finally(() => {
+      syncing = null;
+      render();
+      if (again) {
+        again = false;
+        if (!syncProblem) syncNow();
+      }
+    });
+    render();
+    return syncing;
+  }
+
+  async function syncOnce(me) {
+    const { api, store: fs } = await loadDb();
+    let state = readState();
+    if (!state || state.uid !== me.uid) state = beginState(me.uid);
+    else {
+      record(state);
+      store(SYNC_KEY, state);
+    }
+    const ref = api.doc(fs, "users", me.uid);
+    // Firestore 는 거래 안에서 자기 것이 아닌 오류를 만나면 멈춰 버린다. 그래서 던지지 않고 들고 나온다.
+    let accountError = null;
+    const merged = await api.runTransaction(fs, async (tx) => {
+      const snap = await tx.get(ref);
+      // 맞춘 적이 있는데 문서가 없다 — 다른 기기에서 계정을 지웠을 수 있다. 지운 계정의
+      // 문서를 되살리지 않게, 계정이 살아 있는지 먼저 본다(지웠으면 여기서 실패한다).
+      accountError = null;
+      if (!snap.exists() && state.synced) await me.reload().catch((err) => { accountError = err || {}; });
+      if (accountError) return null;
+      const theirs = cleanItems(snap.exists() ? snap.data().items : null);
+      const next = merge(state.items, theirs, !state.synced);
+      if (!snap.exists() || !sameItems(next, theirs)) tx.set(ref, { v: 1, items: next });
+      return next;
+    });
+    if (accountError) {
+      if (/user-token-expired|user-not-found|user-disabled/.test(codeOf(accountError))) await auth.api.signOut(auth.instance);
+      throw accountError;
+    }
+    // 기다리는 동안 이 기기에서 또 바꿨을 수 있다. 그것까지 얹어 적는다.
+    if (removing || !user || user.uid !== me.uid) return;
+    const latest = readState();
+    if (latest && latest.uid !== me.uid) return;
+    const now = record(latest || state);
+    now.items = merge(now.items, merged);
+    now.synced = true;
+    now.dirty = !sameItems(now.items, merged);
+    if (now.dirty) again = true;
+    applyToList(now);
+    store(SYNC_KEY, now);
+  }
+
+  // 하트를 누를 때마다 보내지 않고 잠깐 모은다. 로그인한 적 없는 기기에서는 아무것도 하지 않는다.
+  document.addEventListener("motimoti:favorites", () => {
+    if (applying) return;
+    const state = readState();
+    if (!state) return;
+    store(SYNC_KEY, record(state)); // 로그아웃한 동안 한 일도 시각을 적어 둔다
+    if (!user) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(syncNow, 1500);
+  });
+  document.addEventListener("visibilitychange", () => {
+    // 떠날 때는 모아 둔 것을 바로 보내고, 돌아오면 다른 기기에서 한 일을 가져온다.
+    if (!document.hidden || syncTimer) syncNow();
+  });
+  window.addEventListener("online", () => syncNow());
+
+  /* ── 화면 ──────────────────────────────────────────── */
 
   const make = (tag, cls, id) => {
     const node = document.createElement(tag);
@@ -124,32 +404,85 @@ const LOGIN_UI = {
   const status = make("p", "note-line login-status", "login-status");
   status.setAttribute("role", "status");
   const action = make("button", "login-action", "login-action");
-  action.type = "button";
-  const trial = make("p", "note-line", "login-trial");
-  sheet.append(grip, title, text, small, action, status, trial);
+  const second = make("button", "login-second", "login-second");
+  const third = make("button", "login-second", "login-third");
+  [action, second, third].forEach((b) => { b.type = "button"; });
+  const links = make("div", "login-links");
+  links.append(second, third);
+  sheet.append(grip, title, text, small, status, action, links);
   document.body.append(sheet);
   wirePaper(sheet);
 
+  /* 종이의 다섯 모습. 버튼은 [글자, 하는 일, 눌리지 않음]. */
+  function face(s) {
+    if (!user) {
+      return {
+        title: s.login, text: s.why, small: s.optional,
+        status: inAppBrowser ? s.inApp : problem ? problem(s) : "",
+        action: inAppBrowser ? null
+          : working ? [s.working, null, true]
+          : auth ? [s.google, signIn]
+          : loading ? [s.loading, null, true]
+          : [problem ? s.retry : s.loading, loadAuth, !problem],
+      };
+    }
+    const email = user.email || "";
+    if (removing) return { title: email, text: s.removeAsk, small: s.removeNote, action: [s.removing, null, true] };
+    if (confirming) {
+      return {
+        title: email, text: s.removeAsk, small: s.removeNote, status: problem ? problem(s) : "",
+        action: [s.removeYes, removeAccount],
+        second: [s.keep, () => { confirming = false; problem = null; render(); }],
+      };
+    }
+    if (needsAnswer()) {
+      return {
+        title: email, text: s.ask(getFavorites().length), small: s.askNote,
+        action: [s.askYes, () => answer(true)],
+        second: [s.askNo, () => answer(false)],
+        third: [s.logout, signOut],
+      };
+    }
+    const state = readState();
+    const synced = state && state.uid === user.uid && state.synced && !state.dirty;
+    return {
+      title: s.signedInAs, text: email,
+      small: syncProblem ? "" : syncing || !synced ? s.syncing : s.synced(getFavorites().length),
+      status: problem ? problem(s) : syncProblem ? syncProblem(s) : "",
+      action: [s.logout, signOut],
+      second: [s.remove, () => { confirming = true; problem = null; render(); }],
+    };
+  }
+
+  let shown = {};
   function render() {
     const s = ui();
-    const signedIn = Boolean(user);
-    btn.textContent = signedIn || (!auth && wasSignedIn()) ? s.account : s.login;
-    title.textContent = signedIn ? s.signedInAs : s.login;
-    text.textContent = signedIn ? user.email || "" : s.why;
-    small.textContent = s.optional;
-    small.hidden = signedIn;
-    trial.textContent = s.trial;
-    status.textContent = !signedIn && inAppBrowser ? s.inApp : problem ? problem(s) : "";
-    status.hidden = !status.textContent;
-    action.hidden = !signedIn && inAppBrowser;
-    // 불러오지 못했을 때는 같은 버튼이 「다시 시도」가 된다.
-    action.disabled = working || Boolean(loading && !auth);
-    action.textContent = signedIn ? s.logout
-      : working ? s.working
-      : auth ? s.google
-      : loading ? s.loading
-      : problem ? s.retry : s.loading;
+    shown = face(s);
+    btn.textContent = user || (!auth && wasSignedIn()) ? s.account : s.login;
+    const put = (node, words) => {
+      if (node.textContent !== (words || "")) node.textContent = words || "";
+      node.hidden = !words;
+    };
+    put(title, shown.title);
+    put(text, shown.text);
+    put(small, shown.small);
+    put(status, shown.status);
+    [[action, shown.action], [second, shown.second], [third, shown.third]].forEach(([node, b]) => {
+      put(node, b && b[0]);
+      node.disabled = Boolean(b && b[2]);
+    });
+    links.hidden = !shown.second;
   }
+
+  const press = (which) => () => {
+    const b = shown[which];
+    if (b && b[1] && !b[2]) b[1]();
+  };
+  action.addEventListener("click", press("action"));
+  second.addEventListener("click", press("second"));
+  third.addEventListener("click", press("third"));
+
+  /* ── 로그인·로그아웃·계정 삭제 ─────────────────────── */
 
   function loadAuth() {
     if (loading) return loading;
@@ -159,18 +492,17 @@ const LOGIN_UI = {
         import(`${FIREBASE_SDK}/firebase-app.js`),
         import(`${FIREBASE_SDK}/firebase-auth.js`),
       ]);
-      const instance = api.getAuth(initializeApp(config));
+      app = app || initializeApp(config);
+      const instance = api.getAuth(app);
       await instance.authStateReady();
       auth = { api, instance };
       api.onAuthStateChanged(instance, (next) => {
         user = next;
-        try {
-          if (user) localStorage.setItem(SIGNED_IN_KEY, "1");
-          else localStorage.removeItem(SIGNED_IN_KEY);
-        } catch {
-          // 저장소가 막혀도 이번에 연 동안은 로그인되어 있다
-        }
+        confirming = false;
+        syncProblem = null;
+        store(SIGNED_IN_KEY, user ? "1" : null);
         render();
+        syncNow();
       });
     })().catch(() => {
       loading = null; // 다음에 다시 불러온다
@@ -180,26 +512,33 @@ const LOGIN_UI = {
     return loading;
   }
 
+  function newProvider() {
+    const provider = new auth.api.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    auth.instance.languageCode = lang;
+    return provider;
+  }
+
+  function popupProblem(err, otherwise) {
+    const code = codeOf(err);
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return (s) => s.cancelled;
+    if (code === "auth/popup-blocked") return (s) => s.blocked;
+    if (code === "auth/network-request-failed" || code === "unavailable") return (s) => s.network;
+    return (s) => s[otherwise](code);
+  }
+
   /* 팝업은 누른 그 순간에 열어야 한다 — 사이에 기다림(await)이 끼면 Safari 가 막는다.
      그래서 Firebase 는 종이를 열 때 미리 불러 두고, 여기서는 곧바로 연다. */
   async function signIn() {
-    const { api, instance } = auth;
-    const provider = new api.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
-    instance.languageCode = lang;
     working = true;
     problem = null;
-    const popup = api.signInWithPopup(instance, provider);
+    const popup = auth.api.signInWithPopup(auth.instance, newProvider());
     render();
     try {
       await popup;
       track("login");
     } catch (err) {
-      const code = (err && err.code) || "unknown";
-      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") problem = (s) => s.cancelled;
-      else if (code === "auth/popup-blocked") problem = (s) => s.blocked;
-      else if (code === "auth/network-request-failed") problem = (s) => s.network;
-      else problem = (s) => s.failed(code);
+      problem = popupProblem(err, "failed");
     } finally {
       working = false;
       render();
@@ -209,22 +548,74 @@ const LOGIN_UI = {
   async function signOut() {
     problem = null;
     try {
+      // 방금 담은 것이 남아 있으면 보내고 나간다. 오래 걸리면 기다리지 않는다 — 기록은
+      // 기기에 있으니 같은 계정으로 다시 들어오면 이어서 맞춘다.
+      if (syncTimer) await Promise.race([syncNow(), new Promise((done) => setTimeout(done, 3000))]);
       await auth.api.signOut(auth.instance);
     } catch (err) {
-      problem = (s) => s.failed((err && err.code) || "unknown");
+      const code = codeOf(err);
+      problem = (s) => s.failed(code);
       render();
     }
   }
 
-  action.addEventListener("click", () => {
-    if (!auth) loadAuth();
-    else if (user) signOut();
-    else signIn();
-  });
+  // 다른 계정이 쓰던 기기다. 더하면 처음 로그인처럼 합치고, 아니면 이 계정의 목록으로 바꾼다.
+  function answer(add) {
+    if (add) beginState(user.uid);
+    else {
+      backup();
+      store(SYNC_KEY, { uid: user.uid, synced: false, items: {}, seen: [] });
+      applying = true;
+      try {
+        saveFavorites([]);
+      } finally {
+        applying = false;
+      }
+      updateFavoriteButton();
+      renderFavoritesList();
+    }
+    render();
+    syncNow();
+  }
+
+  /* 서버의 목록을 먼저, 계정을 나중에 지운다 — 거꾸로 하면 목록을 지울 자격이 없어진다.
+     Firebase 는 로그인한 지 5분이 지난 계정은 지워 주지 않아, 그때는 한 번 더 확인한다. */
+  async function removeAccount() {
+    const me = user;
+    const { api } = auth;
+    const age = Date.now() - Date.parse(me.metadata.lastSignInTime);
+    const check = age < 3 * 60 * 1000 ? null : api.reauthenticateWithPopup(me, newProvider());
+    problem = null;
+    removing = true;
+    render();
+    let gone = false;
+    try {
+      await check;
+      await syncing;
+      const { api: fsApi, store: fs } = await loadDb();
+      await fsApi.deleteDoc(fsApi.doc(fs, "users", me.uid));
+      await api.deleteUser(me);
+      gone = true;
+    } catch (err) {
+      problem = popupProblem(err, "removeFailed");
+    }
+    removing = false;
+    if (gone) {
+      store(SYNC_KEY, null);
+      confirming = false;
+      problem = (s) => s.removed;
+    } else if (user) {
+      syncNow(); // 목록만 지워졌을 수 있다 — 기기의 것으로 되살린다
+    }
+    render();
+  }
 
   btn.addEventListener("click", () => {
     if (paperEl) return;
-    if (!working) problem = null;
+    if (!working && !removing) {
+      problem = null;
+      confirming = false;
+    }
     if (!inAppBrowser) loadAuth();
     render();
     openPaper(sheet, btn);

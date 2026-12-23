@@ -912,6 +912,29 @@ button.favorite-item-author:focus-visible {
   outline-offset: 3px;
 }
 
+.login-links {
+  display: flex;
+  gap: 22px;
+}
+
+.login-second {
+  padding: 4px 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.login-second:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
 .login-status {
   color: var(--accent-text);
 }

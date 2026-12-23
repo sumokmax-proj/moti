@@ -30,6 +30,7 @@
  *   보태기    한국어 카카오페이·베트남어 VietQR(저장·복사)·영어는 둘 다 · 받는 사람 이름 없음
  *   로그인    본 앱에는 없음 · 누르기 전에는 Firebase 요청 0건 · 세 언어 · 로그인·새로고침·로그아웃 · 취소·막힘·연결 실패
  *             · 카카오톡 안에서는 안내만 · 320x568 (Firebase 는 가짜로 바꿔 넣는다)
+ *   동기화    기기 두 대와 가짜 서버 — 합치기 · 빼기 · 오프라인 · 도중에 담기 · 늦은 시계 · 다른 계정 · 계정 삭제
  *   공통      페이지 에러 없음, 가로 스크롤 없음 */
 
 const fs = require("fs");
@@ -1131,33 +1132,77 @@ async function suiteCards(browser) {
    진짜 구글 로그인은 여기서 할 수 없다. Firebase 파일을 가짜로 바꿔 넣고 앱의 동작만 본다. */
 const FAKE_AUTH = `
   const KEY = "fake-user";
-  let user = JSON.parse(localStorage.getItem(KEY)), tell = () => {};
+  const wrap = (u) => u && { ...u, metadata: { lastSignInTime: new Date(u.at).toUTCString() },
+    reload: async () => { if (await window.fakeServer("gone", u.uid)) throw { code: "auth/user-token-expired" }; } };
+  let user = wrap(JSON.parse(localStorage.getItem(KEY))), tell = () => {};
+  const set = (u) => { user = wrap(u); u ? localStorage.setItem(KEY, JSON.stringify(u)) : localStorage.removeItem(KEY); tell(user); };
   export const getAuth = () => ({ authStateReady: async () => {} });
   export class GoogleAuthProvider { setCustomParameters() {} }
   export const onAuthStateChanged = (_, fn) => { tell = fn; fn(user); };
   export const signInWithPopup = async () => {
     window.popupInGesture = navigator.userActivation.isActive;
     if (window.failWith) throw { code: window.failWith };
-    user = { email: "reader@example.com" }; localStorage.setItem(KEY, JSON.stringify(user)); tell(user);
+    const name = window.fakeAccount || "reader";
+    set({ uid: name + "-uid", email: name + "@example.com", at: Date.now() - (window.signedInAgo || 0) });
   };
-  export const signOut = async () => { user = null; localStorage.removeItem(KEY); tell(null); };`;
+  export const reauthenticateWithPopup = async () => { window.reauthed = navigator.userActivation.isActive; };
+  export const deleteUser = async (u) => { await window.fakeServer("kill", u.uid); set(null); };
+  export const signOut = async () => set(null);`;
+const FAKE_DB = `
+  const call = async (...a) => { if (window.dbFail) throw { code: window.dbFail }; return window.fakeServer(...a); };
+  export const getFirestore = () => ({});
+  export const doc = (_, col, id) => id;
+  export const deleteDoc = (id) => call("delete", id);
+  export const runTransaction = async (_, fn) => {
+    let write = null;
+    const out = await Promise.resolve(fn({
+      get: async (id) => { const d = await call("get", id); return { exists: () => Boolean(d), data: () => d }; },
+      set: (id, data) => { write = [id, data]; },
+    })).catch((err) => {
+      // 진짜 SDK 처럼 — 로그인 쪽 오류가 거래 안에서 나면 페이지 에러를 내고 끝나지 않는다
+      if (!String(err.code).startsWith("auth/")) throw err;
+      setTimeout(() => { throw new Error("INTERNAL ASSERTION FAILED " + err.code); });
+      return new Promise(() => {});
+    });
+    if (window.slowDb) await new Promise((r) => setTimeout(r, window.slowDb));
+    if (write) await call("set", ...write);
+    return out;
+  };`;
+
+// 서버 하나 — 여러 기기(context)가 함께 쓴다.
+function fakeServer() {
+  const docs = new Map();
+  const gone = new Set();
+  const run = (op, id, data) => {
+    if (op === "get") return docs.get(id) || null;
+    if (op === "set") docs.set(id, JSON.parse(JSON.stringify(data)));
+    if (op === "delete") docs.delete(id);
+    if (op === "kill") gone.add(id);
+    if (op === "gone") return gone.has(id);
+    return null;
+  };
+  return { docs, gone, run };
+}
+
+async function openDevice(browser, { server = fakeServer(), sub = "staging/", offline = false, ...opts } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ko-KR", ...opts });
+  const calls = [];
+  await ctx.exposeFunction("fakeServer", server.run);
+  await ctx.route(/gstatic\.com\/firebasejs|googleapis\.com\/(?!css)|firebaseapp\.com/, (route) => {
+    const url = route.request().url();
+    calls.push(url);
+    if (offline) return route.abort();
+    return route.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" },
+      body: /firebase-auth/.test(url) ? FAKE_AUTH : /firestore-lite/.test(url) ? FAKE_DB : "export const initializeApp = (c) => c;" });
+  });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => pageErrors.push(e.message));
+  await page.goto(appUrl + sub, { waitUntil: "networkidle" });
+  return { page, calls, server };
+}
 
 async function suiteLogin(browser) {
-  const open = async (opts = {}, sub = "staging/", offline = false) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "ko-KR", ...opts });
-    const calls = [];
-    const net = { offline };
-    await ctx.route(/gstatic\.com\/firebasejs|googleapis\.com\/(?!css)|firebaseapp\.com/, (route) => {
-      calls.push(route.request().url());
-      if (net.offline) return route.abort();
-      return route.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" },
-        body: /firebase-auth/.test(route.request().url()) ? FAKE_AUTH : "export const initializeApp = (c) => c;" });
-    });
-    const page = await ctx.newPage();
-    page.on("pageerror", (e) => pageErrors.push(e.message));
-    await page.goto(appUrl + sub, { waitUntil: "networkidle" });
-    return { page, calls, net };
-  };
+  const open = (opts = {}, sub = "staging/", offline = false) => openDevice(browser, { ...opts, sub, offline });
   const label = (p) => p.locator("#login-btn").textContent();
   const action = (p, name) => p.locator("#login-action", { hasText: name });
 
@@ -1195,6 +1240,7 @@ async function suiteLogin(browser) {
   await p.evaluate(() => { window.failWith = null; });
   await p.click("#login-action");
   await action(p, "로그아웃").waitFor({ timeout: 3000 });
+  await p.locator("#login-small", { hasText: "동기화됨" }).waitFor({ timeout: 3000 });
   const inn = await p.evaluate(() => ({ email: document.getElementById("login-text").textContent, gesture: window.popupInGesture, status: document.getElementById("login-status").hidden }));
   report.check("로그인 — 이메일과 「계정」, 팝업은 누른 그 순간에", inn.email === "reader@example.com" && inn.gesture && inn.status && (await label(p)) === "계정");
 
@@ -1232,6 +1278,136 @@ async function suiteLogin(browser) {
   await k.page.context().close();
 }
 
+/* ── 즐겨찾기 동기화 (sync.js) — 기기 두 대, 서버 하나 ─────── */
+async function suiteSync(browser) {
+  const ids = (p) => p.evaluate(() => getFavorites().map((f) => f.id));
+  const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+  const toggle = (p, id) => p.evaluate((n) => toggleFavorite(QUOTES.find((q) => q.id === n)), id);
+  const button = (p, which, name) => p.locator(`#login-${which}`, { hasText: name });
+  const login = async (p, account = "reader", extra = {}) => {
+    await p.evaluate(([a, x]) => Object.assign(window, { fakeAccount: a }, x), [account, extra]);
+    if (await p.locator("#favorites-view").isHidden()) await p.click("#favorites-nav-btn");
+    if (!(await p.evaluate(() => paperEl))) await p.click("#login-btn");
+    await button(p, "action", "Google로 계속하기").click();
+  };
+  const synced = (p) => p.waitForFunction(() => {
+    const s = JSON.parse(localStorage.getItem("stg-motimoti-sync"));
+    return s && s.synced && !s.dirty && /동기화됨/.test(document.getElementById("login-small").textContent);
+  }, null, { timeout: 6000 });
+  // 다른 앱에 다녀온 것처럼
+  const comeBack = async (p) => { await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await p.waitForTimeout(250); };
+  const server = fakeServer();
+  const cloud = (uid = "reader-uid") => server.docs.get(uid)?.items || {};
+
+  const { page: a } = await openDevice(browser, { server });
+  const { page: b } = await openDevice(browser, { server });
+  await toggle(a, 3); await toggle(a, 4);
+  await toggle(b, 4); await toggle(b, 6);
+  report.check("로그인한 적 없는 기기에는 동기화 기록이 없음", (await a.evaluate(() => localStorage.getItem("stg-motimoti-sync"))) === null);
+  await login(a); await synced(a);
+  await login(b); await synced(b);
+  await comeBack(a);
+  report.check("처음 로그인 — 두 기기의 목록을 합치고 아무것도 잃지 않음", same(await ids(a), [3, 4, 6]) && same(await ids(b), [3, 4, 6]), `${await ids(a)} / ${await ids(b)}`);
+  report.check("서버에는 번호와 시각만", Object.values(cloud()).every((it) => Object.keys(it).sort().join() === "at,on") && Object.keys(server.docs.get("reader-uid")).sort().join() === "items,v");
+  report.check("즐겨찾기 화면도 바로 다시 그려짐", (await a.locator(".favorite-item").count()) === 3);
+
+  await toggle(a, 4); await toggle(a, 21); await synced(a);
+  await comeBack(b);
+  report.check("한쪽에서 빼고 담으면 다른 쪽도 — 뺀 것이 되살아나지 않음", same(await ids(b), [3, 6, 21]) && cloud()[4].on === false, `${await ids(b)}`);
+  await toggle(b, 4); await synced(b); await comeBack(a);
+  report.check("뺐던 것을 다시 담음", same(await ids(a), [3, 4, 6, 21]));
+
+  await b.context().setOffline(true);
+  await toggle(b, 3); await toggle(b, 30);
+  await b.locator("#login-status", { hasText: "연결되면 맞춥니다" }).waitFor({ timeout: 4000 });
+  await toggle(a, 37); await synced(a);
+  await b.context().setOffline(false);
+  await synced(b); await comeBack(a);
+  report.check("오프라인에서 담고 뺀 것이 연결된 뒤 맞춰짐", same(await ids(a), [4, 6, 21, 30, 37]) && same(await ids(b), [4, 6, 21, 30, 37]), `${await ids(a)} / ${await ids(b)}`);
+
+  await a.evaluate(() => { window.slowDb = 600; });
+  await toggle(a, 37); await a.waitForTimeout(1700);
+  await toggle(a, 45);
+  await a.evaluate(() => { window.slowDb = 0; });
+  await synced(a); await comeBack(b);
+  report.check("맞추는 도중에 담은 것도 잃지 않음", same(await ids(a), [4, 6, 21, 30, 45]) && same(await ids(b), [4, 6, 21, 30, 45]), `${await ids(a)} / ${await ids(b)}`);
+
+  // 기기의 시계가 1시간 늦어도 방금 한 일이 이긴다
+  await b.evaluate(() => { const real = Date.now; Date.now = () => real() - 3600e3; });
+  await toggle(b, 45); await synced(b); await comeBack(a);
+  report.check("시계가 늦은 기기에서 뺀 것도 통함", same(await ids(a), [4, 6, 21, 30]));
+
+  // 이 기기의 데이터가 모르는 새 명언
+  server.docs.get("reader-uid").items[99999] = { on: true, at: Date.now() };
+  server.docs.get("reader-uid").items.junk = "x";
+  await comeBack(a); await toggle(a, 42); await synced(a);
+  report.check("모르는 명언은 목록에 안 보이지만 서버 기록은 지우지 않음", !(await ids(a)).includes(99999) && cloud()[99999].on === true);
+
+  await a.evaluate(() => { window.dbFail = "permission-denied"; });
+  await toggle(a, 42);
+  await a.locator("#login-status", { hasText: "permission-denied" }).waitFor({ timeout: 4000 });
+  report.check("서버가 거절해도 기기의 목록은 그대로", same(await ids(a), [4, 6, 21, 30]));
+  await a.evaluate(() => { window.dbFail = null; });
+  await comeBack(a); await synced(a);
+
+  // 로그아웃한 동안 한 일
+  await button(a, "action", "로그아웃").click();
+  await button(a, "action", "Google로 계속하기").waitFor();
+  await toggle(a, 6);
+  await a.waitForTimeout(1700);
+  const out = cloud()[6].on;
+  await login(a); await synced(a);
+  report.check("로그아웃하면 동기화를 멈추고, 같은 계정으로 돌아오면 이어서 맞춤", out === true && cloud()[6].on === false && same(await ids(a), [4, 21, 30]));
+
+  // 다른 계정
+  server.docs.set("other-uid", { v: 1, items: { 41: { on: true, at: 5 } } });
+  await button(a, "action", "로그아웃").click();
+  await login(a, "other");
+  await a.locator("#login-text", { hasText: "즐겨찾기 3편을 이 계정에 더할까요" }).waitFor({ timeout: 3000 });
+  await comeBack(a);
+  report.check("다른 계정 — 대답하기 전에는 섞지 않음", Object.keys(cloud("other-uid")).join() === "41" && same(await ids(a), [4, 21, 30]));
+  await button(a, "second", "더하지 않기").click(); await synced(a);
+  report.check("「더하지 않기」 — 그 계정의 목록으로, 앞 계정은 그대로, 기기에 한 벌 남김",
+    same(await ids(a), [41]) && Object.keys(cloud("other-uid")).join() === "41" && cloud()[4].on === true &&
+    (await a.evaluate(() => JSON.parse(localStorage.getItem("stg-motimoti-favorites-backup")).length)) === 3);
+  await button(a, "action", "로그아웃").click();
+  await login(a, "reader");
+  await button(a, "action", "더하기").click(); await synced(a);
+  report.check("「더하기」 — 합침", same(await ids(a), [4, 21, 30, 41]) && cloud()[41].on === true);
+
+  // 계정 삭제
+  await button(a, "second", "계정 삭제").click();
+  await button(a, "second", "취소").click();
+  report.check("계정 삭제 — 취소하면 그대로", server.docs.has("reader-uid") && await button(a, "action", "로그아웃").isVisible());
+  await button(a, "action", "로그아웃").click();
+  await login(a, "reader", { signedInAgo: 3600e3 }); await synced(a);
+  await button(a, "second", "계정 삭제").click();
+  await button(a, "action", "삭제하기").click();
+  await a.locator("#login-status", { hasText: "계정을 삭제했습니다" }).waitFor({ timeout: 4000 });
+  report.check("계정 삭제 — 오래된 로그인은 다시 확인, 서버의 목록과 계정이 사라지고 기기의 목록은 남음",
+    !server.docs.has("reader-uid") && server.gone.has("reader-uid") && same(await ids(a), [4, 21, 30, 41]) && (await a.evaluate(() => window.reauthed)) &&
+    (await a.evaluate(() => localStorage.getItem("stg-motimoti-sync"))) === null);
+  const bList = await ids(b);
+  await comeBack(b); await b.waitForTimeout(300);
+  report.check("다른 기기가 지운 계정의 문서를 되살리지 않고 로그아웃됨", !server.docs.has("reader-uid") && (await b.locator("#login-btn").textContent()) === "로그인" && same(await ids(b), bList));
+  await a.context().close();
+  await b.context().close();
+
+  // 작은 화면에서 가장 긴 모습 — 세 언어
+  const { page: s } = await openDevice(browser, { viewport: { width: 320, height: 568 } });
+  await login(s); await synced(s);
+  await button(s, "second", "계정 삭제").click();
+  await s.waitForTimeout(400);
+  const fits = await s.evaluate(() => ["ko", "en", "vi"].map((code) => {
+    setLang(code);
+    const el = document.getElementById("login-sheet");
+    const r = el.getBoundingClientRect();
+    return r.top >= 0 && r.bottom <= innerHeight + 1 && el.scrollWidth <= el.clientWidth + 1;
+  }));
+  report.check("320x568 — 계정 삭제 종이가 화면 안(세 언어)", fits.every(Boolean) && (await hScroll(s)) <= 0);
+  await s.context().close();
+}
+
 /* ── 실행 ─────────────────────────────────────────── */
 (async () => {
   const { server, url } = await startServer();
@@ -1240,7 +1416,9 @@ async function suiteLogin(browser) {
   let browser;
   try {
     browser = await chromium.launch(launchOpts);
-    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin]]) {
+    const only = process.argv.slice(2); // 이름을 주면 그것만: node tools/test-app.js 로그인 동기화
+    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin], ["동기화", suiteSync]]) {
+      if (only.length && !only.includes(name)) continue;
       try {
         await suite(browser);
       } catch (err) {

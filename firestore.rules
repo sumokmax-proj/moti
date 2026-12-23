@@ -1,0 +1,21 @@
+// Firestore 접근 규칙 — 본인의 즐겨찾기 문서 하나만 읽고 쓴다. 나머지는 모두 막힌다.
+// 여기가 원본이다. 고치면 Firebase 콘솔(Firestore → Rules)에 붙여 넣고 게시한다.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function wellFormed() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['v', 'items'])
+          && d.v == 1
+          && d.items is map
+          && d.items.size() <= 5000;
+      }
+      allow get, delete: if mine();
+      allow create, update: if mine() && wellFormed();
+    }
+  }
+}

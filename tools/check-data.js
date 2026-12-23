@@ -66,6 +66,7 @@ for (const id of retiredIds) {
   if (!deleted.includes(id)) addrProblems.push(`${id}: quotes-retired.js 에 있지만 「삭제된 id」 에 없음`);
   const r = retired[id] || {};
   if (!r.date || !(r.reason && r.reason.ko && r.reason.en)) addrProblems.push(`${id}: date 와 reason.ko·en 이 있어야 함`);
+  if (!(r.text && r.text.ko && r.text.en && r.author && r.author.ko && r.author.en)) addrProblems.push(`${id}: text·author(ko·en)도 남겨야 함 — 다른 기기의 즐겨찾기에 보인다`);
 }
 const templateProblems = checkTemplate(fs.readFileSync(path.join(ROOT, "index.html"), "utf8"));
 addrProblems.push(...templateProblems.map((p) => `index.html ${p}`));
