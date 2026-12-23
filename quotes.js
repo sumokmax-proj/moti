@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 198
+// 다음 id: 228
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (79개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (82개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (38개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (40개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -66,11 +66,16 @@
 //       id 189 톨스토이   Louise and Aylmer Maude
 //       id 190 레오나르도 Jean Paul Richter
 //       id 195 위고      Isabel F. Hapgood
+//       id 223 미겔 데 세르반테스 John Ormsby
+//       id 226 붓다 F. Max Müller
 //
-//  3) 자체 번역 (44개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (69개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
-//     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197.
-//     (59·114·115·129·197 은 한국어 원문이라 text.en 만 자체 번역이다.)
+//     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
+//     198,199,200,201,202,203,204,206,207,
+//     208,209,210,211,212,213,214,217,
+//     218,219,220,221,222,224,225,227.
+//     (59·114·115·129·197·221 은 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
 // translator 가 없다는 것은 자체 번역이라는 뜻이다. 이 규칙을 바꾸지 말 것.
@@ -80,7 +85,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~197
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -115,13 +120,23 @@
 //      글자 단위로 빼고 대조했다. 181 파스칼은 위키문헌의 각주 표시 「[ 19 ]」 를 빼고 대조했다.
 //      187 은 플라톤이 기록한 소크라테스의 말이다. 말한 사람을 저자로, 기록한 책을 출처로 적는다
 //      (공자·힐렐처럼 제자가 남긴 말과 같은 방식. 145 처럼 소설 속 인물의 대사는 작가가 저자다).
-//      Jowett 영역은 문장 중간이라 첫 글자를 대문자로 올렸다.)
+//      Jowett 영역은 문장 중간이라 첫 글자를 대문자로 올렸다.
+//      198~227 은 2026-12 자율 작업으로 실었다(docs/quote-review-2026-12.md).
+//      198 광무제는 『후한서』가 전하는 말로, 말한 사람을 저자로 적는다(187 과 같은 방식). 201 범중엄은 「其必曰」 뒤의 말을 옮겼다.
+//      202 의 조조(鼂錯)는 한나라 대신이다. 205 멜빌은 앞의 「But」 을 떼고 첫 글자를 대문자로 올렸다.
+//      208 겐코는 활쏘기 스승의 말을 겐코가 적은 것으로, 문장 뒤가 쉼표로 이어지는 데서 발췌했다. 211 실러·212 세네카·213 테렌티우스는
+//      희곡 인물의 대사라 작가를 저자로 적는다. 216 베이컨은 문장 중간이라 첫 글자를 대문자로 올렸다.
+//      218 진승은 『사기』가 전하는 말이다. 219 묵자는 짝을 이룬 문장의 앞 절, 220 홍자성은 뒷짝을 발췌했다.
+//      221 양사언은 『가곡원류』의 표기를 original 에 두고 text.ko 는 표준 표기로 적었다(115 와 같다). 『청구영언』에는 무명씨로 실려 있다.
+//      223 세르반테스는 문장의 앞부분(원문·영역 모두 쌍반점 앞)을 발췌하고 마침표를 찍었다. 225 룩셈부르크의 손글씨 원고에는
+//      「der Andersdenkenden」 으로 적혀 있다고 한다(독일어 위키인용집) — sourceUrl 의 인쇄본 문구를 따랐다. 226 은 『법구경』으로 붓다의 말로 전한다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
 //     42(유묵, 보물 제569-2호), 50(Cook 1913 1권 506쪽),
 //     52(베겔러에게 보낸 편지 1801.11.16), 55(Harper's Monthly 1932, 165권 987호 406쪽),
-//     188(키르케고르 일기 1843, 『유고』 IV A 164 — 위키인용집 Sourced 칸. 덴마크어 원본 SKS 는 이 환경에서 열지 못했다)
+//     188(키르케고르 일기 1843, 『유고』 IV A 164 — 위키인용집 Sourced 칸. 덴마크어 원본 SKS 는 이 환경에서 열지 못했다),
+//     222(『잡기장』 K 293 — 독일어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -154,7 +169,7 @@
 // 즐겨찾기 화면 맨 아래 「이 책에 대하여」(판권면)에 보인다. 편수·저자·언어·
 // 번역 경로는 앱이 QUOTES 에서 세고, 여기서는 사람이 정하는 두 가지만 둔다.
 // date 는 펴낸 날 — 수집기에서 명언을 승인하면 그날로 바뀐다(collector/server.js).
-const EDITION = { date: "2026-11-30", editor: "Max K." };
+const EDITION = { date: "2026-12-23", editor: "Max K." };
 
 const QUOTES = [
   {
@@ -3610,5 +3625,632 @@ const QUOTES = [
     year: 1945,
     sourceUrl: "https://ko.wikisource.org/wiki/%EA%B4%91%EC%95%BC_(%EC%9D%B4%EC%9C%A1%EC%82%AC)",
     tags: ["hope", "preparation"],
+  },
+  {
+    id: 198,
+    text: {
+      ko: "뜻이 있는 사람은 끝내 일을 이룬다.",
+      en: "Those who have the will see the thing done in the end.",
+    },
+    author: {
+      ko: "광무제",
+      en: "Emperor Guangwu of Han",
+    },
+    original: "有志者事竟成也",
+    lang: "lzh",
+    source: {
+      ko: "『후한서』 권19 「경엄열전」, 임치에서 경엄에게 한 말(29)",
+      en: "*Book of the Later Han*, vol. 19, Biography of Geng Yan — said to Geng Yan at Linzi (29 CE)",
+    },
+    kind: "speech",
+    year: 29,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B719",
+    tags: ["success", "perseverance"],
+  },
+  {
+    id: 199,
+    text: {
+      ko: "가라앉은 배 곁으로 천 척의 돛배가 지나가고, 병든 나무 앞에는 만 그루 나무가 봄을 맞는다.",
+      en: "Past the sunken boat a thousand sails go by; before the ailing tree ten thousand trees are in spring.",
+    },
+    author: {
+      ko: "유우석",
+      en: "Liu Yuxi",
+    },
+    original: "沉舟側畔千帆過，病樹前頭萬木春。",
+    lang: "lzh",
+    source: {
+      ko: "「양주에서 처음 만난 자리에서 백거이가 준 시에 답하다(酬樂天揚州初逢席上見贈)」",
+      en: "\"In Reply to Bai Juyi's Poem at Our First Meeting, at a Banquet in Yangzhou\"",
+    },
+    year: 826,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%85%AC%E6%A8%82%E5%A4%A9%E6%8F%9A%E5%B7%9E%E5%88%9D%E9%80%A2%E5%B8%AD%E4%B8%8A%E8%A6%8B%E8%B4%88",
+    tags: ["failure", "hope"],
+  },
+  {
+    id: 200,
+    text: {
+      ko: "들불도 다 태우지 못하니, 봄바람이 불면 다시 돋아난다.",
+      en: "Wildfire cannot burn it all away; when the spring wind blows, it grows again.",
+    },
+    author: {
+      ko: "백거이",
+      en: "Bai Juyi",
+    },
+    original: "野火燒不盡，春風吹又生。",
+    lang: "lzh",
+    source: {
+      ko: "「옛 언덕의 풀을 읊어 벗을 보내다(賦得古原草送別)」 3~4구",
+      en: "\"Grass on the Ancient Plain: A Farewell,\" lines 3–4",
+    },
+    year: 787,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%B3%A6%E5%BE%97%E5%8F%A4%E5%8E%9F%E8%8D%89%E9%80%81%E5%88%A5",
+    tags: ["hope", "failure"],
+  },
+  {
+    id: 201,
+    text: {
+      ko: "천하가 근심하기에 앞서 근심하고, 천하가 즐거워한 뒤에 즐거워한다.",
+      en: "Be first to bear the world's worries, and last to enjoy its pleasures.",
+    },
+    author: {
+      ko: "범중엄",
+      en: "Fan Zhongyan",
+    },
+    original: "先天下之憂而憂，後天下之樂而樂",
+    lang: "lzh",
+    source: {
+      ko: "「악양루기(岳陽樓記)」 끝부분",
+      en: "\"On Yueyang Tower,\" near the end",
+    },
+    year: 1046,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%B2%B3%E9%99%BD%E6%A8%93%E8%A8%98",
+    tags: ["meaning", "challenge"],
+  },
+  {
+    id: 202,
+    text: {
+      ko: "예부터 큰일을 이룬 사람은 세상을 뛰어넘는 재주만 지닌 것이 아니라, 굳게 참고 흔들리지 않는 뜻도 반드시 지녔다.",
+      en: "Those who accomplished great things in the past had not only talent beyond their age, but also, without fail, a will that was firm, patient and unshakable.",
+    },
+    author: {
+      ko: "소식",
+      en: "Su Shi",
+    },
+    original: "古之立大事者，不惟有超世之才，亦必有堅忍不拔之志。",
+    lang: "lzh",
+    source: {
+      ko: "「조조론(鼂錯論)」",
+      en: "\"On Chao Cuo\"",
+    },
+    year: 1061,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%BC%82%E9%8C%AF%E8%AB%96",
+    tags: ["success", "perseverance"],
+  },
+  {
+    id: 203,
+    text: {
+      ko: "종이에서 얻은 것은 끝내 얕게 느껴지니, 이 일을 참으로 알려면 반드시 몸소 해 보아야 한다.",
+      en: "What is learned from paper always feels shallow in the end; to truly know this matter, you must practise it yourself.",
+    },
+    author: {
+      ko: "육유",
+      en: "Lu You",
+    },
+    original: "紙上得來終覺淺，絕知此事要躬行。",
+    lang: "lzh",
+    source: {
+      ko: "「겨울밤에 책을 읽고 아들 자율에게 보이다(冬夜讀書示子聿)」",
+      en: "\"Reading on a Winter Night, Shown to My Son Ziyu\"",
+    },
+    year: 1199,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%86%AC%E5%A4%9C%E8%AE%80%E6%9B%B8%E7%A4%BA%E5%AD%90%E8%81%BF",
+    tags: ["preparation", "challenge"],
+  },
+  {
+    id: 204,
+    text: {
+      ko: "영혼이 작지 않다면, 무엇이든 해 볼 가치가 있다.",
+      en: "Everything is worth it if the soul is not small.",
+    },
+    author: {
+      ko: "페르난두 페소아",
+      en: "Fernando Pessoa",
+    },
+    original: "Tudo vale a pena / Se a alma não é pequena.",
+    lang: "pt",
+    source: {
+      ko: "『메시지(Mensagem)』(1934) 「포르투갈의 바다」 2연",
+      en: "*Mensagem* (1934), \"Portuguese Sea,\" second stanza",
+    },
+    year: 1934,
+    sourceUrl: "https://pt.wikisource.org/wiki/Mar_Portuguez",
+    tags: ["challenge", "passion"],
+  },
+  {
+    id: 205,
+    text: {
+      ko: "독창하려다 실패하는 것이 모방해서 성공하는 것보다 낫다.",
+      en: "It is better to fail in originality, than to succeed in imitation.",
+    },
+    author: {
+      ko: "허먼 멜빌",
+      en: "Herman Melville",
+    },
+    original: "it is better to fail in originality, than to succeed in imitation.",
+    lang: "en",
+    source: {
+      ko: "「호손과 그의 이끼」(『리터러리 월드』 1850년 8월)",
+      en: "\"Hawthorne and His Mosses,\" *The Literary World*, August 1850",
+    },
+    year: 1850,
+    sourceUrl: "https://en.wikisource.org/wiki/Hawthorne_and_His_Mosses",
+    tags: ["failure", "challenge"],
+  },
+  {
+    id: 206,
+    text: {
+      ko: "너는 네 삶을 바꾸어야 한다.",
+      en: "You must change your life.",
+    },
+    author: {
+      ko: "라이너 마리아 릴케",
+      en: "Rainer Maria Rilke",
+    },
+    original: "Du mußt dein Leben ändern.",
+    lang: "de",
+    source: {
+      ko: "「고대 아폴로의 토르소」(1908) 마지막 행",
+      en: "\"Archaic Torso of Apollo\" (1908), last line",
+    },
+    year: 1908,
+    sourceUrl: "https://de.wikisource.org/wiki/Archa%C3%AFscher_Torso_Apollos",
+    tags: ["challenge", "energy"],
+  },
+  {
+    id: 207,
+    text: {
+      ko: "산다는 것은 숨 쉬는 것이 아니라 행동하는 것이다.",
+      en: "To live is not to breathe; it is to act.",
+    },
+    author: {
+      ko: "장 자크 루소",
+      en: "Jean-Jacques Rousseau",
+    },
+    original: "Vivre, ce n’est pas respirer, c’est agir",
+    lang: "fr",
+    source: {
+      ko: "『에밀』 1권",
+      en: "*Emile, or On Education*, book 1",
+    },
+    year: 1762,
+    sourceUrl: "https://fr.wikisource.org/wiki/%C3%89mile,_ou_De_l%E2%80%99%C3%A9ducation/%C3%89dition_1852/Livre_I",
+    tags: ["energy", "freedom"],
+  },
+  {
+    id: 208,
+    text: {
+      ko: "처음 배우는 사람은 화살 두 대를 지니지 마라. 뒤의 화살을 믿고 첫 화살을 소홀히 하는 마음이 생긴다.",
+      en: "A beginner should not hold two arrows. Trusting in the second, he grows careless with the first.",
+    },
+    author: {
+      ko: "요시다 겐코",
+      en: "Yoshida Kenkō",
+    },
+    original: "初心の人二つの矢を持つことなかれ。後の矢を頼みて、初めの矢になほざりの心あり",
+    lang: "ja",
+    source: {
+      ko: "『쓰레즈레구사』 92단, 활쏘기 스승의 말",
+      en: "*Essays in Idleness* (Tsurezuregusa), section 92, spoken by an archery teacher",
+    },
+    year: 1331,
+    circa: true,
+    sourceUrl: "https://ja.wikisource.org/wiki/%E5%BE%92%E7%84%B6%E8%8D%89_(%E6%A0%A1%E8%A8%BB%E6%97%A5%E6%9C%AC%E6%96%87%E5%AD%B8%E5%A4%A7%E7%B3%BB)",
+    tags: ["preparation", "challenge"],
+  },
+  {
+    id: 209,
+    text: {
+      ko: "천 번 갈리고 만 번 맞아도 여전히 굳세니, 동서남북 어느 바람이든 불 테면 불어라.",
+      en: "Ground a thousand times, struck ten thousand, it is still firm and strong — let the wind blow from east, west, south or north.",
+    },
+    author: {
+      ko: "정섭",
+      en: "Zheng Xie",
+    },
+    original: "千磨萬擊還堅勁，任爾東西南北風。",
+    lang: "lzh",
+    source: {
+      ko: "「대나무와 바위(竹石)」 3~4구",
+      en: "\"Bamboo and Rock,\" lines 3–4",
+    },
+    year: 1750,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E7%AB%B9%E7%9F%B3",
+    tags: ["perseverance", "fear"],
+  },
+  {
+    id: 210,
+    text: {
+      ko: "떨어진 꽃은 무정한 것이 아니니, 봄 진흙이 되어 다시 꽃을 지킨다.",
+      en: "Fallen blossoms are not without feeling: turned to spring soil, they go on to shelter the flowers.",
+    },
+    author: {
+      ko: "공자진",
+      en: "Gong Zizhen",
+    },
+    original: "落紅不是無情物，化作春泥更護花。",
+    lang: "lzh",
+    source: {
+      ko: "「기해잡시(己亥雜詩)」 5수",
+      en: "*Miscellaneous Poems of the Year Jihai*, no. 5",
+    },
+    year: 1839,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%B7%B1%E4%BA%A5%E9%9B%9C%E8%A9%A9",
+    tags: ["hope", "meaning"],
+  },
+  {
+    id: 211,
+    text: {
+      ko: "네 운명의 별은 네 가슴속에 있다.",
+      en: "In your own breast are the stars of your fate.",
+    },
+    author: {
+      ko: "프리드리히 실러",
+      en: "Friedrich Schiller",
+    },
+    original: "In deiner Brust sind deines Schicksals Sterne.",
+    lang: "de",
+    source: {
+      ko: "『발렌슈타인』 2부 「피콜로미니 부자」 2막 6장, 일로의 대사",
+      en: "*Wallenstein*, part 2, *The Piccolomini*, act 2, scene 6, spoken by Illo",
+    },
+    year: 1799,
+    circa: true,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/6525/pg6525.txt",
+    tags: ["freedom", "fear"],
+  },
+  {
+    id: 212,
+    text: {
+      ko: "땅에서 별에 이르는 평탄한 길은 없다.",
+      en: "There is no easy road from the earth to the stars.",
+    },
+    author: {
+      ko: "세네카",
+      en: "Seneca",
+    },
+    original: "Non est ad astra mollis e terris via.",
+    lang: "la",
+    source: {
+      ko: "비극 『미친 헤라클레스(Hercules furens)』 437행, 메가라의 대사",
+      en: "*Hercules furens*, line 437, spoken by Megara",
+    },
+    year: 54,
+    circa: true,
+    sourceUrl: "https://la.wikisource.org/wiki/Hercules_furens",
+    tags: ["challenge", "perseverance"],
+  },
+  {
+    id: 213,
+    text: {
+      ko: "나는 사람이다. 사람의 일은 무엇 하나 남의 일로 여기지 않는다.",
+      en: "I am human: nothing human do I count as foreign to me.",
+    },
+    author: {
+      ko: "테렌티우스",
+      en: "Terence",
+    },
+    original: "homo sum: humani nil a me alienum puto.",
+    lang: "la",
+    source: {
+      ko: "희극 『자기 자신을 벌하는 사람(Heauton Timorumenos)』 77행, 크레메스의 대사",
+      en: "*The Self-Tormentor* (Heauton Timorumenos), line 77, spoken by Chremes",
+    },
+    year: -163,
+    circa: true,
+    sourceUrl: "https://la.wikisource.org/wiki/Heautontimorumenos",
+    tags: ["meaning"],
+  },
+  {
+    id: 214,
+    text: {
+      ko: "교양을 갖추는 것이 자유로워지는 단 하나의 길이다.",
+      en: "To be cultured is the only way to be free.",
+    },
+    author: {
+      ko: "호세 마르티",
+      en: "José Martí",
+    },
+    original: "Ser culto es el único modo de ser libre.",
+    lang: "es",
+    source: {
+      ko: "「순회 교사들(Maestros ambulantes)」, 뉴욕, 1884년 5월",
+      en: "\"Wandering Teachers\" (Maestros ambulantes), New York, May 1884",
+    },
+    year: 1884,
+    sourceUrl: "https://es.wikisource.org/wiki/Maestros_ambulantes",
+    tags: ["freedom", "preparation"],
+  },
+  {
+    id: 215,
+    text: {
+      ko: "위험에서 지켜 달라고 빌지 않고, 위험을 두려움 없이 마주하게 해 달라고 빌게 하소서.",
+      en: "Let me not pray to be sheltered from dangers but to be fearless in facing them.",
+    },
+    author: {
+      ko: "라빈드라나트 타고르",
+      en: "Rabindranath Tagore",
+    },
+    original: "Let me not pray to be sheltered from dangers but to be fearless in facing them.",
+    lang: "en",
+    source: {
+      ko: "『과일 따기(Fruit-Gathering)』 79",
+      en: "*Fruit-Gathering*, no. 79",
+    },
+    year: 1916,
+    sourceUrl: "https://en.wikisource.org/wiki/Fruit_Gathering_(Tagore)/79",
+    tags: ["fear", "challenge"],
+  },
+  {
+    id: 216,
+    text: {
+      ko: "확신에서 시작하려는 사람은 의심으로 끝날 것이다. 그러나 기꺼이 의심에서 시작하면 확신으로 끝날 것이다.",
+      en: "If a man will begin with certainties, he shall end in doubts; but if he will be content to begin with doubts, he shall end in certainties.",
+    },
+    author: {
+      ko: "프랜시스 베이컨",
+      en: "Francis Bacon",
+    },
+    original: "if a man will begin with certainties, he shall end in doubts; but if he will be content to begin with doubts, he shall end in certainties.",
+    lang: "en",
+    source: {
+      ko: "『학문의 진보』 1권 5장 8절",
+      en: "*The Advancement of Learning*, book 1, ch. 5, sec. 8",
+    },
+    year: 1605,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/5500/pg5500.txt",
+    tags: ["preparation", "success"],
+  },
+  {
+    id: 217,
+    text: {
+      ko: "힘에 맞추어 뜻을 재지 말고, 뜻에 맞추어 힘을 재라.",
+      en: "Measure your strength by your aims, not your aims by your strength.",
+    },
+    author: {
+      ko: "아담 미츠키에비치",
+      en: "Adam Mickiewicz",
+    },
+    original: "Mierz siłę na zamiary, / Nie zamiar podług sił!",
+    lang: "pl",
+    source: {
+      ko: "「필라레트의 노래(Pieśń filaretów)」",
+      en: "\"Song of the Filarets\" (Pieśń filaretów)",
+    },
+    year: 1820,
+    circa: true,
+    sourceUrl: "https://pl.wikisource.org/wiki/Pie%C5%9B%C5%84_filaret%C3%B3w",
+    tags: ["passion", "challenge"],
+  },
+  {
+    id: 218,
+    text: {
+      ko: "왕후장상에 어찌 씨가 따로 있겠는가!",
+      en: "Kings and lords, generals and ministers — are they born of some special seed?",
+    },
+    author: {
+      ko: "진승",
+      en: "Chen Sheng",
+    },
+    original: "王侯將相寧有種乎！",
+    lang: "lzh",
+    source: {
+      ko: "『사기』 권48 「진섭세가」, 대택향에서 무리에게 한 말(기원전 209년)",
+      en: "*Records of the Grand Historian*, vol. 48, House of Chen She — to his men at Dazexiang (209 BCE)",
+    },
+    kind: "speech",
+    year: -209,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B7048",
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 219,
+    text: {
+      ko: "뜻이 굳세지 않은 사람은 지혜가 끝까지 이르지 못한다.",
+      en: "If the will is not strong, the wisdom will not reach its end.",
+    },
+    author: {
+      ko: "묵자",
+      en: "Mozi",
+    },
+    original: "志不彊者智不達",
+    lang: "lzh",
+    source: {
+      ko: "『묵자』 수신편",
+      en: "*Mozi*, \"Self-Cultivation\" (Xiushen)",
+    },
+    year: -400,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%A2%A8%E5%AD%90/%E4%BF%AE%E8%BA%AB",
+    tags: ["perseverance", "success"],
+  },
+  {
+    id: 220,
+    text: {
+      ko: "지난 잘못을 뉘우치는 것은, 앞으로의 잘못을 막는 것만 못하다.",
+      en: "Regretting past mistakes is not as good as preventing future ones.",
+    },
+    author: {
+      ko: "홍자성",
+      en: "Hong Zicheng",
+    },
+    original: "悔既往之失，不如防將來之非。",
+    lang: "lzh",
+    source: {
+      ko: "『채근담』",
+      en: "*Caigentan* (Vegetable Root Discourse)",
+    },
+    year: 1590,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%8F%9C%E6%A0%B9%E8%AD%9A",
+    tags: ["failure", "preparation"],
+  },
+  {
+    id: 221,
+    text: {
+      ko: "태산이 높다 하되 하늘 아래 뫼이로다. 오르고 또 오르면 못 오를 리 없건마는, 사람이 제 아니 오르고 뫼를 높다 하도다.",
+      en: "They say Mount Tai is high, yet it is a hill beneath the sky. Climb, and climb again, and there is no reason you cannot reach the top; but people do not climb, and say the hill is high.",
+    },
+    author: {
+      ko: "양사언",
+      en: "Yang Sa-eon",
+    },
+    original: "泰山이 놉다 ᄒᆞ되 하늘 아ᄅᆡ 뫼히로다 / 오르고 ᄯᅩ 오르면 못 오를 理 업건마는 / ᄉᆞᄅᆞᆷ이 제 아니 오르고 뫼흘 놉다 ᄒᆞ돗다",
+    lang: "ko",
+    source: {
+      ko: "시조 「태산이 높다 하되」, 『가곡원류』에 양사언의 작품으로 실림",
+      en: "Sijo \"They Say Mount Tai Is High,\" given as Yang Sa-eon's in the anthology *Gagok wollyu*",
+    },
+    year: 1560,
+    circa: true,
+    sourceUrl: "https://ko.wikisource.org/wiki/%ED%83%9C%EC%82%B0%EC%9D%B4_%EB%86%92%EB%8B%A4_%ED%95%98%EB%90%98",
+    tags: ["challenge", "perseverance"],
+  },
+  {
+    id: 222,
+    text: {
+      ko: "달라지면 더 나아질지는 물론 말할 수 없다. 그러나 이만큼은 말할 수 있다. 좋아지려면 달라져야 한다.",
+      en: "I cannot say, of course, whether things will get better if they change; but this much I can say: they must change if they are to be good.",
+    },
+    author: {
+      ko: "게오르크 크리스토프 리히텐베르크",
+      en: "Georg Christoph Lichtenberg",
+    },
+    original: "Ich kann freilich nicht sagen, ob es besser werden wird wenn es anders wird; aber so viel kann ich sagen, es muß anders werden, wenn es gut werden soll.",
+    lang: "de",
+    source: {
+      ko: "『잡기장(Sudelbücher)』 K권 293",
+      en: "*Sudelbücher* (Waste Books), notebook K, no. 293",
+    },
+    year: 1793,
+    circa: true,
+    sourceUrl: "https://de.wikiquote.org/wiki/Georg_Christoph_Lichtenberg",
+    cited: true,
+    tags: ["challenge", "hope"],
+  },
+  {
+    id: 223,
+    text: {
+      ko: "산초여, 자유는 하늘이 사람들에게 준 가장 귀한 선물 가운데 하나다.",
+      en: "Freedom, Sancho, is one of the most precious gifts that heaven has bestowed upon men.",
+    },
+    author: {
+      ko: "미겔 데 세르반테스",
+      en: "Miguel de Cervantes",
+    },
+    translator: {
+      en: "John Ormsby",
+      enUrl: "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+    },
+    original: "La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos",
+    lang: "es",
+    source: {
+      ko: "『돈키호테』 2부 58장, 돈키호테의 말",
+      en: "*Don Quixote*, part 2, ch. 58, spoken by Don Quixote",
+    },
+    year: 1615,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2000/pg2000.txt",
+    tags: ["freedom"],
+  },
+  {
+    id: 224,
+    text: {
+      ko: "나는 쓰려고 공부하지 않고, 가르치려고는 더더욱 아니다(내게는 지나친 교만일 것이다). 다만 공부하면 덜 무지해지는지 보려는 것이다.",
+      en: "I do not study in order to write, still less to teach (which in me would be boundless pride), but only to see whether by studying I may be less ignorant.",
+    },
+    author: {
+      ko: "소르 후아나 이네스 데 라 크루스",
+      en: "Sor Juana Inés de la Cruz",
+    },
+    original: "Yo no estudio para escribir, ni menos para enseñar (que fuera en mí desmedida soberbia), sino sólo por ver si con estudiar ignoro menos.",
+    lang: "es",
+    source: {
+      ko: "「소르 필로테아에게 보내는 답신」(1691)",
+      en: "*Reply to Sor Filotea de la Cruz* (1691)",
+    },
+    kind: "letter",
+    year: 1691,
+    sourceUrl: "https://es.wikisource.org/wiki/Respuesta_a_sor_Filotea_de_la_Cruz",
+    tags: ["passion", "preparation"],
+  },
+  {
+    id: 225,
+    text: {
+      ko: "자유란 언제나 오직, 다르게 생각하는 사람의 자유다.",
+      en: "Freedom is always only the freedom of the one who thinks differently.",
+    },
+    author: {
+      ko: "로자 룩셈부르크",
+      en: "Rosa Luxemburg",
+    },
+    original: "Freiheit ist immer nur Freiheit des anders Denkenden.",
+    lang: "de",
+    source: {
+      ko: "『러시아 혁명에 대하여』(1918년 옥중 집필, 유고) 4장 난외 주",
+      en: "*The Russian Revolution* (written in prison, 1918; published posthumously), ch. 4, marginal note",
+    },
+    year: 1918,
+    sourceUrl: "https://www.marxists.org/deutsch/archiv/luxemburg/1918/russrev/teil4.htm",
+    tags: ["freedom"],
+  },
+  {
+    id: 226,
+    text: {
+      ko: "자기야말로 자기의 주인이다. 다른 누가 주인이 될 수 있겠는가?",
+      en: "Self is the lord of self, who else could be the lord?",
+    },
+    author: {
+      ko: "붓다",
+      en: "The Buddha",
+    },
+    translator: {
+      en: "F. Max Müller",
+      enUrl: "https://www.gutenberg.org/cache/epub/2017/pg2017.txt",
+    },
+    original: "Attā hi attano nātho, ko hi nātho paro siyā?",
+    lang: "pi",
+    source: {
+      ko: "『법구경(담마파다)』 160",
+      en: "*Dhammapada*, verse 160",
+    },
+    year: -250,
+    circa: true,
+    sourceUrl: "https://ancient-buddhist-texts.net/Texts-and-Translations/Dhammapada/12-Self.htm",
+    tags: ["freedom", "perseverance"],
+  },
+  {
+    id: 227,
+    text: {
+      ko: "하려는 마음이 큰 곳에는 큰 어려움이 있을 수 없다.",
+      en: "Where there is great willingness, there cannot be great difficulty.",
+    },
+    author: {
+      ko: "니콜로 마키아벨리",
+      en: "Niccolò Machiavelli",
+    },
+    original: "nè può essere, dove è grande disposizione, grande difficultà",
+    lang: "it",
+    source: {
+      ko: "『군주론』 26장",
+      en: "*The Prince*, ch. 26",
+    },
+    year: 1532,
+    sourceUrl: "https://it.wikisource.org/wiki/Il_Principe/Capitolo_XXVI",
+    tags: ["success", "challenge"],
   },
 ];

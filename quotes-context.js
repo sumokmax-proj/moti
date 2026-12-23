@@ -650,4 +650,124 @@ const QUOTES_CONTEXT = {
     ko: "이육사는 독립운동으로 여러 차례 옥에 갇혔고, 1944년 1월 베이징의 감옥에서 세상을 떠났다. 「광야」는 그가 죽은 뒤인 1945년 12월 『자유신문』에 실렸다. 시는 하늘이 처음 열리던 까마득한 날에서 시작해, 눈 내리는 지금 이 자리에 노래의 씨를 뿌리고, 천 년 뒤 백마 타고 올 초인이 그 노래를 목놓아 부르게 하리라는 다짐으로 끝난다. 해방은 그가 죽고 1년 반 뒤에 왔다.",
     en: "Yi Yuk-sa was jailed again and again for the independence movement and died in a Beijing prison in January 1944. \"The Wilderness\" was printed after his death, in December 1945. The poem starts on the far-off day the sky first opened, sows the seed of a song here, now, in the falling snow — and ends vowing that a thousand years on a superman riding a white horse will sing it aloud in this wilderness. Liberation came a year and a half after he died.",
   },
+  198: {
+    ko: "후한을 세운 광무제가 장군 경엄에게 한 말이다. 경엄은 일찍이 북쪽 군사를 모아 제(齊) 땅까지 평정하겠다는 큰 계획을 내놓았다. 황제는 그 계획이 「너무 커서 들어맞기 어렵겠다」고 늘 여겼다고 털어놓는다. 그런데 경엄은 정말로 제 땅의 강적 장보를 무너뜨렸다. 황제는 임치까지 찾아와 군사들을 위로하고, 신하들 앞에서 이렇게 인정했다.",
+    en: "Emperor Guangwu, founder of the Later Han, says this to his general Geng Yan. Geng had once proposed a sweeping plan: gather troops in the north and go on to pacify all of Qi. The emperor admits he had always thought it too grand to come off. Then Geng really did break Zhang Bu, the strong enemy who held Qi. The emperor came to Linzi to thank the army and, before his assembled ministers, conceded the point.",
+  },
+  199: {
+    ko: "시는 「스물세 해를 버려진 몸」이라는 말로 시작한다. 유우석은 오래 변방으로 밀려나 있었고, 돌아오는 길에 양주의 술자리에서 백거이를 만났다. 백거이가 그의 불운을 안타까워하는 시를 건네자 이 시로 답했다. 가라앉은 배와 병든 나무는 자기 자신이다. 그래도 세상의 봄은 온다고 하고, 「그대 노래를 듣고 술 한 잔에 기운을 낸다」로 맺는다.",
+    en: "The poem opens with \"twenty-three years, a man cast aside.\" Liu Yuxi had long been pushed out to remote posts, and on his way back he met Bai Juyi at a banquet in Yangzhou. Bai handed him a poem lamenting his bad luck; this is the reply. The sunken boat and the ailing tree are Liu himself, yet spring comes all the same. He ends by saying that Bai's song, and a cup of wine, have lifted his spirits.",
+  },
+  200: {
+    ko: "들판의 풀을 두고 한 말이다. 바로 앞 구절은 「한 해에 한 번 시들고 한 번 무성하다」이다. 이 시에는 이야기가 하나 따라다닌다. 젊은 백거이(居易)가 장안의 시인 고황을 찾아가자, 고황은 이름을 보고 「쌀값이 비싸 살기(居)가 쉽지(易) 않을 텐데」 하고 놀렸다. 그러다 이 구절을 읽고는 「이런 말을 쓴다면 사는 것도 쉽겠다」며 감탄했다고 한다.",
+    en: "This is about the grass on the plain; the line before says it withers and flourishes once each year. A story follows the poem around. When the young Bai Juyi called on the poet Gu Kuang in the capital, Gu saw his given name, Juyi — \"living is easy\" — and joked that with rice so dear, living there would not be easy at all. Then he read these lines and is said to have sighed: for one who can write this, living will be easy.",
+  },
+  201: {
+    ko: "친구 등자경이 좌천된 고을에서 악양루를 고쳐 짓고 글을 청했다. 범중엄 자신도 개혁이 꺾여 지방으로 나와 있던 때다. 그는 누각에서 보는 비 오는 날의 슬픔과 갠 날의 기쁨을 길게 그린 뒤, 옛 어진 사람은 「바깥일로 기뻐하지 않고 자기 일로 슬퍼하지 않는다」고 쓴다. 그럼 언제 즐거워하느냐는 물음에 그들이 했을 대답이 이 말이다.",
+    en: "A friend, Teng Zijing, sent down to a provincial post, had rebuilt Yueyang Tower and asked for a piece to mark it. Fan himself was out in the provinces after his reforms had been halted. He describes at length the sorrow of the view in rain and the joy of it in sun, then writes that the good people of old were not made glad by things nor sad for themselves. When, then, were they happy? This is the answer he gives them.",
+  },
+  202: {
+    ko: "소동파로 널리 알려진 소식이 한나라 대신 조조(鼂錯)를 두고 쓴 글이다. 삼국지의 조조와는 다른 사람이다. 조조는 제후들의 힘을 깎으려다 일곱 나라의 반란을 불렀고, 결국 죽임을 당했다. 소식은 그가 위기 앞에서 스스로 나서지 않았다고 꼬집는다. 이 문장 바로 뒤에는 우임금이 나온다. 물길을 여는 동안 둑이 터질 위험을 미리 알았기에, 닥쳐도 두려워하지 않았다고.",
+    en: "Su Shi, widely known as Su Dongpo, wrote this in an essay on Chao Cuo, a minister of the Han. Chao tried to cut back the power of the feudal lords, set off a revolt of seven states, and was put to death. Su's complaint is that when the danger came, Chao would not face it himself. Right after this sentence he turns to Yu, who tamed the floods: he knew beforehand that the waters might burst out, and so was not afraid when they did.",
+  },
+  203: {
+    ko: "겨울밤에 책을 읽던 아버지가 아들에게 써 보인 네 줄짜리 시의 뒷부분이다. 앞의 두 줄은 이렇다. 「옛사람은 배움에 남김없이 힘을 쏟았고, 젊어서 들인 공은 늙어서야 비로소 이루어졌다.」 책을 덮으라는 말이 아니다. 끝까지 읽되, 읽은 것을 손발로 옮겨야 제 것이 된다는 당부다. 이 책에 실린 「또 한 마을이 있구나」도 육유의 시다.",
+    en: "These are the last two lines of a four-line poem a father wrote for his son while reading on a winter night. The first two say that the ancients spared no effort in learning, and that work begun in youth bears fruit only in old age. He is not telling the boy to close the book. Read to the end, he says, but what you read becomes yours only when you act on it. The lines on \"another village\" elsewhere in this book are Lu You's too.",
+  },
+  204: {
+    ko: "시는 바다를 부르며 시작한다. 그 소금의 얼마가 포르투갈의 눈물이냐고. 먼 항로를 여는 동안 어머니들이 울고, 약혼한 이들이 끝내 혼인하지 못했다. 그럴 값이 있었느냐고 시인은 묻고, 스스로 이렇게 답한다. 바로 뒤에는 「보자도르 곶을 넘으려는 이는 아픔도 넘어야 한다」가 이어진다. 페소아가 세상을 떠나기 한 해 전에 나온 시집에 실렸다.",
+    en: "The poem begins by asking the sea how much of its salt is the tears of Portugal. While the far routes were being opened, mothers wept and brides-to-be were never married. Was it worth it? the poet asks, and this is his own answer. Right after it he says that whoever wants to pass beyond Cape Bojador must pass beyond pain. It stands in the book of poems that came out a year before Pessoa's death.",
+  },
+  205: {
+    ko: "멜빌이 「버몬트에서 7월을 보내는 어느 버지니아 사람」이라는 가명으로 쓴 호손 단편집 서평이다. 그는 외국의 본을 매끈하게 따라 해서 칭찬받는 작가를 비판하다가 이 말을 한다. 다음 문장은 더 세다. 「어디에서도 실패해 본 적 없는 사람은 위대할 수 없다. 실패야말로 위대함의 참된 시험이다.」 이듬해 그는 『모비 딕』을 냈다.",
+    en: "This is from a review of Hawthorne's stories that Melville published as \"a Virginian spending July in Vermont.\" He is criticising a popular author praised for smoothly following a foreign model. The next sentences go further: \"He who has never failed somewhere, that man can not be great. Failure is the true test of greatness.\" The following year he brought out *Moby-Dick*.",
+  },
+  206: {
+    ko: "머리 없이 몸통만 남은 옛 아폴로 조각 앞에서 쓴 소네트의 마지막 줄이다. 열세 줄 반 동안 시인은 돌만 들여다본다. 눈이 없는데도 온몸이 빛나는 조각이다. 그러다 「너를 보지 않는 곳이 한 군데도 없다」고 하고는, 설명 없이 이 한 문장을 던지고 끝낸다. 릴케는 한때 조각가 로댕의 비서로 일하며 사물을 끝까지 바라보는 법을 배웠다.",
+    en: "This is the last line of a sonnet written before an ancient, headless statue of Apollo. For thirteen and a half lines the poet does nothing but look at the stone, which has no eyes and yet glows all over. Then he says there is no place on it \"that does not see you\" — and, with no explanation, ends on this sentence. Rilke had for a time been secretary to the sculptor Rodin, from whom he learned to look long at things.",
+  },
+  207: {
+    ko: "아이를 지키기만 하려는 부모에게 루소가 하는 말이다. 바로 앞에서 그는 「죽지 않게 막는 것보다 살게 하는 것이 중요하다」고 쓴다. 이어서 산다는 것은 우리의 기관과 감각과 능력, 우리 자신의 모든 부분을 쓰는 일이라고 풀이한다. 그가 가장 아낀 이 책은 종교를 다룬 대목 때문에 나온 해에 파리와 제네바에서 금지되고 불태워졌다.",
+    en: "Rousseau is speaking to parents who only want to keep a child safe. Just before this he writes that the point is less to keep him from dying than to make him live. To live, he goes on, is to use our organs, our senses, our faculties, every part of ourselves. He thought this the best of all his books. Because of a section on religion it was banned in Paris and Geneva and publicly burned in the year it appeared.",
+  },
+  208: {
+    ko: "활쏘기를 배우는 사람이 화살 두 대를 쥐고 과녁 앞에 서자 스승이 한 말이다. 스승 앞에서 한 대라도 허투루 쏠 생각이었겠느냐고 겐코는 묻는다. 게으른 마음은 자기도 모르게 생기고, 스승은 그것을 안다. 그는 이 가르침이 모든 일에 통한다고 쓴다. 저녁에는 아침이 있다고, 아침에는 저녁이 있다고 미루는 우리 이야기다.",
+    en: "A man learning archery stood before the target with two arrows in his hand, and his teacher said this. Would anyone, Kenkō asks, mean to waste a shot in front of his teacher? The slackness comes without our knowing it, and the teacher knows. The lesson, he writes, holds for everything: in the evening we count on the morning, in the morning on the evening, always meaning to do it properly later.",
+  },
+  209: {
+    ko: "바위틈에 뿌리내린 대나무를 두고 쓴 시다. 앞의 두 줄은 「푸른 산을 꽉 물고 놓지 않으니, 본디 깨진 바위 속에 뿌리를 내렸다」이다. 정섭은 판교라는 호로 더 알려진 화가로, 대나무와 난초와 바위를 즐겨 그렸다. 산둥에서 고을 수령을 지낼 때 흉년이 들자, 말리는 이들을 물리치고 곳간을 열어 백성을 살린 사람이기도 하다.",
+    en: "The poem is about bamboo rooted in a cleft of rock. Its first two lines say it bites into the green hill and will not let go, its roots set from the start in broken stone. Zheng Xie, better known by his art name Banqiao, was a painter who loved to draw bamboo, orchids and rocks. As a magistrate in Shandong in a famine year, he overrode those who objected and opened the granary to keep the people alive.",
+  },
+  210: {
+    ko: "1839년, 공자진은 조정을 바꿀 수 없다는 데 실망해 벼슬을 내려놓고 베이징을 떠났다. 그 길에서 쓴 연작시의 다섯째 수다. 앞의 두 줄에서 그는 해 질 녘, 채찍이 동쪽을 가리키면 이미 하늘 끝이라며 끝없는 이별의 시름을 말한다. 그러고는 떨어진 꽃에 자신을 비춘다. 자리에서는 내려왔지만 할 일이 끝난 것은 아니라는 말이다.",
+    en: "In 1839 Gong Zizhen, disillusioned at how little he could change at court, gave up his post and left Beijing. This is the fifth in the sequence of poems he wrote that year. In its first two lines the sun is setting, and wherever his whip points east is already the edge of the world. Then he sees himself in the fallen blossoms. He has come down from the branch, but his work is not over.",
+  },
+  211: {
+    ko: "발렌슈타인은 삼십 년 전쟁을 이끄는 총사령관이지만, 중요한 결정을 앞두고 별자리가 맞을 때를 기다린다. 부하 일로가 답답해하며 이 말을 한다. 하늘의 시간을 기다리다 땅의 시간을 놓치겠다고. 그리고 덧붙인다. 「그대를 해치는 단 하나의 흉성은 의심이다.」 그 결정이 황제에 대한 반역이라는 것이 이 연극의 무서운 점이다.",
+    en: "Wallenstein is the supreme commander in the Thirty Years' War, yet with a great decision before him he waits for the stars to be right. His officer Illo loses patience: waiting for the hour in the heavens, he says, you will miss the hour on earth. Then comes this line, and after it: the only evil star that harms you is doubt. What makes the scene chilling is that the decision is whether to turn against the Emperor.",
+  },
+  212: {
+    ko: "헤라클레스가 저승에 내려간 사이, 폭군 리쿠스가 그의 아내 메가라를 윽박지른다. 남편은 지금 어둠에 눌려 있지 않으냐고. 메가라는 물러서지 않고 이 한 줄로 받아친다. 조금 앞에서는 이렇게 말했다. 「모두가 떠는 것을 다스리는 일이 용기다.」 철학자로 알려진 세네카는 비극도 썼고, 이 말은 그 연극 한복판의 말싸움에서 나왔다.",
+    en: "While Hercules is down in the underworld, the tyrant Lycus bullies his wife Megara: your husband lies crushed under the dark. She does not give way, and answers with this single line. A moment earlier she had said that courage is mastering what everyone else fears. Seneca, known as a philosopher, also wrote tragedies, and this comes from a quarrel in the middle of one.",
+  },
+  213: {
+    ko: "희극 첫머리, 이웃 노인이 밭에서 제 몸을 혹사하는 것을 보고 크레메스가 말을 건다. 노인은 쏘아붙인다. 자네와 아무 상관 없는 남의 일까지 돌볼 만큼 한가하냐고. 크레메스의 대답이 이 말이다. 참견을 둘러대는 말로도 들려 웃음이 나는 자리인데, 뒷사람들은 여기서 사람다움의 뜻을 읽었다. 전하는 말로 테렌티우스는 노예로 로마에 끌려왔다가 자유를 얻은 사람이다.",
+    en: "At the start of the comedy Chremes sees his old neighbour wearing himself out in the fields and speaks to him. The old man snaps: have you so much time to spare from your own affairs that you look after other people's, which are nothing to you? This is the reply. It half sounds like a busybody's excuse, but later readers found in it what it means to be human. Terence, by ancient accounts, was brought to Rome a slave and then freed.",
+  },
+  214: {
+    ko: "시골로 찾아가는 교사를 두자는 글이다. 마르티는 공공의 평화를 여는 열쇠인 진실들이 「벌새의 날개에 다 들어갈」 만큼 짧다고 쓴다. 바로 앞 문장은 「선하게 사는 것이 행복해지는 단 하나의 길이다」이다. 쿠바의 독립을 위해 싸우며 뉴욕에서 이 글을 썼고, 열한 해 뒤인 1895년 마흔둘에 쿠바의 도스리오스에서 전사했다.",
+    en: "The essay calls for teachers who would travel out to the countryside. The truths that hold the key to public peace, Martí writes, are few enough to fit on a hummingbird's wing. The sentence just before this one says that to be good is the only way to be happy. He wrote it in New York while working for Cuba's independence, and eleven years later, in 1895, was killed in the fighting at Dos Ríos in Cuba. He was forty-two.",
+  },
+  215: {
+    ko: "기도로 된 짧은 시의 첫 줄이다. 다음 줄들도 같은 모양으로 이어진다. 고통을 가라앉혀 달라고 빌지 않고 그것을 이길 마음을 달라고, 삶의 싸움터에서 동맹을 찾지 않고 자기 힘을 찾게 해 달라고. 마지막에는 성공에서만 신의 자비를 느끼는 겁쟁이가 되지 않게, 실패 속에서 「당신이 쥔 손」을 느끼게 해 달라고 빈다.",
+    en: "This is the first line of a short poem in the form of a prayer. The lines that follow keep the same shape: not to beg for pain to be stilled but for the heart to conquer it; not to look for allies in life's battlefield but to one's own strength. It ends by asking not to be a coward who feels God's mercy in success alone, but to find \"the grasp of your hand in my failure.\"",
+  },
+  216: {
+    ko: "베이컨은 학자들이 빠지는 잘못을 하나하나 꼽는다. 이 문장은 그중 「의심을 참지 못하고 서둘러 단정하는 버릇」을 다룬 대목이다. 그는 길 두 갈래를 견준다. 하나는 처음에 평탄하지만 끝에 가서 막히고, 다른 하나는 들머리가 거칠지만 조금 지나면 고르고 넓어진다. 생각하는 일도 그와 같다고 한 뒤 이 말로 맺는다.",
+    en: "Bacon is listing the errors scholars fall into, one by one. This sentence closes the entry on \"an impatience of doubt, and haste to assertion.\" He compares two roads known to the ancients: one plain and smooth at the start but impassable in the end, the other rough and troublesome at the entrance but after a while fair and even. So it is with thinking, he says, and then writes this.",
+  },
+  217: {
+    ko: "대학 시절의 미츠키에비치가 벗들의 모임을 위해 지은 노래다. 바로 앞 구절은 컴퍼스와 저울과 자는 죽은 덩어리에나 쓰라고 한다. 뒤에는 「가슴이 불타는 곳에서는」이라는 말이 이어진다. 나라를 잃은 폴란드의 학생들은 비밀 모임에서 함께 공부했고, 훗날 당국의 조사를 받았다. 미츠키에비치도 갇혔다가 러시아로 추방되었다.",
+    en: "Mickiewicz wrote this song for a circle of friends in his student days. The lines just before say to keep compass, scales and measures for dead blocks of matter; the next stanza begins \"for where hearts are burning.\" Poland had lost its state, and its students met in secret societies to study together. The authorities later investigated them, and Mickiewicz was imprisoned and then exiled to Russia.",
+  },
+  218: {
+    ko: "진승은 남의 밭을 갈던 사람이다. 기원전 209년, 변방으로 끌려가던 구백 명이 큰비에 길이 막혀 기한을 놓쳤다. 진나라 법으로는 모두 목을 베일 죄였다. 진승은 무리를 모아 어차피 죽을 바에는 큰 이름을 남기자며 이렇게 외쳤다. 사마천은 그가 젊은 날 밭두렁에서 「제비와 참새가 어찌 기러기와 고니의 뜻을 알겠는가」 하고 탄식한 일도 적어 두었다.",
+    en: "Chen Sheng had been a hired hand in other men's fields. In 209 BCE nine hundred conscripts bound for the frontier were cut off by heavy rain and missed their deadline; under Qin law that meant beheading for all. Chen called them together, said that if they must die they should die for a great name, and cried out these words. Sima Qian also records his sigh as a young labourer: how should sparrows know the ambition of the wild swan?",
+  },
+  219: {
+    ko: "「몸을 닦음」이라는 제목의 짧은 글에 나온다. 바로 뒤에는 「말에 믿음이 없는 사람은 행동도 열매를 맺지 못한다」가 이어지고, 「근원이 흐리면 흐르는 물도 맑지 않다」는 말도 나온다. 묵자는 말로만 가르치지 않았다. 초나라가 송나라를 치려 한다는 소식에 열흘을 걸어가, 모의 공성전으로 상대를 거듭 막아 내 전쟁을 말렸다고 전한다.",
+    en: "This comes from a short chapter called \"Self-Cultivation.\" The next words are that one whose speech cannot be trusted will not see his actions bear fruit, and a little later: when the source is muddy, the stream does not run clear. Mozi did not teach by words alone. It is told that, hearing Chu meant to attack Song, he walked ten days to Chu and beat its strategist again and again in a mock siege until the war was called off.",
+  },
+  220: {
+    ko: "『채근담』은 짧은 글을 모은 책이다. 제목의 「채근」은 나물 뿌리를 뜻한다. 이 문장은 짝을 이룬 글의 뒷짝이고, 앞짝은 「아직 이루지 못한 공을 꾀하는 것은 이미 이룬 일을 지키는 것만 못하다」이다. 뉘우치지 말라는 말은 아니다. 뒤를 돌아보던 힘을 앞으로 돌려 보라는 권유다. 한 줄씩 아무 데나 펼쳐 읽기 좋은 책이니 직접 펼쳐 보자.",
+    en: "The *Caigentan* is a book of short sayings; the title means \"vegetable roots.\" This is the second half of a pair. The first half says that planning a success not yet won is not as good as keeping what has already been achieved. It does not forbid regret. It suggests turning the strength spent on looking back toward what is still to come. It is a good book to open anywhere and read a line at a time.",
+  },
+  221: {
+    ko: "한국 사람이라면 한 번쯤 외워 본 시조다. 태산은 옛사람들이 높은 산의 대명사로 부르던 중국의 산이다. 지은이는 조선의 문인 양사언으로 알려져 있지만, 옛 노래책의 기록이 서로 다르다. 『가곡원류』는 양사언의 작품이라 하고, 『청구영언』은 이름 모를 이의 작품으로 싣는다. 끝 줄의 낱말도 책마다 조금씩 다르다. 여기서는 『가곡원류』를 따랐다.",
+    en: "Most Koreans have learned this sijo, a traditional three-line poem, by heart at some point. Mount Tai, in China, was the old byword for a high mountain. The poem is known as the work of Yang Sa-eon, a writer of the Joseon dynasty, but the old songbooks disagree: *Gagok wollyu* gives it to him, while *Cheonggu yeongeon* prints it as anonymous. The wording of the last line also varies. The text here follows *Gagok wollyu*.",
+  },
+  222: {
+    ko: "리히텐베르크는 괴팅겐의 실험 물리학 교수였다. 번개가 갈라지는 듯한 방전 무늬 「리히텐베르크 도형」에 그의 이름이 남아 있다. 그는 떠오르는 생각을 공책에 적어 두고 스스로 「잡기장」이라 불렀는데, 이 글들은 죽은 뒤에야 세상에 나왔다. 약속할 수 없는 것은 약속하지 않고, 말할 수 있는 것만 말한다. 실험하는 사람다운 문장이다.",
+    en: "Lichtenberg was a professor of experimental physics at Göttingen; the branching, lightning-like discharge patterns called Lichtenberg figures keep his name. He jotted down passing thoughts in notebooks he called his \"waste books,\" and they were published only after his death. He does not promise what he cannot promise, and says only as much as he can. It is a sentence worthy of a man of experiments.",
+  },
+  223: {
+    ko: "돈키호테와 산초는 공작 부부의 성에서 오래 대접을 받다가 마침내 길을 나섰다. 탁 트인 들판에 서자 돈키호테는 되살아난 듯 산초를 돌아보며 이 말을 한다. 땅이 품은 보물도 바다가 감춘 보물도 자유와는 견줄 수 없고, 자유를 위해서라면 목숨도 걸 만하다고. 푸짐한 대접도 갚아야 할 빚이 되면 마음을 묶는다는 것이 그의 생각이다.",
+    en: "Don Quixote and Sancho have been guests for a long while at the castle of a duke and duchess and are at last on the road again. Out in the open country the knight feels himself revive, and he turns to Sancho with these words. No treasure held by the earth or hidden in the sea can compare with freedom, he says, and life itself may be ventured for it. Even generous hospitality, to him, had been a kind of tie.",
+  },
+  224: {
+    ko: "멕시코의 수녀이자 시인이던 소르 후아나는 학문에 매달린다는 꾸짖음을 받았다. 「필로테아 수녀」라는 이름으로 편지를 보낸 사람은 사실 푸에블라의 주교였다. 이 답신에서 그는 겸손한 말투로, 그러나 물러서지 않고 자신이 왜 공부하는지 밝힌다. 몇 해 뒤 그는 아끼던 책들을 팔아야 했고, 전염병에 걸린 수녀들을 돌보다 1695년 세상을 떠났다.",
+    en: "Sor Juana, a nun and poet in Mexico, had been reproached for giving herself to learning. The letter came signed \"Sor Filotea,\" but its author was in fact the Bishop of Puebla. In this reply she explains, in humble tones and without giving ground, why she studies. A few years later she was forced to sell her books, and in 1695 she died of plague caught while nursing her sisters.",
+  },
+  225: {
+    ko: "감옥에서 쓴 원고의 왼쪽 여백에 적힌 메모다. 룩셈부르크는 혁명을 지지하면서도, 혁명 정부가 반대하는 목소리를 막는 것을 비판했다. 바로 앞 문장은 이렇다. 「정부를 따르는 이들만의 자유, 한 당의 당원들만의 자유는, 그들이 아무리 많아도 자유가 아니다.」 그는 1919년 1월 베를린에서 살해되었고, 이 원고는 그가 죽은 뒤에 책으로 나왔다.",
+    en: "This is a note in the left margin of a manuscript written in prison. Luxemburg supported the revolution in Russia, and criticised its government for silencing opposition. The sentence before it reads: freedom only for the supporters of the government, only for the members of one party, however numerous they may be, is no freedom. She was murdered in Berlin in January 1919, and the manuscript was published after her death.",
+  },
+  226: {
+    ko: "『법구경』은 붓다의 말로 전해 오는 짧은 시를 모은 팔리어 경전이다. 이 구절은 「자기」를 다룬 장에 있다. 뒤이어 「자기를 잘 다스린 사람은 얻기 어려운 주인을 얻는다」고 한다. 바로 앞 구절은 남을 가르치는 대로 먼저 자신이 행하라면서, 「참으로 자기를 다스리기가 어렵다」고 털어놓는다. 「주인」으로 옮긴 나타(nātha)에는 의지할 곳이라는 뜻도 있다.",
+    en: "The *Dhammapada* is a Pali collection of short verses handed down as the Buddha's words. This one stands in the chapter on the self, and goes on: with self well subdued, a man finds a lord such as few can find. The verse before it tells us to act as we teach others to act, and admits that \"one's own self is indeed difficult to subdue.\" The word rendered \"lord,\" *nātha*, also means a protector, someone to rely on.",
+  },
+  227: {
+    ko: "『군주론』의 마지막 장이다. 차갑게 권력을 분석하던 글이 여기서 뜨거운 호소로 바뀐다. 마키아벨리는 외세에 짓밟힌 이탈리아를 구할 때가 무르익었다며 메디치 가문에 나서라고 권한다. 그는 이 책을 쓰기 얼마 전 메디치에 맞선 음모에 얽혔다는 누명으로 고문을 받고 풀려났다. 책은 그가 죽은 뒤인 1532년에 인쇄되었다.",
+    en: "This is the last chapter of *The Prince*, where the cool analysis of power turns into a burning appeal. The time is ripe, Machiavelli says, to rescue an Italy trampled by foreign powers, and he urges the Medici to take the lead. Not long before writing the book he had been falsely implicated in a plot against that same family, tortured, and released. It was printed in 1532, after his death.",
+  },
 };

@@ -95,7 +95,7 @@
 
 | 파일 | 내용 |
 |---|---|
-| `quotes.js` | `QUOTES` — 명언 161편. 머리 주석에 다음 id, 검증 등급, 번역 경로, 인용 확인 목록 [B]. `EDITION`(판권의 펴낸 날·엮은이) |
+| `quotes.js` | `QUOTES` — 명언 191편. 머리 주석에 다음 id, 검증 등급, 번역 경로, 인용 확인 목록 [B]. `EDITION`(판권의 펴낸 날·엮은이) |
 | `quotes-vi.js` | `QUOTES_VI` — 베트남어(베타), id 별 |
 | `quotes-context.js` | `QUOTES_CONTEXT` — 문맥 해설 `{ id: { ko, en } }`. 베트남어 화면은 영어 |
 | `tools/rules.js` | 기계 규칙 — 길이 상한, 저자당 상한, 태그, 출처 종류, 해설 길이 |
