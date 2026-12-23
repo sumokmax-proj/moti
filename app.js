@@ -141,7 +141,7 @@ const UI = {
       },
       text3: "Favorites and settings stay on this device. We count visits only: no cookies, nothing that tells us who you are.",
       person: (year, name) => `${name}, ${year}`,
-      languageNames: { en: "English", lzh: "Classical Chinese", la: "Latin", de: "German", fr: "French", grc: "Ancient Greek", ko: "Korean", zh: "Chinese", nl: "Dutch", es: "Spanish", it: "Italian", da: "Danish" },
+      languageNames: { en: "English", lzh: "Classical Chinese", la: "Latin", de: "German", fr: "French", grc: "Ancient Greek", ko: "Korean", zh: "Chinese", nl: "Dutch", es: "Spanish", it: "Italian", da: "Danish", he: "Hebrew", ru: "Russian", fa: "Persian", ar: "Arabic", vi: "Vietnamese", hu: "Hungarian", ja: "Japanese", pt: "Portuguese", pl: "Polish", pi: "Pali" },
       rows: {
         quotes: "Quotes", quotesValue: (n, a) => `${n} · ${a} authors`,
         span: "Span", spanValue: (a, b) => `${a} to ${b}`,
@@ -198,7 +198,7 @@ const UI = {
         kakaopayNote: "컴퓨터에서는 휴대폰 카메라로 QR 을 찍어 주세요.",
       },
       person: (year, name) => `${year} ${name}`,
-      languageNames: { en: "영어", lzh: "한문", la: "라틴어", de: "독일어", fr: "프랑스어", grc: "고대 그리스어", ko: "한국어", zh: "중국어", nl: "네덜란드어", es: "스페인어", it: "이탈리아어", da: "덴마크어" },
+      languageNames: { en: "영어", lzh: "한문", la: "라틴어", de: "독일어", fr: "프랑스어", grc: "고대 그리스어", ko: "한국어", zh: "중국어", nl: "네덜란드어", es: "스페인어", it: "이탈리아어", da: "덴마크어", he: "히브리어", ru: "러시아어", fa: "페르시아어", ar: "아랍어", vi: "베트남어", hu: "헝가리어", ja: "일본어", pt: "포르투갈어", pl: "폴란드어", pi: "팔리어" },
       rows: {
         quotes: "실린 명언", quotesValue: (n, a) => `${n}편 · 저자 ${a}명`,
         span: "시대", spanValue: (a, b) => `${a}부터 ${b}까지`,
@@ -257,7 +257,7 @@ const UI = {
         copied: "Đã sao chép số tài khoản",
       },
       person: (year, name) => `${name} (${year})`,
-      languageNames: { en: "tiếng Anh", lzh: "Hán văn", la: "tiếng Latinh", de: "tiếng Đức", fr: "tiếng Pháp", grc: "tiếng Hy Lạp cổ", ko: "tiếng Hàn", zh: "tiếng Trung", nl: "tiếng Hà Lan", es: "tiếng Tây Ban Nha", it: "tiếng Ý", da: "tiếng Đan Mạch" },
+      languageNames: { en: "tiếng Anh", lzh: "Hán văn", la: "tiếng Latinh", de: "tiếng Đức", fr: "tiếng Pháp", grc: "tiếng Hy Lạp cổ", ko: "tiếng Hàn", zh: "tiếng Trung", nl: "tiếng Hà Lan", es: "tiếng Tây Ban Nha", it: "tiếng Ý", da: "tiếng Đan Mạch", he: "tiếng Do Thái", ru: "tiếng Nga", fa: "tiếng Ba Tư", ar: "tiếng Ả Rập", vi: "tiếng Việt", hu: "tiếng Hungary", ja: "tiếng Nhật", pt: "tiếng Bồ Đào Nha", pl: "tiếng Ba Lan", pi: "tiếng Pali" },
       rows: {
         quotes: "Số câu", quotesValue: (n, a) => `${n} câu · ${a} tác giả`,
         span: "Thời đại", spanValue: (a, b) => `từ ${a} đến ${b}`,

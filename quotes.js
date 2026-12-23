@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 198
+// 다음 id: 208
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (79개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (80개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -67,9 +67,10 @@
 //       id 190 레오나르도 Jean Paul Richter
 //       id 195 위고      Isabel F. Hapgood
 //
-//  3) 자체 번역 (44개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (53개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
-//     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197.
+//     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
+//     198,199,200,201,202,203,204,206,207.
 //     (59·114·115·129·197 은 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -80,7 +81,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~197
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~207
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -115,7 +116,10 @@
 //      글자 단위로 빼고 대조했다. 181 파스칼은 위키문헌의 각주 표시 「[ 19 ]」 를 빼고 대조했다.
 //      187 은 플라톤이 기록한 소크라테스의 말이다. 말한 사람을 저자로, 기록한 책을 출처로 적는다
 //      (공자·힐렐처럼 제자가 남긴 말과 같은 방식. 145 처럼 소설 속 인물의 대사는 작가가 저자다).
-//      Jowett 영역은 문장 중간이라 첫 글자를 대문자로 올렸다.)
+//      Jowett 영역은 문장 중간이라 첫 글자를 대문자로 올렸다.
+//      198~227 은 2026-12 자율 작업으로 실었다(docs/quote-review-2026-12.md).
+//      198 광무제는 『후한서』가 전하는 말로, 말한 사람을 저자로 적는다(187 과 같은 방식). 201 범중엄은 「其必曰」 뒤의 말을 옮겼다.
+//      202 의 조조(鼂錯)는 한나라 대신이다. 205 멜빌은 앞의 「But」 을 떼고 첫 글자를 대문자로 올렸다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -154,7 +158,7 @@
 // 즐겨찾기 화면 맨 아래 「이 책에 대하여」(판권면)에 보인다. 편수·저자·언어·
 // 번역 경로는 앱이 QUOTES 에서 세고, 여기서는 사람이 정하는 두 가지만 둔다.
 // date 는 펴낸 날 — 수집기에서 명언을 승인하면 그날로 바뀐다(collector/server.js).
-const EDITION = { date: "2026-11-30", editor: "Max K." };
+const EDITION = { date: "2026-12-23", editor: "Max K." };
 
 const QUOTES = [
   {
@@ -3610,5 +3614,210 @@ const QUOTES = [
     year: 1945,
     sourceUrl: "https://ko.wikisource.org/wiki/%EA%B4%91%EC%95%BC_(%EC%9D%B4%EC%9C%A1%EC%82%AC)",
     tags: ["hope", "preparation"],
+  },
+  {
+    id: 198,
+    text: {
+      ko: "뜻이 있는 사람은 끝내 일을 이룬다.",
+      en: "Those who have the will see the thing done in the end.",
+    },
+    author: {
+      ko: "광무제",
+      en: "Emperor Guangwu of Han",
+    },
+    original: "有志者事竟成也",
+    lang: "lzh",
+    source: {
+      ko: "『후한서』 권19 「경엄열전」, 임치에서 경엄에게 한 말(29)",
+      en: "*Book of the Later Han*, vol. 19, Biography of Geng Yan — said to Geng Yan at Linzi (29 CE)",
+    },
+    kind: "speech",
+    year: 29,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8/%E5%8D%B719",
+    tags: ["success", "perseverance"],
+  },
+  {
+    id: 199,
+    text: {
+      ko: "가라앉은 배 곁으로 천 척의 돛배가 지나가고, 병든 나무 앞에는 만 그루 나무가 봄을 맞는다.",
+      en: "Past the sunken boat a thousand sails go by; before the ailing tree ten thousand trees are in spring.",
+    },
+    author: {
+      ko: "유우석",
+      en: "Liu Yuxi",
+    },
+    original: "沉舟側畔千帆過，病樹前頭萬木春。",
+    lang: "lzh",
+    source: {
+      ko: "「양주에서 처음 만난 자리에서 백거이가 준 시에 답하다(酬樂天揚州初逢席上見贈)」",
+      en: "\"In Reply to Bai Juyi's Poem at Our First Meeting, at a Banquet in Yangzhou\"",
+    },
+    year: 826,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%85%AC%E6%A8%82%E5%A4%A9%E6%8F%9A%E5%B7%9E%E5%88%9D%E9%80%A2%E5%B8%AD%E4%B8%8A%E8%A6%8B%E8%B4%88",
+    tags: ["failure", "hope"],
+  },
+  {
+    id: 200,
+    text: {
+      ko: "들불도 다 태우지 못하니, 봄바람이 불면 다시 돋아난다.",
+      en: "Wildfire cannot burn it all away; when the spring wind blows, it grows again.",
+    },
+    author: {
+      ko: "백거이",
+      en: "Bai Juyi",
+    },
+    original: "野火燒不盡，春風吹又生。",
+    lang: "lzh",
+    source: {
+      ko: "「옛 언덕의 풀을 읊어 벗을 보내다(賦得古原草送別)」 3~4구",
+      en: "\"Grass on the Ancient Plain: A Farewell,\" lines 3–4",
+    },
+    year: 787,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%B3%A6%E5%BE%97%E5%8F%A4%E5%8E%9F%E8%8D%89%E9%80%81%E5%88%A5",
+    tags: ["hope", "failure"],
+  },
+  {
+    id: 201,
+    text: {
+      ko: "천하가 근심하기에 앞서 근심하고, 천하가 즐거워한 뒤에 즐거워한다.",
+      en: "Be first to bear the world's worries, and last to enjoy its pleasures.",
+    },
+    author: {
+      ko: "범중엄",
+      en: "Fan Zhongyan",
+    },
+    original: "先天下之憂而憂，後天下之樂而樂",
+    lang: "lzh",
+    source: {
+      ko: "「악양루기(岳陽樓記)」 끝부분",
+      en: "\"On Yueyang Tower,\" near the end",
+    },
+    year: 1046,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%B2%B3%E9%99%BD%E6%A8%93%E8%A8%98",
+    tags: ["meaning", "challenge"],
+  },
+  {
+    id: 202,
+    text: {
+      ko: "예부터 큰일을 이룬 사람은 세상을 뛰어넘는 재주만 지닌 것이 아니라, 굳게 참고 흔들리지 않는 뜻도 반드시 지녔다.",
+      en: "Those who accomplished great things in the past had not only talent beyond their age, but also, without fail, a will that was firm, patient and unshakable.",
+    },
+    author: {
+      ko: "소식",
+      en: "Su Shi",
+    },
+    original: "古之立大事者，不惟有超世之才，亦必有堅忍不拔之志。",
+    lang: "lzh",
+    source: {
+      ko: "「조조론(鼂錯論)」",
+      en: "\"On Chao Cuo\"",
+    },
+    year: 1061,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%BC%82%E9%8C%AF%E8%AB%96",
+    tags: ["success", "perseverance"],
+  },
+  {
+    id: 203,
+    text: {
+      ko: "종이에서 얻은 것은 끝내 얕게 느껴지니, 이 일을 참으로 알려면 반드시 몸소 해 보아야 한다.",
+      en: "What is learned from paper always feels shallow in the end; to truly know this matter, you must practise it yourself.",
+    },
+    author: {
+      ko: "육유",
+      en: "Lu You",
+    },
+    original: "紙上得來終覺淺，絕知此事要躬行。",
+    lang: "lzh",
+    source: {
+      ko: "「겨울밤에 책을 읽고 아들 자율에게 보이다(冬夜讀書示子聿)」",
+      en: "\"Reading on a Winter Night, Shown to My Son Ziyu\"",
+    },
+    year: 1199,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%86%AC%E5%A4%9C%E8%AE%80%E6%9B%B8%E7%A4%BA%E5%AD%90%E8%81%BF",
+    tags: ["preparation", "challenge"],
+  },
+  {
+    id: 204,
+    text: {
+      ko: "영혼이 작지 않다면, 무엇이든 해 볼 가치가 있다.",
+      en: "Everything is worth it if the soul is not small.",
+    },
+    author: {
+      ko: "페르난두 페소아",
+      en: "Fernando Pessoa",
+    },
+    original: "Tudo vale a pena / Se a alma não é pequena.",
+    lang: "pt",
+    source: {
+      ko: "『메시지(Mensagem)』(1934) 「포르투갈의 바다」 2연",
+      en: "*Mensagem* (1934), \"Portuguese Sea,\" second stanza",
+    },
+    year: 1934,
+    sourceUrl: "https://pt.wikisource.org/wiki/Mar_Portuguez",
+    tags: ["challenge", "passion"],
+  },
+  {
+    id: 205,
+    text: {
+      ko: "독창하려다 실패하는 것이 모방해서 성공하는 것보다 낫다.",
+      en: "It is better to fail in originality, than to succeed in imitation.",
+    },
+    author: {
+      ko: "허먼 멜빌",
+      en: "Herman Melville",
+    },
+    original: "it is better to fail in originality, than to succeed in imitation.",
+    lang: "en",
+    source: {
+      ko: "「호손과 그의 이끼」(『리터러리 월드』 1850년 8월)",
+      en: "\"Hawthorne and His Mosses,\" *The Literary World*, August 1850",
+    },
+    year: 1850,
+    sourceUrl: "https://en.wikisource.org/wiki/Hawthorne_and_His_Mosses",
+    tags: ["failure", "challenge"],
+  },
+  {
+    id: 206,
+    text: {
+      ko: "너는 네 삶을 바꾸어야 한다.",
+      en: "You must change your life.",
+    },
+    author: {
+      ko: "라이너 마리아 릴케",
+      en: "Rainer Maria Rilke",
+    },
+    original: "Du mußt dein Leben ändern.",
+    lang: "de",
+    source: {
+      ko: "「고대 아폴로의 토르소」(1908) 마지막 행",
+      en: "\"Archaic Torso of Apollo\" (1908), last line",
+    },
+    year: 1908,
+    sourceUrl: "https://de.wikisource.org/wiki/Archa%C3%AFscher_Torso_Apollos",
+    tags: ["challenge", "energy"],
+  },
+  {
+    id: 207,
+    text: {
+      ko: "산다는 것은 숨 쉬는 것이 아니라 행동하는 것이다.",
+      en: "To live is not to breathe; it is to act.",
+    },
+    author: {
+      ko: "장 자크 루소",
+      en: "Jean-Jacques Rousseau",
+    },
+    original: "Vivre, ce n’est pas respirer, c’est agir",
+    lang: "fr",
+    source: {
+      ko: "『에밀』 1권",
+      en: "*Emile, or On Education*, book 1",
+    },
+    year: 1762,
+    sourceUrl: "https://fr.wikisource.org/wiki/%C3%89mile,_ou_De_l%E2%80%99%C3%A9ducation/%C3%89dition_1852/Livre_I",
+    tags: ["energy", "freedom"],
   },
 ];

@@ -650,4 +650,44 @@ const QUOTES_CONTEXT = {
     ko: "이육사는 독립운동으로 여러 차례 옥에 갇혔고, 1944년 1월 베이징의 감옥에서 세상을 떠났다. 「광야」는 그가 죽은 뒤인 1945년 12월 『자유신문』에 실렸다. 시는 하늘이 처음 열리던 까마득한 날에서 시작해, 눈 내리는 지금 이 자리에 노래의 씨를 뿌리고, 천 년 뒤 백마 타고 올 초인이 그 노래를 목놓아 부르게 하리라는 다짐으로 끝난다. 해방은 그가 죽고 1년 반 뒤에 왔다.",
     en: "Yi Yuk-sa was jailed again and again for the independence movement and died in a Beijing prison in January 1944. \"The Wilderness\" was printed after his death, in December 1945. The poem starts on the far-off day the sky first opened, sows the seed of a song here, now, in the falling snow — and ends vowing that a thousand years on a superman riding a white horse will sing it aloud in this wilderness. Liberation came a year and a half after he died.",
   },
+  198: {
+    ko: "후한을 세운 광무제가 장군 경엄에게 한 말이다. 경엄은 일찍이 북쪽 군사를 모아 제(齊) 땅까지 평정하겠다는 큰 계획을 내놓았다. 황제는 그 계획이 「너무 커서 들어맞기 어렵겠다」고 늘 여겼다고 털어놓는다. 그런데 경엄은 정말로 제 땅의 강적 장보를 무너뜨렸다. 황제는 임치까지 찾아와 군사들을 위로하고, 신하들 앞에서 이렇게 인정했다.",
+    en: "Emperor Guangwu, founder of the Later Han, says this to his general Geng Yan. Geng had once proposed a sweeping plan: gather troops in the north and go on to pacify all of Qi. The emperor admits he had always thought it too grand to come off. Then Geng really did break Zhang Bu, the strong enemy who held Qi. The emperor came to Linzi to thank the army and, before his assembled ministers, conceded the point.",
+  },
+  199: {
+    ko: "시는 「스물세 해를 버려진 몸」이라는 말로 시작한다. 유우석은 오래 변방으로 밀려나 있었고, 돌아오는 길에 양주의 술자리에서 백거이를 만났다. 백거이가 그의 불운을 안타까워하는 시를 건네자 이 시로 답했다. 가라앉은 배와 병든 나무는 자기 자신이다. 그래도 세상의 봄은 온다고 하고, 「그대 노래를 듣고 술 한 잔에 기운을 낸다」로 맺는다.",
+    en: "The poem opens with \"twenty-three years, a man cast aside.\" Liu Yuxi had long been pushed out to remote posts, and on his way back he met Bai Juyi at a banquet in Yangzhou. Bai handed him a poem lamenting his bad luck; this is the reply. The sunken boat and the ailing tree are Liu himself, yet spring comes all the same. He ends by saying that Bai's song, and a cup of wine, have lifted his spirits.",
+  },
+  200: {
+    ko: "들판의 풀을 두고 한 말이다. 바로 앞 구절은 「한 해에 한 번 시들고 한 번 무성하다」이다. 이 시에는 이야기가 하나 따라다닌다. 젊은 백거이(居易)가 장안의 시인 고황을 찾아가자, 고황은 이름을 보고 「쌀값이 비싸 살기(居)가 쉽지(易) 않을 텐데」 하고 놀렸다. 그러다 이 구절을 읽고는 「이런 말을 쓴다면 사는 것도 쉽겠다」며 감탄했다고 한다.",
+    en: "This is about the grass on the plain; the line before says it withers and flourishes once each year. A story follows the poem around. When the young Bai Juyi called on the poet Gu Kuang in the capital, Gu saw his given name, Juyi — \"living is easy\" — and joked that with rice so dear, living there would not be easy at all. Then he read these lines and is said to have sighed: for one who can write this, living will be easy.",
+  },
+  201: {
+    ko: "친구 등자경이 좌천된 고을에서 악양루를 고쳐 짓고 글을 청했다. 범중엄 자신도 개혁이 꺾여 지방으로 나와 있던 때다. 그는 누각에서 보는 비 오는 날의 슬픔과 갠 날의 기쁨을 길게 그린 뒤, 옛 어진 사람은 「바깥일로 기뻐하지 않고 자기 일로 슬퍼하지 않는다」고 쓴다. 그럼 언제 즐거워하느냐는 물음에 그들이 했을 대답이 이 말이다.",
+    en: "A friend, Teng Zijing, sent down to a provincial post, had rebuilt Yueyang Tower and asked for a piece to mark it. Fan himself was out in the provinces after his reforms had been halted. He describes at length the sorrow of the view in rain and the joy of it in sun, then writes that the good people of old were not made glad by things nor sad for themselves. When, then, were they happy? This is the answer he gives them.",
+  },
+  202: {
+    ko: "소동파로 널리 알려진 소식이 한나라 대신 조조(鼂錯)를 두고 쓴 글이다. 삼국지의 조조와는 다른 사람이다. 조조는 제후들의 힘을 깎으려다 일곱 나라의 반란을 불렀고, 결국 죽임을 당했다. 소식은 그가 위기 앞에서 스스로 나서지 않았다고 꼬집는다. 이 문장 바로 뒤에는 우임금이 나온다. 물길을 여는 동안 둑이 터질 위험을 미리 알았기에, 닥쳐도 두려워하지 않았다고.",
+    en: "Su Shi, widely known as Su Dongpo, wrote this in an essay on Chao Cuo, a minister of the Han. Chao tried to cut back the power of the feudal lords, set off a revolt of seven states, and was put to death. Su's complaint is that when the danger came, Chao would not face it himself. Right after this sentence he turns to Yu, who tamed the floods: he knew beforehand that the waters might burst out, and so was not afraid when they did.",
+  },
+  203: {
+    ko: "겨울밤에 책을 읽던 아버지가 아들에게 써 보인 네 줄짜리 시의 뒷부분이다. 앞의 두 줄은 이렇다. 「옛사람은 배움에 남김없이 힘을 쏟았고, 젊어서 들인 공은 늙어서야 비로소 이루어졌다.」 책을 덮으라는 말이 아니다. 끝까지 읽되, 읽은 것을 손발로 옮겨야 제 것이 된다는 당부다. 이 책에 실린 「또 한 마을이 있구나」도 육유의 시다.",
+    en: "These are the last two lines of a four-line poem a father wrote for his son while reading on a winter night. The first two say that the ancients spared no effort in learning, and that work begun in youth bears fruit only in old age. He is not telling the boy to close the book. Read to the end, he says, but what you read becomes yours only when you act on it. The lines on \"another village\" elsewhere in this book are Lu You's too.",
+  },
+  204: {
+    ko: "시는 바다를 부르며 시작한다. 그 소금의 얼마가 포르투갈의 눈물이냐고. 먼 항로를 여는 동안 어머니들이 울고, 약혼한 이들이 끝내 혼인하지 못했다. 그럴 값이 있었느냐고 시인은 묻고, 스스로 이렇게 답한다. 바로 뒤에는 「보자도르 곶을 넘으려는 이는 아픔도 넘어야 한다」가 이어진다. 페소아가 세상을 떠나기 한 해 전에 나온 시집에 실렸다.",
+    en: "The poem begins by asking the sea how much of its salt is the tears of Portugal. While the far routes were being opened, mothers wept and brides-to-be were never married. Was it worth it? the poet asks, and this is his own answer. Right after it he says that whoever wants to pass beyond Cape Bojador must pass beyond pain. It stands in the book of poems that came out a year before Pessoa's death.",
+  },
+  205: {
+    ko: "멜빌이 「버몬트에서 7월을 보내는 어느 버지니아 사람」이라는 가명으로 쓴 호손 단편집 서평이다. 그는 외국의 본을 매끈하게 따라 해서 칭찬받는 작가를 비판하다가 이 말을 한다. 다음 문장은 더 세다. 「어디에서도 실패해 본 적 없는 사람은 위대할 수 없다. 실패야말로 위대함의 참된 시험이다.」 이듬해 그는 『모비 딕』을 냈다.",
+    en: "This is from a review of Hawthorne's stories that Melville published as \"a Virginian spending July in Vermont.\" He is criticising a popular author praised for smoothly following a foreign model. The next sentences go further: \"He who has never failed somewhere, that man can not be great. Failure is the true test of greatness.\" The following year he brought out *Moby-Dick*.",
+  },
+  206: {
+    ko: "머리 없이 몸통만 남은 옛 아폴로 조각 앞에서 쓴 소네트의 마지막 줄이다. 열세 줄 반 동안 시인은 돌만 들여다본다. 눈이 없는데도 온몸이 빛나는 조각이다. 그러다 「너를 보지 않는 곳이 한 군데도 없다」고 하고는, 설명 없이 이 한 문장을 던지고 끝낸다. 릴케는 한때 조각가 로댕의 비서로 일하며 사물을 끝까지 바라보는 법을 배웠다.",
+    en: "This is the last line of a sonnet written before an ancient, headless statue of Apollo. For thirteen and a half lines the poet does nothing but look at the stone, which has no eyes and yet glows all over. Then he says there is no place on it \"that does not see you\" — and, with no explanation, ends on this sentence. Rilke had for a time been secretary to the sculptor Rodin, from whom he learned to look long at things.",
+  },
+  207: {
+    ko: "아이를 지키기만 하려는 부모에게 루소가 하는 말이다. 바로 앞에서 그는 「죽지 않게 막는 것보다 살게 하는 것이 중요하다」고 쓴다. 이어서 산다는 것은 우리의 기관과 감각과 능력, 우리 자신의 모든 부분을 쓰는 일이라고 풀이한다. 그가 가장 아낀 이 책은 종교를 다룬 대목 때문에 나온 해에 파리와 제네바에서 금지되고 불태워졌다.",
+    en: "Rousseau is speaking to parents who only want to keep a child safe. Just before this he writes that the point is less to keep him from dying than to make him live. To live, he goes on, is to use our organs, our senses, our faculties, every part of ourselves. He thought this the best of all his books. Because of a section on religion it was banned in Paris and Geneva and publicly burned in the year it appeared.",
+  },
 };
