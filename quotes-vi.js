@@ -13,6 +13,9 @@
 //             원문에서 옮기고, 한/영 번역과 정본 영역은 대조용으로만 본다.
 //             원문을 확신 있게 읽을 수 없을 때만 "en" 으로 적는다.
 //   reviewed  원어민 검수를 마쳤나. 검수자가 생기면 한 편씩 true 로 바꾼다.
+//             검수 기록: 141 노자(2026-12-23) — 「Cái bình lớn thì làm thành muộn」은 어색하다는
+//             원어민 의견으로 널리 쓰는 「Chiếc bình càng lớn, càng lâu mới thành」로 바꿨다(大器晚成,
+//             한월 독음 「Đại khí vãn thành」).
 //
 // 길이 상한 190자 — 375x667 에서 기본 크기로 들어가는 길이가 영어보다 5% 짧았다
 // (영어 180자, 베트남어 170자). 영어 상한 200자에 같은 비율을 적용했다.
@@ -123,7 +126,7 @@ const QUOTES_VI = {
   138: { text: "Không có nỗ lực nào mà không có sai lầm và thiếu sót.", author: "Theodore Roosevelt", via: "original", reviewed: false },
   139: { text: "Tôi chưa bao giờ sợ thất bại; vì tôi thà thất bại còn hơn không được ở trong hàng những người vĩ đại nhất.", author: "John Keats", via: "original", reviewed: false },
   140: { text: "Những đỉnh cao người vĩ đại đã chạm tới và giữ vững không phải đạt được bằng một cú bay vọt, mà trong khi bạn đồng hành ngủ say, họ vẫn miệt mài leo lên trong đêm.", author: "Henry Wadsworth Longfellow", via: "original", reviewed: false },
-  141: { text: "Cái bình lớn thì làm thành muộn.", author: "Lão Tử", via: "original", reviewed: false },
+  141: { text: "Chiếc bình càng lớn, càng lâu mới thành.", author: "Lão Tử", via: "original", reviewed: true },
   142: { text: "Đào giếng sâu chín sải mà dừng lại khi chưa tới mạch nước, thì rốt cuộc vẫn là cái giếng bỏ đi.", author: "Mạnh Tử", via: "original", reviewed: false },
   143: { text: "Hãy yêu cuộc đời mình, dù nó nghèo nàn đến đâu.", author: "Henry David Thoreau", via: "original", reviewed: false },
   144: { text: "Nếu tôi có thể ngăn một trái tim khỏi tan vỡ, tôi sẽ không sống uổng phí.", author: "Emily Dickinson", via: "original", reviewed: false },
