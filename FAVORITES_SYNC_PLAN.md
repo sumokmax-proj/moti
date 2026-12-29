@@ -1,6 +1,6 @@
 # 어느 기기에서든 즐겨찾기 — 기획서
 
-2026-12-22 · 상태: **본 앱에 열 준비가 끝났다(9장 6단계)** — 본 앱용 Firebase 프로젝트 `motimoti-page`, 스테이징은 `motimoti-staging`. 실제 기기 확인: 아이폰 Chrome·홈 화면 앱·Safari, 카카오톡 안내(2026-12-29).
+2026-12-22 · 상태: **본 앱에 열었다(2026-12-29).** 진짜 구글 로그인을 본 앱에서 확인했다. Firebase 프로젝트는 본 앱 `motimoti-page`, 스테이징 `motimoti-staging`. 급히 닫을 때는 `sync.js` 의 `FIREBASE_CONFIG.main` 을 null 로 바꾼다 — 기기의 즐겨찾기는 남는다.
 [PLANNING.md](PLANNING.md) 9장 「미래 계획: 회원 기능」의 ①을 구체화한 문서다. ② AI 대화와 ③ 나만의 명언은 다루지 않는다.
 
 ## 1. 한눈에
