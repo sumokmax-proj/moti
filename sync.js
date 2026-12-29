@@ -1,6 +1,7 @@
 /* 로그인과 즐겨찾기 동기화 — 「어느 기기에서든 즐겨찾기」 (FAVORITES_SYNC_PLAN.md)
  *
- * - 설정이 있는 곳에서만 보인다. 본 앱(main)은 null 이라 버튼도 종이도 만들지 않는다.
+ * - 본 앱과 스테이징은 Firebase 프로젝트가 다르다 — 시험 데이터가 섞이지 않는다. 설정을
+ *   null 로 바꾸면 그곳에서는 버튼도 종이도 사라진다(급히 닫아야 할 때).
  * - Firebase 는 「로그인」을 누르거나 이미 로그인한 기기에서만 불러온다. 나머지 사람은
  *   Firebase 에 접속하지 않는다.
  * - firebaseConfig 는 공개되는 값이다(비밀 키가 아니다). 데이터는 접근 규칙이 지킨다.
@@ -20,7 +21,14 @@ const FIREBASE_CONFIG = {
     messagingSenderId: "790354383516",
     appId: "1:790354383516:web:37585f1762fe3537fb5359",
   },
-  main: null,
+  main: {
+    apiKey: "AIzaSyDqmL_e_r5Ha2qhA02XX2G25GofbZ0E9LQ",
+    authDomain: "motimoti-page.firebaseapp.com",
+    projectId: "motimoti-page",
+    storageBucket: "motimoti-page.firebasestorage.app",
+    messagingSenderId: "769774842690",
+    appId: "1:769774842690:web:35916e47a2c229f6420edb",
+  },
 };
 const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/13.5.1";
 // 이 기기에서 로그인했다는 표시. 이것이 있을 때만 앱을 열며 Firebase 를 불러온다.

@@ -28,10 +28,10 @@
  *             · 「다음」 뒤 첫 주소 · 공유 주소 · 스테이징 · 뺀 쪽 · og.png
  *   명언 카드 모든 명언이 카드에 들어감 · 이름의 지문 · 1200×630 · 캐시 · 페이지가 카드를(없으면 공용 그림)
  *   보태기    한국어 카카오페이·베트남어 VietQR(저장·복사)·영어는 둘 다 · 받는 사람 이름 없음
- *   로그인    본 앱에는 없음 · 누르기 전에는 Firebase 요청 0건 · 세 언어 · 로그인·새로고침·로그아웃 · 취소·막힘·연결 실패
+ *   로그인    본 앱과 스테이징이 따로 · 누르기 전에는 Firebase 요청 0건 · 세 언어 · 로그인·새로고침·로그아웃 · 취소·막힘·연결 실패
  *             · 카카오톡 안에서는 안내만 · 320x568 (Firebase 는 가짜로 바꿔 넣는다)
  *   동기화    기기 두 대와 가짜 서버 — 합치기 · 빼기 · 오프라인 · 도중에 담기 · 늦은 시계 · 다른 계정 · 계정 삭제
- *   처리방침  /privacy/ 세 언어 · 판권면과 로그인 종이의 링크 · 본 앱 문구는 그대로
+ *   처리방침  /privacy/ 세 언어 · 판권면과 로그인 종이의 링크
  *   글꼴      파일·라이선스 · 모든 페이지가 fonts/ 로 그려짐 · Google 글꼴 요청 0건
  *   공통      페이지 에러 없음, 가로 스크롤 없음 */
 
@@ -1195,7 +1195,7 @@ async function openDevice(browser, { server = fakeServer(), sub = "staging/", of
     calls.push(url);
     if (offline) return route.abort();
     return route.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" },
-      body: /firebase-auth/.test(url) ? FAKE_AUTH : /firestore-lite/.test(url) ? FAKE_DB : "export const initializeApp = (c) => c;" });
+      body: /firebase-auth/.test(url) ? FAKE_AUTH : /firestore-lite/.test(url) ? FAKE_DB : "export const initializeApp = (c) => (window.fakeConfig = c);" });
   });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => pageErrors.push(e.message));
@@ -1208,9 +1208,17 @@ async function suiteLogin(browser) {
   const label = (p) => p.locator("#login-btn").textContent();
   const action = (p, name) => p.locator("#login-action", { hasText: name });
 
+  // 본 앱 — 자기 프로젝트와 자기 저장 키를 쓴다. 스테이징과 섞이면 안 된다.
   const m = await open({}, "");
-  report.check("본 앱 — 로그인 버튼·종이·Firebase 요청 없음",
-    (await m.page.locator("#login-btn, #login-sheet").count()) === 0 && m.calls.length === 0);
+  await m.page.click("#favorite-btn");
+  await m.page.click("#favorites-nav-btn");
+  report.check("본 앱 — 「로그인」 한 줄, 누르기 전에는 Firebase 요청 0건", (await label(m.page)) === "로그인" && m.calls.length === 0, m.calls[0]);
+  await m.page.click("#login-btn");
+  await action(m.page, "Google로 계속하기").click();
+  await m.page.locator("#login-small", { hasText: "즐겨찾기 1편 · 동기화됨" }).waitFor({ timeout: 5000 });
+  const own = await m.page.evaluate(() => ({ project: window.fakeConfig.projectId, keys: Object.keys(localStorage) }));
+  report.check("본 앱 — 로그인과 동기화, 프로젝트와 저장 키가 스테이징과 따로",
+    own.project === "motimoti-page" && own.keys.includes("motimoti-sync") && !own.keys.some((k) => k.startsWith("stg-")) && m.server.docs.size === 1, JSON.stringify(own));
   await m.page.context().close();
 
   const { page: p, calls } = await open();
@@ -1228,6 +1236,7 @@ async function suiteLogin(browser) {
 
   await p.click("#login-btn");
   await action(p, "Google로 계속하기").waitFor({ timeout: 5000 });
+  report.check("스테이징은 스테이징 프로젝트로", (await p.evaluate(() => window.fakeConfig.projectId)) === "motimoti-staging");
   report.check("종이가 올라오고 초점이 종이로", await p.evaluate(() => paperEl?.id === "login-sheet" && document.activeElement.id === "login-sheet"));
   await p.keyboard.press("Tab");
   report.check("Tab 으로 버튼에 닿음", (await p.evaluate(() => document.activeElement.id)) === "login-action");
@@ -1430,8 +1439,12 @@ async function suitePrivacy(browser) {
   report.check("처리방침 — HTML 에 메일 주소 없음, 스크립트가 꺼져도 읽힘", !/hello@/.test(raw) && !/<article[^>]*hidden/.test(raw));
 
   const m = await freshPage(browser, { locale: "ko-KR" });
-  const mainLine = await m.evaluate(() => { fillColophon(); const el = document.getElementById("colophon-text-3"); return { same: el.textContent === t().colophon.text3, links: el.querySelectorAll("a").length }; });
-  report.check("본 앱 — 로그인을 열기 전에는 판권면 문구 그대로", mainLine.same && mainLine.links === 0);
+  const mainLine = await m.evaluate(() => {
+    fillColophon();
+    const el = document.getElementById("colophon-text-3");
+    return { line: el.textContent, href: new URL(el.querySelector("a").href).pathname, want: `${LOGIN_UI.ko.privacyLine} 개인정보 처리방침` };
+  });
+  report.check("본 앱 — 판권면에 계정 이야기와 처리방침 링크", mainLine.line === mainLine.want && mainLine.href === "/privacy/", mainLine.line);
   await m.context().close();
 
   const { page: s } = await openDevice(browser, { sub: "staging/ko/3/", viewport: { width: 320, height: 568 } });
