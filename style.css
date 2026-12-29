@@ -573,8 +573,10 @@ body {
 /* 박스 대신 얇은 선과 여백으로 항목을 나눈다. 인쇄물 색인의 방식이다. */
 .favorites-list {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  /* 「삭제」의 누르는 영역이 오른쪽으로 10px 나간다(.favorite-item-footer). 그만큼 목록을
+     넓혀 안에 담는다 — 안 그러면 막대가 보이는 PC 에서 가로 스크롤이 생긴다. */
+  margin: 0 -10px 0 0;
+  padding: 0 10px 0 0;
   overflow-y: auto;
   flex: 1;
   min-height: 0;

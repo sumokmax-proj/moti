@@ -33,6 +33,7 @@
  *   동기화    기기 두 대와 가짜 서버 — 합치기 · 빼기 · 오프라인 · 도중에 담기 · 늦은 시계 · 다른 계정 · 계정 삭제
  *   처리방침  /privacy/ 세 언어 · 판권면과 로그인 종이의 링크
  *   글꼴      파일·라이선스 · 모든 페이지가 fonts/ 로 그려짐 · Google 글꼴 요청 0건
+ *   PC 화면   스크롤 막대가 보이는 브라우저에서 가로 막대 없음 — 즐겨찾기 0·1·30편, 종이, 세 언어
  *   공통      페이지 에러 없음, 가로 스크롤 없음 */
 
 const fs = require("fs");
@@ -1494,6 +1495,59 @@ async function suiteFonts(browser) {
   await ctx.close();
 }
 
+/* ── PC 화면 — 스크롤 막대가 보이는 브라우저 ─────────────
+   Playwright 는 막대를 숨기고 돈다. 그래서 Windows 에서만 보이던 즐겨찾기의 가로 막대를
+   놓쳤다(2026-12-29). 여기서는 막대를 켜고 본다. */
+async function suiteDesktop() {
+  const pc = await chromium.launch({ ...(process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {}), ignoreDefaultArgs: ["--hide-scrollbars"] });
+  try {
+    // 옆으로 스크롤되는 상자(막대가 생기는 곳)를 모두 찾는다
+    const sideways = (p) => p.evaluate(() => [document.scrollingElement, ...document.querySelectorAll("body *")]
+      .filter((e) => e.clientWidth && e.scrollWidth > e.clientWidth && (e === document.scrollingElement || /auto|scroll/.test(getComputedStyle(e).overflowX)))
+      .map((e) => e.id || e.className || e.tagName));
+    const found = [];
+    const seen = [];
+    for (const [w, h] of [[1920, 870], [1366, 650], [390, 844], [320, 568]]) {
+      const { page: p } = await openDevice(pc, { viewport: { width: w, height: h } });
+      const look = async (where) => { for (const e of await sideways(p)) found.push(`${w} ${where}: ${e}`); seen.push(where); };
+      await look("첫 화면");
+      await p.click("#favorites-nav-btn");
+      for (const n of [0, 1, 30]) {
+        await p.evaluate((k) => { saveFavorites(QUOTES.slice(0, k).map(({ id, text, author }) => ({ id, text, author }))); renderFavoritesList(); }, n);
+        for (const code of ["en", "vi", "ko"]) {
+          await p.evaluate((c) => setLang(c), code);
+          await look(`즐겨찾기 ${n}편 ${code}`);
+        }
+      }
+      if (w === 1920) {
+        const bar = await p.evaluate(() => ({ v: innerWidth - document.documentElement.clientWidth, h: innerHeight - document.documentElement.clientHeight }));
+        report.check("막대가 보이는 브라우저로 시험하고 있음 — 30편이면 페이지에 세로 막대만", bar.v > 0 && bar.h === 0, JSON.stringify(bar));
+      }
+      for (const [name, sel] of [["출처 쪽지", ".favorite-item-author"], ["판권면", "#about-btn"], ["로그인 종이", "#login-btn"]]) {
+        await p.locator(sel).first().click();
+        await p.waitForTimeout(380);
+        await look(name);
+        await p.keyboard.press("Escape");
+        await p.waitForTimeout(300);
+      }
+      if (w === 1920 || w === 390) {
+        await p.evaluate(() => { saveFavorites(getFavorites().slice(0, 1)); renderFavoritesList(); });
+        const edge = await p.evaluate(() => {
+          const btn = document.querySelector(".remove-btn").getBoundingClientRect();
+          const list = document.getElementById("favorites-count-row").getBoundingClientRect();
+          return { text: Math.round(btn.right - 10 - list.right), width: Math.round(btn.width), height: Math.round(btn.height), right: btn.right - 2, y: btn.top + btn.height / 2 };
+        });
+        await p.mouse.click(edge.right, edge.y); // 튀어나와 있던 가장자리를 누른다
+        report.check(`${w}px — 「삭제」 글자는 오른쪽 끝에 맞고, 가장자리까지 눌림`, Math.abs(edge.text) <= 1 && edge.height >= 36 && (await p.evaluate(() => getFavorites().length)) === 0, JSON.stringify(edge));
+      }
+      await p.context().close();
+    }
+    report.check(`가로 막대 없음 — 네 화면 크기 × 화면 ${seen.length / 4}가지`, found.length === 0, found.slice(0, 4).join(" | "));
+  } finally {
+    await pc.close();
+  }
+}
+
 /* ── 실행 ─────────────────────────────────────────── */
 (async () => {
   const { server, url } = await startServer();
@@ -1503,7 +1557,7 @@ async function suiteFonts(browser) {
   try {
     browser = await chromium.launch(launchOpts);
     const only = process.argv.slice(2); // 이름을 주면 그것만: node tools/test-app.js 로그인 동기화
-    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin], ["동기화", suiteSync], ["처리방침", suitePrivacy], ["글꼴", suiteFonts]]) {
+    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin], ["동기화", suiteSync], ["처리방침", suitePrivacy], ["글꼴", suiteFonts], ["PC 화면", suiteDesktop]]) {
       if (only.length && !only.includes(name)) continue;
       try {
         await suite(browser);
