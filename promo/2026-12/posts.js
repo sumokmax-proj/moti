@@ -58,4 +58,21 @@ module.exports = [
 
 #명언 #오늘의문장 #반고흐 #편지 #그림`,
   },
+  {
+    no: 4,
+    id: 87,
+    pillar: "A",
+    when: "2026-12-31", // 한 해의 마지막 날. 1~3번은 올리지 못해 1월로 넘긴다
+    caption: `폭풍에 배를 잃고 낯선 해안에 닿은 날, 아이네아스가 지친 부하들에게 건넨 말이다.
+
+라틴어 원문은 여섯 단어다. forsan et haec ōlim meminisse iuvābit.
+
+어쩌면 언젠가는 이 일마저 기쁘게 떠올릴 날이 오리라.
+"Perhaps one day it will be a pleasure to remember even these things." — Virgil
+
+『아이네이스』 1권 203행 · 원문 대조
+이 명언은 프로필 링크 → 맨 위
+
+#명언 #오늘의문장 #베르길리우스 #아이네이스 #고전`,
+  },
 ];
