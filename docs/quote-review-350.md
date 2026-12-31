@@ -1,6 +1,6 @@
 # 검증 기록 — 새 명언 100편 (id 287~386)
 
-자율 작업(브랜치 `auto/quotes-350`)으로 싣는 명언을 Claude 가 스스로 검증하고 승인한 기록이다. 형식은 [지난 기록](quote-review-250.md)을 따른다. 지금 386 까지 실었고 모두 350편이다.
+자율 작업(브랜치 `auto/quotes-350`)으로 싣는 명언을 Claude 가 스스로 검증하고 승인한 기록이다. 형식은 [지난 기록](quote-review-250.md)을 따른다.
 
 ## 기계 점검
 | 묶음 | check | verify:sources | test:app |

@@ -20,7 +20,7 @@
 - [x] 묶음 9 (367~376)
 - [x] 묶음 10 (377~386)
 
-지금 350편이고 다음 id 는 387 이다. 다음 묶음을 이어서 싣는다.
+지금 350편이고 다음 id 는 387 이다. 작업을 마쳤다. main 반영은 사용자에게 묻는다.
 
 ## 후보
 - 탈락·보류·예비는 drafts/rejected-candidates-350.md 와 drafts/rejected-candidates-250.md 에 있다. 새로 싣기 전에 quotes.js 에 이미 있는지 먼저 본다
