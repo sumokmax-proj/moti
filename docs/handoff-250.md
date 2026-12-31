@@ -12,23 +12,13 @@
 - [x] 묶음 1 (228~237)
 - [x] 묶음 2 (238~247)
 - [x] 묶음 3 (248~257)
-- [ ] 묶음 4 (258~267)
+- [x] 묶음 4 (258~267)
 - [ ] 묶음 5 (268~277)
 - [ ] 묶음 6 (278~286)
 
 ## 고르고 원문까지 확인했지만 아직 싣지 않은 것
 | id(예정) | 저자 | 원문 | 출처 | 주소 |
 |---|---|---|---|---|
-| 258 | 루시 모드 몽고메리 | isn’t it nice to think that tomorrow is a new day with no mistakes in it yet? | 『빨간 머리 앤』 21장, 앤의 말 | https://www.gutenberg.org/cache/epub/45/pg45.txt |
-| 259 | 루이스 캐럴 | it’s no use going back to yesterday, because I was a different person then. | 『이상한 나라의 앨리스』 10장, 앨리스의 말 | https://www.gutenberg.org/cache/epub/11/pg11.txt |
-| 260 | 조지프 애디슨 | ’Tis not in mortals to command success, / But we’ll do more, Sempronius--we’ll deserve it. | 비극 『카토』 1막 2장, 포르키우스의 대사 | https://www.gutenberg.org/cache/epub/31592/pg31592.txt |
-| 261 | 리처드 러블레이스 | Stone walls do not a prison make, / Nor iron bars a cage | 「옥중에서 앨시어에게」 4연 | https://en.wikisource.org/wiki/The_Hundred_Best_Poems_(lyrical)_in_the_English_language_-_second_series/To_Althea%2C_from_Prison |
-| 262 | 아서 휴 클러프 | If hopes were dupes, fears may be liars | 「싸움이 헛되다 말하지 마라」 2연 | https://en.wikisource.org/wiki/The_Poems_and_Prose_Remains_of_Arthur_Hugh_Clough/Volume_2/Say_not_the_struggle_nought_availeth |
-| 263 | 운문 문언 | 日日是好日 | 『벽암록』 6칙 | https://zh.wikisource.org/wiki/%E4%BD%9B%E6%9E%9C%E5%9C%9C%E6%82%9F%E7%A6%AA%E5%B8%AB%E7%A2%A7%E5%B7%96%E9%8C%84/%E5%8D%B7001 |
-| 264 | 폴 발레리 | Le vent se lève !… Il faut tenter de vivre ! | 「해변의 묘지」 마지막 연 | https://fr.wikisource.org/wiki/Le_Cimeti%C3%A8re_marin |
-| 265 | 라이너 마리아 릴케 | Leben Sie jetzt die Fragen. | 프란츠 크사버 카푸스에게 보낸 편지, 1903년 7월 16일(『젊은 시인에게 보내는 편지』) | https://de.wikiquote.org/wiki/Rainer_Maria_Rilke |
-| 266 | 단테 알리기에리 | E quindi uscimmo a riveder le stelle. | 『신곡』 지옥편 34곡 139행, 지옥편의 마지막 행 | https://www.gutenberg.org/cache/epub/1012/pg1012.txt |
-| 267 | 하피즈 | دورِ گردون گر دو روزی بر مُرادِ ما نرفت / دائماً یکسان نباشد حالِ دوران غم مخور | 『디반』 가잘 255(가즈비니-가니 판) | https://ganjoor.net/hafez/ghazal/sh255 |
 | 268 | 앤서니 트롤럽 | A small daily task, if it be really daily, will beat the labours of a spasmodic Hercules. | 『자서전』 7장 | https://www.gutenberg.org/cache/epub/5978/pg5978.txt |
 | 269 | 대니얼 디포 | All our discontents about what we want appeared to me to spring from the want of thankfulness for what we have. | 『로빈슨 크루소』, 크루소의 말 | https://www.gutenberg.org/cache/epub/521/pg521.txt |
 | 270 | 프랜시스 베이컨 | A wise man will make more opportunities, than he finds. | 『수상록』 「예의와 격식에 대하여」 | https://www.gutenberg.org/cache/epub/575/pg575.txt |

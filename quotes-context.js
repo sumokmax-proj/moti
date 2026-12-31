@@ -890,4 +890,44 @@ const QUOTES_CONTEXT = {
     ko: "두 오빠가 서로 싸우다 함께 죽었다. 왕 크레온은 하나는 장사 지내고, 나라를 친 다른 하나는 버려두라고 명한다. 안티고네는 명을 어기고 흙을 덮어 주었다. 「적은 죽어서도 친구가 아니다」라는 크레온에게 그가 돌려준 말이 이 한 줄이다. 크레온은 「그렇다면 저 아래로 가서 그들을 사랑하라」고 한다. 그 뒤의 일은 직접 펼쳐 보자.",
     en: "Two brothers have killed each other in battle. King Creon grants one a burial and orders the other, who attacked the city, left where he lies. Antigone defies him and covers the body with earth. \"An enemy is never a friend, not even in death,\" says Creon, and this one line is her answer. \"Then go below,\" he replies, \"and love them there.\" The rest is worth opening the play for.",
   },
+  258: {
+    ko: "앤은 귀한 손님인 목사 부인에게 케이크를 구워 냈는데, 바닐라 대신 바르는 진통제를 넣고 말았다. 울다가 겨우 달래진 그날 밤, 마릴라에게 하는 말이다. 마릴라는 「너라면 내일도 실컷 저지를 게다」 하고 받아친다. 앤도 지지 않는다. 「그래도 하나는 기특하지 않아요? 저는 같은 실수를 두 번은 안 해요.」",
+    en: "Anne has baked a cake for the minister's wife and flavored it with liniment instead of vanilla. After tears and much comforting, she says this to Marilla that night. \"I'll warrant you'll make plenty in it,\" says Marilla. Anne is not beaten: \"But have you ever noticed one encouraging thing about me, Marilla? I never make the same mistake twice.\"",
+  },
+  259: {
+    ko: "그리펀이 앨리스에게 네 모험 이야기를 해 보라고 한다. 앨리스는 「오늘 아침부터의 모험이라면 말할 수 있어요」 하고 조심스레 이렇게 덧붙인다. 그날 하루 동안 키가 몇 번이나 커졌다 작아졌으니 우스개이면서 사실이기도 하다. 가짜 거북은 무슨 뜻인지 설명해 보라지만, 그리펀은 모험이 먼저라고 재촉한다.",
+    en: "The Gryphon asks Alice to tell some of her adventures. She can tell them \"beginning from this morning,\" she says a little timidly, and adds this. After a day of growing and shrinking over and over, it is a joke that also happens to be true. The Mock Turtle wants it explained. \"No, no! The adventures first,\" says the Gryphon. \"Explanations take such a dreadful time.\"",
+  },
+  260: {
+    ko: "카이사르의 군대가 다가오는 아프리카의 우티카, 카토의 아들 포르키우스가 병사들의 처진 기운을 북돋우러 가며 하는 말이다. 결과는 뜻대로 할 수 없어도 자격은 스스로 갖출 수 있다는 뜻이다. 정작 이 말을 들은 셈프로니우스는 혼자 남자마자 「제 아비 흉내나 내는 애송이」라고 욕한다. 그는 배신을 꾀하고 있었다.",
+    en: "At Utica in Africa, with Caesar's army closing in, Cato's son Portius says this as he goes to rouse the drooping soldiers. The outcome is out of our hands; deserving it is not. The man he says it to, Sempronius, waits until he is alone and then curses the \"stripling\" for aping his father. He is plotting to betray them.",
+  },
+  261: {
+    ko: "왕과 의회가 맞서던 때, 왕의 편에 선 젊은 시인이 감옥에 갇혀 쓴 노래다. 이어지는 줄은 「죄 없고 고요한 마음은 그곳을 은둔자의 거처로 삼는다」이다. 시는 「내 사랑에 자유가 있고 내 영혼이 자유롭다면」 하늘 높이 나는 천사들만이 그런 자유를 누린다고 맺는다. 갇힌 사람이 쓴 자유의 노래로 오래 불려 왔다.",
+    en: "As king and Parliament faced off, a young poet on the king's side was put in prison, and wrote this song there. The next lines say that \"minds innocent and quiet take / That for an hermitage.\" If he has freedom in his love, and in his soul is free, the poem ends, then only the angels soaring above enjoy such liberty.",
+  },
+  262: {
+    ko: "시는 「싸움이 헛되다고, 수고도 상처도 부질없다고 말하지 마라」로 시작한다. 이 줄 다음에는 싸움터가 나온다. 저 연기에 가려서 그렇지, 동료들이 지금 달아나는 적을 쫓고 있을지도 모른다. 해안에서 지친 물결은 한 치도 나아가지 못하는 듯하지만, 멀리 뒤쪽에서는 바다가 소리 없이 밀려들고 있다. 눈앞의 광경만 믿지 말라는 시다.",
+    en: "The poem opens, \"Say not, the struggle nought availeth, / The labour and the wounds are vain.\" After this line comes a battlefield: behind that smoke, your comrades may even now be chasing the enemy. Tired waves seem to gain no inch on the shore, yet far back, through creeks and inlets, the sea is coming in without a sound. It is a poem against trusting only what is in front of you.",
+  },
+  263: {
+    ko: "선승 운문이 제자들에게 물었다. 「보름 이전의 일은 묻지 않겠다. 보름 이후에 대해 한마디 해 보아라.」 아무도 답하지 못하자 스스로 답한 말이 이것이다. 운문은 젊은 날 스승의 집 문을 두드리다 닫히는 문에 다리를 찧었고, 아파서 소리치다 깨달았다고 전한다. 좋은 일만 있는 날이라는 뜻은 아닐 것이다.",
+    en: "The Chan (Zen) master Yunmen said to his students, \"I do not ask about the days before the fifteenth. Say something about the days after.\" No one spoke, so he answered himself with these words. As a young man, the story goes, he knocked at a master's door, had his leg caught as it slammed shut, and awoke as he cried out in pain. He can hardly have meant a day when only good things happen.",
+  },
+  264: {
+    ko: "시인은 한낮의 바닷가 묘지에 앉아 고요한 바다를 내려다보며 죽음과 영원을 오래 생각한다. 그러다 마지막 연에서 바람이 불어온다. 바람이 책장을 넘기고 파도가 바위에서 부서진다. 생각에 잠겨 있던 몸이 깨어나 외치는 말이 이것이다. 묘지는 그가 태어난 남프랑스 항구 도시 세트에 있고, 그도 지금 그곳에 묻혀 있다.",
+    en: "The poet sits at noon in a graveyard above a still sea, thinking long about death and eternity. In the last stanza the wind comes up. It turns the pages of his book, and waves burst from the rocks. This is the cry of a body waking out of its thoughts. The graveyard is in Sète, the southern French port where Valéry was born, and he is buried there now.",
+  },
+  265: {
+    ko: "시를 써야 할지 묻는 젊은이에게 릴케가 보낸 편지다. 그는 마음속에 풀리지 않은 것들을 「잠긴 방처럼, 아주 낯선 말로 쓰인 책처럼」 사랑해 보라고 한다. 지금 답을 찾지 말라고도 한다. 아직 살아 낼 수 없는 답은 주어지지도 않기 때문이다. 「그러다 보면 어느 먼 날, 자기도 모르게 답 속으로 걸어 들어가 살게 될지 모릅니다.」",
+    en: "From a letter to a young man who had written to Rilke about his poems. Love what is unsolved in your heart, Rilke tells him, \"like locked rooms, and like books written in a very foreign tongue.\" Do not search for the answers yet; they cannot be given to you, because you could not live them. Then: \"Perhaps you will gradually, without noticing it, live your way some distant day into the answer.\"",
+  },
+  266: {
+    ko: "지옥의 가장 깊은 바닥까지 내려간 단테와 베르길리우스가 숨은 길을 따라 쉬지 않고 위로 오른다. 둥근 구멍으로 하늘이 조금 보이고, 마침내 밖이다. 지옥편은 이 한 줄로 끝난다. 이어지는 연옥편과 천국편도 모두 「별」이라는 낱말로 끝난다. 가장 어두운 곳을 지나온 사람에게 별이 다시 보이는 장면이다.",
+    en: "Dante and Virgil have gone down to the very bottom of Hell. They climb a hidden path without stopping to rest, see a little of the sky through a round opening, and then they are out. The *Inferno* ends on this line. The *Purgatorio* and the *Paradiso* end on the same word: stars.",
+  },
+  267: {
+    ko: "하피즈는 14세기 페르시아 시라즈의 시인이다. 이 시는 줄마다 끝이 「슬퍼하지 마라(감 마호르)」로 맺힌다. 첫 줄은 「잃어버린 요셉은 가나안으로 돌아오리니 슬퍼하지 마라」이고, 다음은 「슬픔의 오두막도 언젠가 꽃밭이 되리니 슬퍼하지 마라」이다. 같은 말을 되풀이해 달래는 노래처럼 들린다.",
+    en: "Hafez was a poet of Shiraz in fourteenth-century Persia. In this poem every couplet ends with the same words, *gham makhor*: do not grieve. It begins, \"Lost Joseph will come back to Canaan, do not grieve; the hut of sorrows will one day be a rose garden, do not grieve.\" The words come round again and again, like someone soothing a friend.",
+  },
 };

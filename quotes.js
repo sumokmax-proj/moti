@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 258
+// 다음 id: 268
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (95개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (100개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (40개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (41개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -68,8 +68,9 @@
 //       id 195 위고      Isabel F. Hapgood
 //       id 223 미겔 데 세르반테스 John Ormsby
 //       id 226 붓다 F. Max Müller
+//       id 266 단테 알리기에리 Henry Wadsworth Longfellow
 //
-//  3) 자체 번역 (86개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (90개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -77,7 +78,8 @@
 //     218,219,220,221,222,224,225,227,
 //     230,231,232,235,236,237,
 //     242,243,244,245,246,247,
-//     253,254,255,256,257.
+//     253,254,255,256,257,
+//     263,264,265,267.
 //     (59·114·115·129·197·221·237 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -88,7 +90,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~257
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~267
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -139,7 +141,10 @@
 //      238 디킨스·239 셰익스피어·247 호메로스는 작품 속 인물의 말이라 작가를 저자로 적는다. 242 여몽은 『강표전』이 전하는 말로,
 //      말한 사람을 저자로 적는다. 245 위고는 문장의 앞부분을 발췌했다. 247 은 Perseus 의 띄어 쓴 문장부호를 붙여 적었다.
 //      250 제임스는 구텐베르크 평문의 강조 표시 「_is_」 를 빼고 적었다. 253 열자는 우화 속 우공의 말로 책의 이름난 저자를 적는다.
-//      254 임제는 「爾且」 를, 255 프루스트는 문장 뒷부분을 뺀 발췌다. 256 괴테는 위키인용집 대신 zeno.org 의 본문 표기를 따랐다.)
+//      254 임제는 「爾且」 를, 255 프루스트는 문장 뒷부분을 뺀 발췌다. 256 괴테는 위키인용집 대신 zeno.org 의 본문 표기를 따랐다.
+//      258·259 는 문장 중간이라 첫 글자를 대문자로 올렸다. 260 애디슨은 원문의 「--」 를 「—」 로 적었다. 258~260·266 은 작품 속 말이라
+//      작가를 저자로 적는다. 261 러블레이스는 철자를 현대식으로 고친 팰그레이브 본문을 따랐다(1649년판은 「Stone Walls doe not」).
+//      263 운문의 말은 『벽암록』이 전한다. 267 하피즈는 간주르의 모음 부호를 그대로 두었다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -148,7 +153,8 @@
 //     188(키르케고르 일기 1843, 『유고』 IV A 164 — 위키인용집 Sourced 칸. 덴마크어 원본 SKS 는 이 환경에서 열지 못했다),
 //     222(『잡기장』 K 293 — 독일어 위키인용집의 출처 있는 항목),
 //     228(로버트 훅에게 보낸 편지 1676.2.5 — 영어 위키인용집의 출처 있는 항목),
-//     230(「파트모스」 3~4행 — 독일어 위키인용집의 출처 있는 항목, 1873년 레클람판 시집 133쪽)
+//     230(「파트모스」 3~4행 — 독일어 위키인용집의 출처 있는 항목, 1873년 레클람판 시집 133쪽),
+//     265(카푸스에게 보낸 편지 1903.7.16 — 독일어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -4876,5 +4882,215 @@ const QUOTES = [
     circa: true,
     sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0185%3Acard%3D508",
     tags: ["meaning", "passion"],
+  },
+  {
+    id: 258,
+    text: {
+      ko: "내일은 아직 아무 실수도 하지 않은 새날이라고 생각하면 즐겁지 않아요?",
+      en: "Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?",
+    },
+    author: {
+      ko: "루시 모드 몽고메리",
+      en: "L. M. Montgomery",
+    },
+    original: "isn’t it nice to think that tomorrow is a new day with no mistakes in it yet?",
+    lang: "en",
+    source: {
+      ko: "『빨간 머리 앤』 21장, 앤의 말",
+      en: "*Anne of Green Gables*, ch. 21, spoken by Anne",
+    },
+    year: 1908,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/45/pg45.txt",
+    tags: ["failure", "hope"],
+  },
+  {
+    id: 259,
+    text: {
+      ko: "어제로 돌아가 봐야 소용없어요. 그때의 나는 다른 사람이었으니까요.",
+      en: "It's no use going back to yesterday, because I was a different person then.",
+    },
+    author: {
+      ko: "루이스 캐럴",
+      en: "Lewis Carroll",
+    },
+    original: "it’s no use going back to yesterday, because I was a different person then.",
+    lang: "en",
+    source: {
+      ko: "『이상한 나라의 앨리스』 10장, 앨리스의 말",
+      en: "*Alice's Adventures in Wonderland*, ch. 10, spoken by Alice",
+    },
+    year: 1865,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 260,
+    text: {
+      ko: "성공을 마음대로 부리는 것은 사람의 힘 밖이다. 그러나 셈프로니우스, 우리는 그보다 더한 일을 할 것이다. 성공을 누릴 자격을 갖출 것이다.",
+      en: "'Tis not in mortals to command success, but we'll do more, Sempronius—we'll deserve it.",
+    },
+    author: {
+      ko: "조지프 애디슨",
+      en: "Joseph Addison",
+    },
+    original: "’Tis not in mortals to command success, / But we’ll do more, Sempronius--we’ll deserve it.",
+    lang: "en",
+    source: {
+      ko: "비극 『카토』 1막 2장, 포르키우스의 대사",
+      en: "*Cato, a Tragedy*, act 1, scene 2, spoken by Portius",
+    },
+    year: 1713,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/31592/pg31592.txt",
+    tags: ["success", "preparation"],
+  },
+  {
+    id: 261,
+    text: {
+      ko: "돌벽이 감옥을 만들지 못하고, 쇠창살이 새장을 만들지 못한다.",
+      en: "Stone walls do not a prison make, nor iron bars a cage.",
+    },
+    author: {
+      ko: "리처드 러블레이스",
+      en: "Richard Lovelace",
+    },
+    original: "Stone walls do not a prison make, / Nor iron bars a cage",
+    lang: "en",
+    source: {
+      ko: "「옥중에서 앨시어에게」 4연",
+      en: "\"To Althea, from Prison,\" stanza 4",
+    },
+    year: 1649,
+    sourceUrl: "https://en.wikisource.org/wiki/The_Hundred_Best_Poems_(lyrical)_in_the_English_language_-_second_series/To_Althea%2C_from_Prison",
+    tags: ["freedom", "despair"],
+  },
+  {
+    id: 262,
+    text: {
+      ko: "희망이 헛것에 속은 것이었다면, 두려움도 거짓말쟁이일 수 있다.",
+      en: "If hopes were dupes, fears may be liars.",
+    },
+    author: {
+      ko: "아서 휴 클러프",
+      en: "Arthur Hugh Clough",
+    },
+    original: "If hopes were dupes, fears may be liars",
+    lang: "en",
+    source: {
+      ko: "「싸움이 헛되다 말하지 마라」 2연",
+      en: "\"Say Not the Struggle Nought Availeth,\" stanza 2",
+    },
+    year: 1849,
+    circa: true,
+    sourceUrl: "https://en.wikisource.org/wiki/The_Poems_and_Prose_Remains_of_Arthur_Hugh_Clough/Volume_2/Say_not_the_struggle_nought_availeth",
+    tags: ["fear", "despair", "hope"],
+  },
+  {
+    id: 263,
+    text: {
+      ko: "날마다 좋은 날이다.",
+      en: "Every day is a good day.",
+    },
+    author: {
+      ko: "운문 문언",
+      en: "Yunmen Wenyan",
+    },
+    original: "日日是好日",
+    lang: "lzh",
+    source: {
+      ko: "『벽암록』 6칙",
+      en: "*The Blue Cliff Record*, case 6",
+    },
+    year: 930,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E4%BD%9B%E6%9E%9C%E5%9C%9C%E6%82%9F%E7%A6%AA%E5%B8%AB%E7%A2%A7%E5%B7%96%E9%8C%84/%E5%8D%B7001",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 264,
+    text: {
+      ko: "바람이 인다!… 살아 보아야 한다!",
+      en: "The wind is rising!… We must try to live!",
+    },
+    author: {
+      ko: "폴 발레리",
+      en: "Paul Valéry",
+    },
+    original: "Le vent se lève !… Il faut tenter de vivre !",
+    lang: "fr",
+    source: {
+      ko: "「해변의 묘지」 마지막 연",
+      en: "\"The Graveyard by the Sea,\" final stanza",
+    },
+    year: 1920,
+    sourceUrl: "https://fr.wikisource.org/wiki/Le_Cimeti%C3%A8re_marin",
+    tags: ["energy", "despair"],
+  },
+  {
+    id: 265,
+    text: {
+      ko: "지금은 물음을 살아라.",
+      en: "Live the questions now.",
+    },
+    author: {
+      ko: "라이너 마리아 릴케",
+      en: "Rainer Maria Rilke",
+    },
+    original: "Leben Sie jetzt die Fragen.",
+    lang: "de",
+    source: {
+      ko: "프란츠 크사버 카푸스에게 보낸 편지, 1903년 7월 16일(『젊은 시인에게 보내는 편지』)",
+      en: "Letter to Franz Xaver Kappus, 16 July 1903 (*Letters to a Young Poet*)",
+    },
+    kind: "letter",
+    year: 1903,
+    sourceUrl: "https://de.wikiquote.org/wiki/Rainer_Maria_Rilke",
+    cited: true,
+    tags: ["meaning", "fear"],
+  },
+  {
+    id: 266,
+    text: {
+      ko: "그리하여 우리는 밖으로 나와, 다시 별들을 보았다.",
+      en: "Thence we came forth to rebehold the stars.",
+    },
+    author: {
+      ko: "단테 알리기에리",
+      en: "Dante Alighieri",
+    },
+    translator: {
+      en: "Henry Wadsworth Longfellow",
+      enUrl: "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+    },
+    original: "E quindi uscimmo a riveder le stelle.",
+    lang: "it",
+    source: {
+      ko: "『신곡』 지옥편 34곡 139행, 지옥편의 마지막 행",
+      en: "*Divine Comedy*, Inferno, canto 34, line 139, the last line of the Inferno",
+    },
+    year: 1320,
+    circa: true,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1012/pg1012.txt",
+    tags: ["hope", "despair"],
+  },
+  {
+    id: 267,
+    text: {
+      ko: "하늘의 수레바퀴가 이틀쯤 우리 뜻대로 돌지 않았다 해도, 세월의 형편은 늘 한결같지 않으니 슬퍼하지 마라.",
+      en: "If for a day or two the turning sky has not gone our way, the state of the times is never always the same; do not grieve.",
+    },
+    author: {
+      ko: "하피즈",
+      en: "Hafez",
+    },
+    original: "دورِ گردون گر دو روزی بر مُرادِ ما نرفت / دائماً یکسان نباشد حالِ دوران غم مخور",
+    lang: "fa",
+    source: {
+      ko: "『디반』 가잘 255(가즈비니-가니 판)",
+      en: "*Divan*, ghazal 255 (Qazvini–Ghani edition)",
+    },
+    year: 1370,
+    circa: true,
+    sourceUrl: "https://ganjoor.net/hafez/ghazal/sh255",
+    tags: ["despair", "hope"],
   },
 ];
