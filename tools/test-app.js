@@ -766,7 +766,7 @@ async function suiteColophon(browser) {
   }));
   report.check("판권면이 올라오고 초점이 종이로", r.open && r.focus === "colophon");
   report.check("판권면 숫자는 데이터에서 — 편수·저자·엮은이·펴낸 날",
-    r.text.includes(String(r.total)) && r.table.includes(`${r.authors} authors`) && r.table.includes(r.edition.editor) && r.table.includes("2026") && r.motto.length > 0,
+    r.text.includes(String(r.total)) && r.table.includes(`${r.authors} authors`) && r.table.includes(r.edition.editor) && r.table.includes(r.edition.date.slice(0, 4)) && r.motto.length > 0,
     `${r.total}편 · 저자 ${r.authors}명 · ${r.edition.editor} · ${r.edition.date}`);
 
   const ko = await p.evaluate(() => {

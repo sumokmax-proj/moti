@@ -1006,4 +1006,44 @@ const QUOTES_CONTEXT = {
     ko: "형 이반이 술집에서 동생 알료샤에게 털어놓는다. 세상의 이치를 믿지 못해도, 봄에 돋는 끈끈한 새잎과 푸른 하늘이 소중하다고. 알료샤가 기뻐하며 이렇게 답한다. 이반이 묻는다. 「삶을 삶의 의미보다 더 사랑하라고?」 「꼭 그래야 해. 논리보다 먼저 사랑해야 해. 그래야 비로소 의미도 알게 될 거야.」",
     en: "In a tavern Ivan confesses to his younger brother Alyosha that, though he may not believe in the order of things, the sticky little leaves of spring and the blue sky are dear to him. Alyosha is delighted, and says this. \"Love life more than the meaning of it?\" asks Ivan. \"Certainly,\" says Alyosha. It must come before logic, and \"it's only then one will understand the meaning of it.\"",
   },
+  287: {
+    ko: "스무 살의 카프카가 친구에게 쓴 편지의 한 대목이다. 바로 앞에서 그는 이렇게 묻는다. 우리가 읽는 책이 머리를 한 대 내리쳐 깨우지 않는다면, 무엇하러 그 책을 읽는가? 그가 바란 것은 마음을 편하게 해 주는 책이 아니라 굳은 데를 깨뜨리는 책이었다. 최근에 당신 안의 얼음에 금을 낸 책은 무엇이었나?",
+    en: "Kafka was twenty when he wrote this to a friend. Just before it he asks: if the book we are reading does not wake us with a blow to the skull, why read it at all? He was not after books that soothe. He wanted the kind that break something open. Which book last put a crack in your ice?",
+  },
+  288: {
+    ko: "롤랑은 베토벤, 미켈란젤로, 톨스토이의 전기를 차례로 썼다. 흠 없는 위인을 그리려던 것이 아니다. 괴로워하고 흔들린 사람들을 그대로 보여 주려 했다. 이 문장은 미켈란젤로의 전기에 있다. 있는 그대로 보기만 하면 차가워지기 쉽고, 사랑하기만 하면 눈을 감기 쉽다. 둘을 함께 하는 것이 어렵기에 그는 그것을 영웅주의라고 불렀다.",
+    en: "Rolland wrote lives of Beethoven, Michelangelo and Tolstoy. He did not want flawless great men; he wanted to show people who suffered and wavered. This line is from the life of Michelangelo. Only seeing the world as it is can leave us cold, and only loving it can make us shut our eyes. Doing both at once is hard, and that is why he called it heroism.",
+  },
+  289: {
+    ko: "공자의 말로 널리 돌아다니지만 『논어』에는 없다. 아일랜드 출신의 작가 골드스미스가 런던을 구경하는 중국인 철학자를 지어내고, 그 사람의 편지인 척 신문에 연재한 글에 나온다. 가짜 중국인의 입을 빌린 말이 세월이 흐르며 진짜 중국인의 말로 바뀐 듯하다. 임자는 달라졌어도 문장은 넘어질 때마다 다시 일어서며 여기까지 왔다.",
+    en: "It circulates everywhere as a saying of Confucius, but it is not in the *Analects*. The Irish writer Goldsmith invented a Chinese philosopher visiting London and published his supposed letters in a newspaper; the line is from one of them. Words lent to a made-up Chinese sage seem to have drifted, over the years, to a real one.",
+  },
+  290: {
+    ko: "서명을 청하는 사람에게 써 주는 시라는 제목이 붙어 있다. 이름 석 자 대신 시인은 한 줄의 충고를 적어 준 셈이다. 책망처럼 들리지만 뒤집어 보면 너그러운 말이다. 높이 겨누었다가 빗나간 것은 아무 잘못이 아니라는 뜻이기 때문이다. 부끄러워할 것은 떨어진 화살이 아니라, 처음부터 코앞에 세워 둔 과녁이다.",
+    en: "The title says it is a poem for someone who has asked for an autograph. In place of a bare signature the poet hands over a line of advice. It sounds stern, but turn it around and it is generous: to aim high and miss is no fault at all. What should trouble us is not the arrow that fell short but the target set right in front of our nose.",
+  },
+  291: {
+    ko: "「우리는 알지 못하며, 앞으로도 알지 못할 것이다」라는 당대의 격언에 맞선 수학자의 답이다. 고향에서 한 이 강연의 끝을 그는 이렇게 맺었다. 공교롭게도 바로 전날, 같은 도시에서 젊은 괴델이 증명할 수 없는 참이 있다는 발견을 알렸다. 그래도 이 두 문장은 살아남아 괴팅겐에 있는 힐베르트의 묘비에 새겨졌다.",
+    en: "This was a mathematician's reply to a maxim of his age, \"We do not know and will not know.\" He closed an address in his home town with it. By a strange chance, only the day before, in the same city, the young Gödel had announced that some truths cannot be proved. The two sentences outlived the blow, and they are carved on Hilbert's gravestone in Göttingen.",
+  },
+  292: {
+    ko: "여산을 둘러본 소식이 절의 벽에 써 놓은 시다. 앞의 두 구는 이렇다. 가로로 보면 고개요 옆에서 보면 봉우리, 멀고 가깝고 높고 낮음에 따라 모습이 저마다 다르다. 산이 숨은 것이 아니라 보는 사람이 그 안에 있었을 뿐이다. 지금 일이 도무지 풀리지 않는다면, 당신이 아직 산속에 있어서일지도 모른다.",
+    en: "Su Shi wrote this on a temple wall after wandering around Mount Lu. The lines before it say: from the front a ridge, from the side a peak; far, near, high, low, never the same. The mountain was not hiding. The one looking was simply inside it. If you cannot make sense of your troubles today, it may only be that you are still in the mountain.",
+  },
+  293: {
+    ko: "여성의 투표권을 위해 평생 싸운 앤서니가 여든여섯 번째 생일에 한 말이다. 그는 함께 싸운 이들을 떠올리며, 이런 여성들이 삶을 바치고 있으니 실패란 있을 수 없다고 했다. 한 달이 채 못 되어 그는 세상을 떠났다. 미국 헌법이 여성의 투표권을 보장한 것은 열네 해 뒤다. 자신은 보지 못할 승리를 두고 한 말이었다.",
+    en: "Susan B. Anthony gave her life to winning women the vote. On her eighty-sixth birthday she recalled her fellow workers and said that with such women consecrating their lives, failure is impossible. She died less than a month later. The Constitution guaranteed women the vote fourteen years after that. She was speaking of a victory she knew she might not see.",
+  },
+  294: {
+    ko: "13세기 페르시아어 시인 루미의 긴 이야기 시 『마스나비』에 있다. 바로 앞의 구절들이 까닭을 말해 준다. 아픔이 있는 곳으로 약이 가고, 가난이 있는 곳으로 먹을 것이 가고, 물음이 있는 곳으로 답이 간다. 그러니 답을 못 찾았다고 조급해할 일이 아니다. 먼저 제대로 목말라야 한다는 말이다.",
+    en: "From the *Masnavi*, the long poem of stories by Rumi, the thirteenth-century Persian poet. The lines just before give the reason: wherever there is pain, the remedy goes there; wherever there is want, provision goes there; wherever there is a question, the answer goes there. So there is no need to fret that no answer has come. First, be truly thirsty.",
+  },
+  295: {
+    ko: "나라를 잃고 떠돌던 아이네이아스가 앞날을 물으러 무녀를 찾아간다. 무녀가 본 것은 전쟁, 끔찍한 전쟁, 피로 거품이 이는 강이었다. 달래 주는 말은 한마디도 없다. 대신 이 말을 한다. 그리고 덧붙인다. 살길은 네가 가장 뜻밖이라 여길 곳, 그리스인의 도시에서 열릴 것이라고. 그리스는 그의 나라를 무너뜨린 적이었다.",
+    en: "Aeneas, who has lost his city, comes to ask the Sibyl about his future. She sees wars, dreadful wars, and a river foaming with blood. She offers no comfort. She says this instead. Then she adds that the first way to safety will open where he least expects it, from a Greek city. It was the Greeks who had destroyed his home.",
+  },
+  296: {
+    ko: "태풍 한가운데의 증기선, 말주변 없는 선장이 젊은 항해사에게 중얼거린다. 뱃머리를 파도 쪽으로 두라는 항해의 요령이다. 가장 무거운 파도는 바람과 함께 달려오니, 등을 보이면 뒤집힌다. 이어서 그는 말한다. 「맞서라. 그거면 누구에게나 충분하다. 머리는 차갑게 하고.」 콘래드 자신이 스무 해 가까이 배를 탄 선원이었다.",
+    en: "A steamer is in the heart of a typhoon, and its tongue-tied captain mumbles to his young mate. It is plain seamanship: keep the bow to the waves, for the heaviest seas run with the wind. \"Face it,\" he goes on. \"That's enough for any man. Keep a cool head.\" Conrad knew what he was writing about. He had been a merchant seaman for close to twenty years.",
+  },
 };

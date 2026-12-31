@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 287
+// 다음 id: 297
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (109개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (113개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -73,7 +73,7 @@
 //       id 283 프리드리히 니체 Thomas Common
 //       id 286 표도르 도스토옙스키 Constance Garnett
 //
-//  3) 자체 번역 (97개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (103개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -84,7 +84,8 @@
 //     253,254,255,256,257,
 //     263,264,265,267,
 //     272,273,274,275,277,
-//     284,285.
+//     284,285,
+//     287,288,291,292,294,295.
 //     (59·114·115·129·197·221·237·272 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -95,7 +96,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~296
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -153,7 +154,10 @@
 //      269 디포·273 소세키·275 앗샵비·277 안데르센은 작품 속 화자의 말이라 작가를 저자로 적는다. 272 윤동주는 두 행을 한 문장으로 이었다.
 //      276 벤 아자이는 「אַל תְּהִי בָז」 뒤의 이유 절이다. Gorfinkle 영역은 쌍반점 뒤라 첫 글자를 대문자로 올렸다.
 //      279 기번은 첫머리 「But」 를 떼고 대문자로 올렸다. 281 체스터턴은 문장 중간이라 같다. 282 쇼·284 마다치·286 도스토옙스키는
-//      작품 속 인물의 말이라 작가를 저자로 적는다. 285 카할은 문장의 앞부분을 발췌했다.)
+//      작품 속 인물의 말이라 작가를 저자로 적는다. 285 카할은 문장의 앞부분을 발췌했다.
+//      287~ 은 2026-12-31 밤에 시작한 자율 작업으로 실었다(docs/quote-review-350.md).
+//      293 앤서니는 문장의 마지막 절을 발췌해 첫 글자를 대문자로 올렸다. 295 베르길리우스·296 콘래드는 작품 속 인물의 말이라
+//      작가를 저자로 적는다. 296 은 구텐베르크 평문의 「--」 를 「—」 로 적었다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -165,7 +169,13 @@
 //     230(「파트모스」 3~4행 — 독일어 위키인용집의 출처 있는 항목, 1873년 레클람판 시집 133쪽),
 //     265(카푸스에게 보낸 편지 1903.7.16 — 독일어 위키인용집의 출처 있는 항목),
 //     274(취라우 잠언 5 — 독일어 위키인용집의 출처 있는 항목),
-//     285(『과학 연구를 위한 규칙과 조언』 2판 머리말 — 스페인어 위키인용집의 출처 있는 항목)
+//     285(『과학 연구를 위한 규칙과 조언』 2판 머리말 — 스페인어 위키인용집의 출처 있는 항목),
+//     287(오스카 폴라크에게 보낸 편지 1904.1.27 — 독일어 위키인용집의 출처 있는 항목, 『편지 1902-1924』 28쪽),
+//     288(『미켈란젤로의 생애』 1908년 아셰트판 11쪽 — 프랑스어 위키인용집의 출처 있는 항목),
+//     289(『세계의 시민』 편지 7 — Quote Investigator 2014.5.27),
+//     290(「서명첩에 부쳐」 — 영어 위키인용집의 출처 있는 항목),
+//     291(쾨니히스베르크 강연 1930.9.8 — 독일어 위키인용집의 출처 있는 항목),
+//     293(1906.2.15 연설 — 영어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -198,7 +208,7 @@
 // 즐겨찾기 화면 맨 아래 「이 책에 대하여」(판권면)에 보인다. 편수·저자·언어·
 // 번역 경로는 앱이 QUOTES 에서 세고, 여기서는 사람이 정하는 두 가지만 둔다.
 // date 는 펴낸 날 — 수집기에서 명언을 승인하면 그날로 바뀐다(collector/server.js).
-const EDITION = { date: "2026-12-31", editor: "Max K." };
+const EDITION = { date: "2027-01-01", editor: "Max K." };
 
 const QUOTES = [
   {
@@ -5499,5 +5509,215 @@ const QUOTES = [
     year: 1880,
     sourceUrl: "https://ru.wikisource.org/wiki/%D0%91%D1%80%D0%B0%D1%82%D1%8C%D1%8F_%D0%9A%D0%B0%D1%80%D0%B0%D0%BC%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B_(%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9)/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%BF%D1%8F%D1%82%D0%B0%D1%8F/III",
     tags: ["passion", "meaning"],
+  },
+  {
+    id: 287,
+    text: {
+      ko: "책은 우리 안의 얼어붙은 바다를 깨는 도끼여야 한다.",
+      en: "A book must be the axe for the frozen sea within us.",
+    },
+    author: {
+      ko: "프란츠 카프카",
+      en: "Franz Kafka",
+    },
+    original: "ein Buch muß die Axt sein für das gefrorene Meer in uns.",
+    lang: "de",
+    source: {
+      ko: "오스카 폴라크에게 보낸 편지, 1904년 1월 27일",
+      en: "Letter to Oskar Pollak, 27 January 1904",
+    },
+    kind: "letter",
+    year: 1904,
+    sourceUrl: "https://de.wikiquote.org/wiki/Franz_Kafka",
+    cited: true,
+    tags: ["passion", "meaning"],
+  },
+  {
+    id: 288,
+    text: {
+      ko: "세상에 영웅주의는 하나뿐이다. 세상을 있는 그대로 보고, 그 세상을 사랑하는 것이다.",
+      en: "There is only one heroism in the world: to see the world as it is, and to love it.",
+    },
+    author: {
+      ko: "로맹 롤랑",
+      en: "Romain Rolland",
+    },
+    original: "Il n'y a qu'un héroïsme au monde : c'est de voir le monde tel qu'il est, — et de l'aimer.",
+    lang: "fr",
+    source: {
+      ko: "『미켈란젤로의 생애』, 1908년 아셰트판 11쪽",
+      en: "*Vie de Michel-Ange* (Life of Michelangelo), Hachette edition of 1908, p. 11",
+    },
+    year: 1907,
+    sourceUrl: "https://fr.wikiquote.org/wiki/Romain_Rolland",
+    cited: true,
+    tags: ["meaning", "passion"],
+  },
+  {
+    id: 289,
+    text: {
+      ko: "우리의 가장 큰 영광은 결코 넘어지지 않는 데 있지 않고, 넘어질 때마다 일어서는 데 있다.",
+      en: "Our greatest glory is, not in never falling, but in rising every time we fall.",
+    },
+    author: {
+      ko: "올리버 골드스미스",
+      en: "Oliver Goldsmith",
+    },
+    original: "Our greatest glory is, not in never falling, but in rising every time we fall.",
+    lang: "en",
+    source: {
+      ko: "『세계의 시민』(1762) 편지 7",
+      en: "*The Citizen of the World* (1762), letter 7",
+    },
+    year: 1760,
+    sourceUrl: "https://quoteinvestigator.com/2014/05/27/rising/",
+    cited: true,
+    tags: ["failure", "perseverance"],
+  },
+  {
+    id: 290,
+    text: {
+      ko: "실패가 아니라 낮은 목표가 죄다.",
+      en: "Not failure, but low aim, is crime.",
+    },
+    author: {
+      ko: "제임스 러셀 로웰",
+      en: "James Russell Lowell",
+    },
+    original: "Not failure, but low aim, is crime.",
+    lang: "en",
+    source: {
+      ko: "「서명첩에 부쳐(For an Autograph)」",
+      en: "\"For an Autograph\"",
+    },
+    year: 1868,
+    sourceUrl: "https://en.wikiquote.org/wiki/James_Russell_Lowell",
+    cited: true,
+    tags: ["failure", "challenge"],
+  },
+  {
+    id: 291,
+    text: {
+      ko: "우리는 알아야 한다. 우리는 알게 될 것이다.",
+      en: "We must know. We will know.",
+    },
+    author: {
+      ko: "다비트 힐베르트",
+      en: "David Hilbert",
+    },
+    original: "Wir müssen wissen. Wir werden wissen.",
+    lang: "de",
+    source: {
+      ko: "쾨니히스베르크 강연 「자연 인식과 논리」의 끝, 1930년 9월 8일",
+      en: "Closing words of the address \"Naturerkennen und Logik,\" Königsberg, 8 September 1930",
+    },
+    kind: "speech",
+    year: 1930,
+    sourceUrl: "https://de.wikiquote.org/wiki/David_Hilbert",
+    cited: true,
+    tags: ["challenge", "passion"],
+  },
+  {
+    id: 292,
+    text: {
+      ko: "여산의 참모습을 알지 못하는 것은, 다만 이 몸이 산속에 있기 때문이다.",
+      en: "I do not know the true face of Mount Lu, only because I myself am in the midst of the mountain.",
+    },
+    author: {
+      ko: "소식",
+      en: "Su Shi",
+    },
+    original: "不識廬山真面目，祇緣身在此山中。",
+    lang: "lzh",
+    source: {
+      ko: "「서림사 벽에 쓰다(題西林壁)」",
+      en: "\"Written on the Wall of Xilin Temple\"",
+    },
+    year: 1084,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%A1%8C%E8%A5%BF%E6%9E%97%E5%A3%81",
+    tags: ["meaning", "despair"],
+  },
+  {
+    id: 293,
+    text: {
+      ko: "실패란 있을 수 없다!",
+      en: "Failure is impossible!",
+    },
+    author: {
+      ko: "수전 B. 앤서니",
+      en: "Susan B. Anthony",
+    },
+    original: "failure is impossible!",
+    lang: "en",
+    source: {
+      ko: "전미여성참정권협회 제38차 대회 때의 연설, 1906년 2월 15일",
+      en: "Speech at the time of the 38th annual convention of the National American Woman Suffrage Association, 15 February 1906",
+    },
+    kind: "speech",
+    year: 1906,
+    sourceUrl: "https://en.wikiquote.org/wiki/Susan_B._Anthony",
+    cited: true,
+    tags: ["hope", "perseverance"],
+  },
+  {
+    id: 294,
+    text: {
+      ko: "물을 덜 찾고 목마름을 얻어라. 그러면 위에서도 아래에서도 물이 솟구치리라.",
+      en: "Seek water less, and gain thirst, so that water may gush from above and below.",
+    },
+    author: {
+      ko: "루미",
+      en: "Rumi",
+    },
+    original: "آب کم جو، تشنگی آور به‌دست / تا بجوشد آب از بالا و پست",
+    lang: "fa",
+    source: {
+      ko: "『마스나비』 3권",
+      en: "*Masnavi*, book 3",
+    },
+    year: 1265,
+    circa: true,
+    sourceUrl: "https://ganjoor.net/moulavi/masnavi/daftar3/sh151",
+    tags: ["passion", "meaning"],
+  },
+  {
+    id: 295,
+    text: {
+      ko: "불행에 굴복하지 말고, 더욱 대담하게 맞서 나아가라.",
+      en: "Do not yield to misfortunes, but go forward to meet them more boldly.",
+    },
+    author: {
+      ko: "베르길리우스",
+      en: "Virgil",
+    },
+    original: "tu ne cede malis, sed contra audentior ito",
+    lang: "la",
+    source: {
+      ko: "『아이네이스』 6권 95행, 쿠마이의 무녀가 아이네이아스에게 하는 말",
+      en: "*Aeneid* 6.95, spoken by the Sibyl of Cumae to Aeneas",
+    },
+    year: -19,
+    sourceUrl: "https://www.thelatinlibrary.com/vergil/aen6.shtml",
+    tags: ["despair", "challenge"],
+  },
+  {
+    id: 296,
+    text: {
+      ko: "맞서는 것, 언제나 맞서는 것, 그것이 뚫고 나가는 길이다.",
+      en: "Facing it—always facing it—that's the way to get through.",
+    },
+    author: {
+      ko: "조지프 콘래드",
+      en: "Joseph Conrad",
+    },
+    original: "Facing it—always facing it—that's the way to get through.",
+    lang: "en",
+    source: {
+      ko: "『태풍』, 맥휘어 선장이 항해사 주크스에게 하는 말",
+      en: "*Typhoon*, spoken by Captain MacWhirr to the mate, Jukes",
+    },
+    year: 1902,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1142/pg1142.txt",
+    tags: ["fear", "challenge"],
   },
 ];
