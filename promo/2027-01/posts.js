@@ -10,6 +10,7 @@ module.exports = [
     no: 1,
     id: 105,
     pillar: "A",
+    approved: true, // 2026-12-31 Max
     when: "2027-01-02",
     caption: `은나라를 세운 탕왕은 이 글을 세숫대야에 새겨 두었다.
 
@@ -27,6 +28,7 @@ module.exports = [
     no: 2,
     id: 115,
     pillar: "A",
+    approved: true, // 2026-12-31 Max
     when: "2027-01-09",
     caption: `윤동주는 이 시를 시집 원고의 맨 앞에 붙였다. 그 시집을 그는 보지 못했다.
 
@@ -44,6 +46,7 @@ module.exports = [
     no: 3,
     id: 197,
     pillar: "A",
+    approved: true, // 2026-12-31 Max
     when: "2027-01-16",
     caption: `「광야」는 다섯 연이고, 이 문장은 넷째 연이다.
 
@@ -61,6 +64,7 @@ module.exports = [
     no: 4,
     id: 177,
     pillar: "A",
+    approved: true, // 2026-12-31 Max
     when: "2027-01-23",
     caption: `『논어』를 펴면 맨 처음 나오는 문장이다.
 
@@ -78,6 +82,7 @@ module.exports = [
     no: 5,
     id: 182,
     pillar: "A",
+    approved: true, // 2026-12-31 Max
     when: "2027-01-30",
     caption: `푸시킨이 유배지에서 쓴 여덟 줄짜리 시의 앞 네 줄이다.
 
