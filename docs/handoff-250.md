@@ -10,7 +10,7 @@
 
 ## 묶음
 - [x] 묶음 1 (228~237)
-- [ ] 묶음 2 (238~247)
+- [x] 묶음 2 (238~247)
 - [ ] 묶음 3 (248~257)
 - [ ] 묶음 4 (258~267)
 - [ ] 묶음 5 (268~277)
@@ -19,16 +19,6 @@
 ## 고르고 원문까지 확인했지만 아직 싣지 않은 것
 | id(예정) | 저자 | 원문 | 출처 | 주소 |
 |---|---|---|---|---|
-| 238 | 찰스 디킨스 | I have been bent and broken, but—I hope—into a better shape. | 『위대한 유산』 59장, 에스텔라의 말 | https://www.gutenberg.org/cache/epub/1400/pg1400.txt |
-| 239 | 윌리엄 셰익스피어 | Give sorrow words. The grief that does not speak / Whispers the o’er-fraught heart, and bids it break. | 『맥베스』 4막 3장, 맬컴의 대사 | https://www.gutenberg.org/cache/epub/1533/pg1533.txt |
-| 240 | 앨프리드 테니슨 | ’Tis better to have loved and lost / Than never to have loved at all. | 『인 메모리엄』 27 | https://www.gutenberg.org/cache/epub/70950/pg70950.txt |
-| 241 | 에드먼드 버크 | He that wrestles with us strengthens our nerves and sharpens our skill. Our antagonist is our helper. | 『프랑스 혁명에 관한 성찰』 | https://www.gutenberg.org/cache/epub/15679/pg15679.txt |
-| 242 | 여몽 | 士別三日，即更刮目相待 | 『강표전』, 『삼국지』 「여몽전」 배송지 주에 인용 | https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B754 |
-| 243 | 왕유 | 行到水窮處，坐看雲起時。 | 「종남별업(終南別業)」 | https://zh.wikisource.org/wiki/%E7%B5%82%E5%8D%97%E5%88%A5%E6%A5%AD |
-| 244 | 고적 | 莫愁前路無知己，天下誰人不識君。 | 「동대와 헤어지며(別董大)」 첫째 수 | https://zh.wikisource.org/wiki/%E5%88%A5%E8%91%A3%E5%A4%A7 |
-| 245 | 빅토르 위고 | Ceux qui vivent, ce sont ceux qui luttent | 『징벌 시집』 4부 9 | https://fr.wikisource.org/wiki/Les_Ch%C3%A2timents/%C2%AB_Ceux_qui_vivent%2C_ce_sont_ceux_qui_luttent_%3B_ce_sont_%E2%80%A6_%C2%BB |
-| 246 | 프리드리히 니체 | Was mich nicht umbringt, macht mich stärker. | 『우상의 황혼』 「잠언과 화살」 8 | https://www.gutenberg.org/cache/epub/7203/pg7203.txt |
-| 247 | 호메로스 | τέτλαθι δή, κραδίη· καὶ κύντερον ἄλλο ποτ᾽ ἔτλης. | 『오디세이아』 20권 18행, 오디세우스의 말 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0135%3Abook%3D20%3Acard%3D1 |
 | 248 | 토머스 페인 | We have it in our power to begin the world over again. | 『상식』 부록 | https://www.gutenberg.org/cache/epub/147/pg147.txt |
 | 249 | 윌리엄 블레이크 | No bird soars too high if he soars with his own wings. | 『천국과 지옥의 결혼』 「지옥의 격언」 | https://www.gutenberg.org/cache/epub/45315/pg45315.txt |
 | 250 | 윌리엄 제임스 | Be not afraid of life. Believe that life is worth living, and your belief will help create the fact. | 『믿으려는 의지』 「삶은 살 만한 가치가 있는가?」 | https://www.gutenberg.org/cache/epub/26659/pg26659.txt |

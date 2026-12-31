@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 238
+// 다음 id: 248
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (86개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (90개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -69,13 +69,14 @@
 //       id 223 미겔 데 세르반테스 John Ormsby
 //       id 226 붓다 F. Max Müller
 //
-//  3) 자체 번역 (75개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (81개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
 //     208,209,210,211,212,213,214,217,
 //     218,219,220,221,222,224,225,227,
-//     230,231,232,235,236,237.
+//     230,231,232,235,236,237,
+//     242,243,244,245,246,247.
 //     (59·114·115·129·197·221·237 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -86,7 +87,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~237
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~247
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -133,7 +134,9 @@
 //      「der Andersdenkenden」 으로 적혀 있다고 한다(독일어 위키인용집) — sourceUrl 의 인쇄본 문구를 따랐다. 226 은 『법구경』으로 붓다의 말로 전한다.
 //      228~286 은 2026-12-31 에 시작한 자율 작업으로 실었다(docs/quote-review-250.md).
 //      229 휘트먼은 시행을 이어 적었다(86 과 같은 방식). 231 아우구스티누스·235 이사는 문장의 앞부분을 발췌했다.
-//      236 유비는 배송지 주가 인용한 『제갈량집』 속 유조로, 말한 사람을 저자로 적는다(187 과 같은 방식).)
+//      236 유비는 배송지 주가 인용한 『제갈량집』 속 유조로, 말한 사람을 저자로 적는다(187 과 같은 방식).
+//      238 디킨스·239 셰익스피어·247 호메로스는 작품 속 인물의 말이라 작가를 저자로 적는다. 242 여몽은 『강표전』이 전하는 말로,
+//      말한 사람을 저자로 적는다. 245 위고는 문장의 앞부분을 발췌했다. 247 은 Perseus 의 띄어 쓴 문장부호를 붙여 적었다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -4462,5 +4465,210 @@ const QUOTES = [
     year: 1936,
     sourceUrl: "https://ko.wikisource.org/wiki/%EB%82%A0%EA%B0%9C",
     tags: ["despair", "hope", "freedom"],
+  },
+  {
+    id: 238,
+    text: {
+      ko: "나는 휘어지고 부러졌지만, 바라건대, 더 나은 모습이 되었다.",
+      en: "I have been bent and broken, but—I hope—into a better shape.",
+    },
+    author: {
+      ko: "찰스 디킨스",
+      en: "Charles Dickens",
+    },
+    original: "I have been bent and broken, but—I hope—into a better shape.",
+    lang: "en",
+    source: {
+      ko: "『위대한 유산』 59장, 에스텔라의 말",
+      en: "*Great Expectations*, ch. 59, spoken by Estella",
+    },
+    year: 1861,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1400/pg1400.txt",
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 239,
+    text: {
+      ko: "슬픔에게 말을 주어라. 말하지 않는 슬픔은 벅찬 가슴에 속삭여 끝내 그 가슴을 부순다.",
+      en: "Give sorrow words. The grief that does not speak whispers the o'er-fraught heart, and bids it break.",
+    },
+    author: {
+      ko: "윌리엄 셰익스피어",
+      en: "William Shakespeare",
+    },
+    original: "Give sorrow words. The grief that does not speak / Whispers the o’er-fraught heart, and bids it break.",
+    lang: "en",
+    source: {
+      ko: "『맥베스』 4막 3장, 맬컴의 대사",
+      en: "*Macbeth*, act 4, scene 3, spoken by Malcolm",
+    },
+    year: 1606,
+    circa: true,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1533/pg1533.txt",
+    tags: ["despair"],
+  },
+  {
+    id: 240,
+    text: {
+      ko: "사랑하고 잃는 것이, 한 번도 사랑하지 않은 것보다 낫다.",
+      en: "'Tis better to have loved and lost than never to have loved at all.",
+    },
+    author: {
+      ko: "앨프리드 테니슨",
+      en: "Alfred Tennyson",
+    },
+    original: "’Tis better to have loved and lost / Than never to have loved at all.",
+    lang: "en",
+    source: {
+      ko: "『인 메모리엄』 27",
+      en: "*In Memoriam A.H.H.*, 27",
+    },
+    year: 1850,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/70950/pg70950.txt",
+    tags: ["passion", "despair"],
+  },
+  {
+    id: 241,
+    text: {
+      ko: "우리와 맞붙어 씨름하는 자는 우리의 힘줄을 튼튼하게 하고 솜씨를 날카롭게 한다. 우리의 적수는 우리를 돕는 자다.",
+      en: "He that wrestles with us strengthens our nerves and sharpens our skill. Our antagonist is our helper.",
+    },
+    author: {
+      ko: "에드먼드 버크",
+      en: "Edmund Burke",
+    },
+    original: "He that wrestles with us strengthens our nerves and sharpens our skill. Our antagonist is our helper.",
+    lang: "en",
+    source: {
+      ko: "『프랑스 혁명에 관한 성찰』",
+      en: "*Reflections on the Revolution in France*",
+    },
+    year: 1790,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/15679/pg15679.txt",
+    tags: ["challenge", "preparation"],
+  },
+  {
+    id: 242,
+    text: {
+      ko: "선비는 헤어진 지 사흘이면, 눈을 비비고 다시 보아야 한다.",
+      en: "When a scholar has been away three days, you must rub your eyes and look at him anew.",
+    },
+    author: {
+      ko: "여몽",
+      en: "Lü Meng",
+    },
+    original: "士別三日，即更刮目相待",
+    lang: "lzh",
+    source: {
+      ko: "『강표전』, 『삼국지』 「여몽전」 배송지 주에 인용",
+      en: "*Jiangbiao zhuan*, quoted in Pei Songzhi's notes to *Records of the Three Kingdoms*, ch. 54",
+    },
+    year: 210,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B754",
+    tags: ["preparation", "success"],
+  },
+  {
+    id: 243,
+    text: {
+      ko: "걷다가 물길이 다한 곳에 이르면, 앉아서 구름이 이는 때를 바라본다.",
+      en: "I walk to where the water ends, then sit and watch the clouds begin to rise.",
+    },
+    author: {
+      ko: "왕유",
+      en: "Wang Wei",
+    },
+    original: "行到水窮處，坐看雲起時。",
+    lang: "lzh",
+    source: {
+      ko: "「종남별업(終南別業)」",
+      en: "\"My Retreat in the Zhongnan Mountains\"",
+    },
+    year: 750,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E7%B5%82%E5%8D%97%E5%88%A5%E6%A5%AD",
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 244,
+    text: {
+      ko: "앞길에 나를 알아줄 이 없다고 걱정하지 마라. 천하에 그대를 모르는 이가 누가 있겠는가.",
+      en: "Do not worry that no one on the road ahead will know your worth. Who under heaven does not know you?",
+    },
+    author: {
+      ko: "고적",
+      en: "Gao Shi",
+    },
+    original: "莫愁前路無知己，天下誰人不識君。",
+    lang: "lzh",
+    source: {
+      ko: "「동대와 헤어지며(別董大)」 첫째 수",
+      en: "\"Parting from Dong Da,\" first poem",
+    },
+    year: 747,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%88%A5%E8%91%A3%E5%A4%A7",
+    tags: ["fear", "hope"],
+  },
+  {
+    id: 245,
+    text: {
+      ko: "살아 있는 이들은 싸우는 이들이다.",
+      en: "Those who live are those who struggle.",
+    },
+    author: {
+      ko: "빅토르 위고",
+      en: "Victor Hugo",
+    },
+    original: "Ceux qui vivent, ce sont ceux qui luttent",
+    lang: "fr",
+    source: {
+      ko: "『징벌 시집』 4부 9",
+      en: "*Les Châtiments*, book 4, poem 9",
+    },
+    year: 1853,
+    sourceUrl: "https://fr.wikisource.org/wiki/Les_Ch%C3%A2timents/%C2%AB_Ceux_qui_vivent%2C_ce_sont_ceux_qui_luttent_%3B_ce_sont_%E2%80%A6_%C2%BB",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 246,
+    text: {
+      ko: "나를 죽이지 않는 것은 나를 더 강하게 만든다.",
+      en: "What does not kill me makes me stronger.",
+    },
+    author: {
+      ko: "프리드리히 니체",
+      en: "Friedrich Nietzsche",
+    },
+    original: "Was mich nicht umbringt, macht mich stärker.",
+    lang: "de",
+    source: {
+      ko: "『우상의 황혼』 「잠언과 화살」 8",
+      en: "*Twilight of the Idols*, \"Maxims and Arrows,\" 8",
+    },
+    year: 1889,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/7203/pg7203.txt",
+    tags: ["despair", "perseverance"],
+  },
+  {
+    id: 247,
+    text: {
+      ko: "참아라, 마음아. 너는 언젠가 이보다 더한 일도 견뎌 냈다.",
+      en: "Bear up, my heart. You once endured a worse thing than this.",
+    },
+    author: {
+      ko: "호메로스",
+      en: "Homer",
+    },
+    original: "τέτλαθι δή, κραδίη· καὶ κύντερον ἄλλο ποτ᾽ ἔτλης.",
+    lang: "grc",
+    source: {
+      ko: "『오디세이아』 20권 18행, 오디세우스의 말",
+      en: "*Odyssey*, book 20, line 18, spoken by Odysseus",
+    },
+    year: -700,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0135%3Abook%3D20%3Acard%3D1",
+    tags: ["perseverance", "despair"],
   },
 ];

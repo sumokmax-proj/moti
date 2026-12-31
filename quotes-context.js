@@ -810,4 +810,44 @@ const QUOTES_CONTEXT = {
     ko: "「박제가 되어 버린 천재를 아시오?」로 시작하는 소설의 마지막 말이다. 아내 방 옆 어두운 방에서 하루하루를 보내던 「나」는 거리로 나와 정오 사이렌을 듣는다. 문득 겨드랑이가 가렵다. 날개가 돋았던 자국이다. 그는 걸음을 멈추고 이렇게 외쳐 보고 싶어 한다. 이상은 이듬해 도쿄에서 스물여섯 나이로 세상을 떠났다.",
     en: "The last words of a story that begins, \"Do you know the genius who became a stuffed specimen?\" The narrator, who has been passing his days in a dark room beside his wife's, is out on the street when the noon siren sounds. His armpits itch, where wings had once grown. He stops walking and wants to cry out these words. Yi Sang died in Tokyo the following year, at twenty-six.",
   },
+  238: {
+    ko: "소설의 마지막 장, 폐허가 된 옛 저택 터에서 핍과 에스텔라가 여러 해 만에 다시 만난다. 차가운 사람으로 길러졌던 에스텔라가 하는 말이다. 바로 앞에서 그는 「고통이 다른 어떤 가르침보다 강했고, 당신의 마음이 어땠는지 알게 해 주었다」고 한다. 고통이 좋은 것이라는 말은 아니다. 그 뒤의 모습에 거는 바람이다.",
+    en: "In the final chapter, on the site of the ruined old house, Pip and Estella meet again after many years. Estella, who was raised to be cold, says this. Just before it she tells him that \"suffering has been stronger than all other teaching, and has taught me to understand what your heart used to be.\" She does not call the suffering good. She only hopes for the shape that came after.",
+  },
+  239: {
+    ko: "맥더프는 막 끔찍한 소식을 들었다. 맥베스가 그의 성을 덮쳐 아내와 아이들을 죽였다는 것이다. 그는 모자를 눈썹까지 눌러쓰고 입을 다문다. 그때 맬컴이 하는 말이다. 맥더프는 그제야 묻기 시작한다. 「내 아이들도?」 조금 뒤 「사내답게 견디라」는 말에는 이렇게 답한다. 「그러겠소. 하지만 사내답게 느끼기도 해야겠소.」",
+    en: "Macduff has just been told that Macbeth fell on his castle and killed his wife and children. He pulls his hat down over his brows and says nothing. Malcolm speaks these words to him, and only then does Macduff begin to ask: \"My children too?\" A moment later, told to dispute it like a man, he answers that he will, but that he must also feel it as a man.",
+  },
+  240: {
+    ko: "연인에게 바친 말로 알려졌지만, 친구를 잃고 쓴 시다. 테니슨은 스물네 살에 가장 가까운 벗 아서 핼럼을 갑작스러운 병으로 잃었다. 그 뒤 열일곱 해에 걸쳐 짧은 시를 하나씩 써 모은 것이 『인 메모리엄』이다. 바로 앞줄에는 「가장 슬플 때 나는 그것을 느낀다」고 적혀 있다. 슬픔이 끝난 뒤에 한 말이 아니다.",
+    en: "It is usually quoted about lovers, but the poem mourns a friend. Tennyson was twenty-four when his closest friend, Arthur Hallam, died suddenly. Over the next seventeen years he wrote the short poems that became *In Memoriam*. The line just before this reads, \"I feel it, when I sorrow most.\" He is not speaking from the far side of grief.",
+  },
+  241: {
+    ko: "여기서 적수는 사람이 아니라 어려움이다. 버크는 바로 앞에서 「어려움은 엄한 스승」이라고 쓴다. 우리를 우리보다 잘 아는 이가 붙여 준 스승이라는 것이다. 그가 나무란 것은 어려운 문제를 피해 쉬운 지름길로 나라를 뜯어고치려는 태도였다. 어려움과 씨름해야 대상을 속속들이 알게 되고, 얄팍해지지 않는다고 그는 말한다.",
+    en: "The antagonist here is not a person but difficulty itself. \"Difficulty is a severe instructor,\" Burke writes just before, set over us by one who knows us better than we know ourselves. He was criticizing those who dodged hard problems and tried to remake a nation by short cuts. Wrestling with difficulty, he says, makes us know our object thoroughly and \"will not suffer us to be superficial.\"",
+  },
+  242: {
+    ko: "오나라 장수 여몽은 싸움은 잘했지만 책과는 멀었다. 손권이 공부를 권하자 그는 늦게 시작해 지치지 않고 읽었다. 뒷날 노숙이 이야기를 나누다 놀라 등을 두드렸다. 「무예만 있는 줄 알았더니, 이제는 오나라의 그 아몽이 아니구려.」 여몽이 웃어넘기지 않고 돌려준 대답이 이것이다. 「괄목상대」가 여기서 나왔다.",
+    en: "Lü Meng, a general of Wu, fought well but had little to do with books until his lord Sun Quan urged him to study. He started late and read without tiring. Later Lu Su, talking with him, clapped him on the back in surprise: he had taken him for a mere soldier, but this was no longer the Meng of old. This is Lü Meng's reply, and the source of a proverb still used across East Asia.",
+  },
+  243: {
+    ko: "늘그막에 종남산 기슭에 집을 둔 왕유가 산을 거니는 이야기다. 「흥이 나면 늘 혼자 나서고, 좋은 일은 그저 혼자 안다」고 한 뒤 이 두 줄이 온다. 물길이 끊기면 길이 끊긴 셈인데, 그는 돌아서지도 애태우지도 않고 앉는다. 그러자 구름이 보인다. 시는 우연히 숲의 노인을 만나 웃고 이야기하느라 돌아갈 때를 잊는 데서 끝난다.",
+    en: "In later life Wang Wei kept a house at the edge of the Zhongnan Mountains. \"When the mood comes I always go alone; its delights I keep to myself,\" he writes, and then these two lines. Where the stream gives out, the path gives out too. He neither turns back nor frets; he sits, and sees the clouds. The poem ends with him meeting an old man in the woods and talking until he forgets to go home.",
+  },
+  244: {
+    ko: "앞의 두 줄은 스산하다. 천 리에 누런 구름이 끼어 해가 어둑하고, 북풍에 기러기가 날고 눈이 어지럽게 내린다. 그 길을 떠나는 벗에게 건넨 말이다. 고적 자신의 형편도 좋지 않았다. 둘째 수에는 「오늘 만났는데 술 살 돈이 없다」고 적혀 있다. 가진 것 없는 사람이 줄 수 있는 가장 큰 것을 준 셈이다.",
+    en: "The two lines before this are bleak: yellow clouds for a thousand miles, a dim sun, wild geese in the north wind, snow coming down thick. These words go to a friend setting out into it. Gao Shi was hardly better off himself; the second poem says, \"We meet today, and I have no money for wine.\" With nothing in his purse, he gave the best thing he had.",
+  },
+  245: {
+    ko: "루이 나폴레옹의 쿠데타에 맞서다 나라를 떠난 위고가 망명지에서 펴낸 시집에 있다. 시는 곧바로 그들이 누구인지 말한다. 「굳은 뜻이 영혼과 이마를 가득 채운 이들, 드높은 운명의 험한 봉우리를 오르는 이들.」 밤낮으로 눈앞에 「거룩한 일이나 커다란 사랑」을 두고 걷는 사람들이다. 싸움은 주먹이 아니라 품은 뜻에 있다.",
+    en: "From a book of poems Hugo published in exile, having left France after resisting Louis-Napoléon's coup. The poem goes straight on to say who they are: \"those whose soul and brow are filled with a firm purpose, those who climb the rough peak of a high destiny,\" who keep before their eyes, night and day, \"some holy labor or some great love.\" The struggle he means is a matter of purpose, not of fists.",
+  },
+  246: {
+    ko: "노래와 영화에서 수없이 되풀이된 말이지만, 니체는 앞에 조건을 하나 달아 두었다. 「삶의 사관학교에서.」 저절로 그렇게 된다는 약속이 아니라, 삶을 훈련으로 삼는 사람의 다짐에 가깝다. 오랜 두통과 병을 안고 살던 그가 이 책을 쓴 것은 1888년이고, 책이 나온 1889년 초에 그는 쓰러져 다시는 책을 쓰지 못했다.",
+    en: "It has been repeated in countless songs and films, but Nietzsche put a heading in front of it: \"From life's school of war.\" It is less a promise that this happens by itself than the resolve of someone who treats life as training. He lived for years with headaches and illness. He wrote the book in 1888; early in 1889, the year it appeared, he collapsed and never wrote another book.",
+  },
+  247: {
+    ko: "스무 해 만에 고향에 돌아온 오디세우스가 거지 차림으로 제 집 문간에 누워 있다. 집을 차지한 무리를 보며 심장이 개처럼 으르렁거리자, 그는 가슴을 치며 제 마음을 타이른다. 「더한 일」이란 외눈박이 거인이 동료들을 잡아먹던 날이다. 그때도 꾀가 동굴에서 꺼내 줄 때까지 견뎠다. 지금 견디는 힘을 지난날에서 빌려 온다.",
+    en: "Home after twenty years, Odysseus lies in the porch of his own house dressed as a beggar. Watching those who have taken it over, his heart growls like a dog, and he strikes his chest and talks it down. The \"worse thing\" is the day the Cyclops devoured his companions, when he held out until his wits got him out of the cave. He borrows strength for now from what he has already survived.",
+  },
 };
