@@ -930,4 +930,44 @@ const QUOTES_CONTEXT = {
     ko: "하피즈는 14세기 페르시아 시라즈의 시인이다. 이 시는 줄마다 끝이 「슬퍼하지 마라(감 마호르)」로 맺힌다. 첫 줄은 「잃어버린 요셉은 가나안으로 돌아오리니 슬퍼하지 마라」이고, 다음은 「슬픔의 오두막도 언젠가 꽃밭이 되리니 슬퍼하지 마라」이다. 같은 말을 되풀이해 달래는 노래처럼 들린다.",
     en: "Hafez was a poet of Shiraz in fourteenth-century Persia. In this poem every couplet ends with the same words, *gham makhor*: do not grieve. It begins, \"Lost Joseph will come back to Canaan, do not grieve; the hut of sorrows will one day be a rose garden, do not grieve.\" The words come round again and again, like someone soothing a friend.",
   },
+  268: {
+    ko: "트롤럽은 우체국에서 일하며 소설을 마흔 편 넘게 썼다. 그는 글쓰기 일지에 날마다 쓴 쪽수를 적어 두고 스스로를 감시했다. 천재는 그런 방법을 우습게 안다는 말을 듣고는, 자기가 천재였더라도 이 굴레를 썼을 것이라고 대꾸한다. 바로 다음은 이렇다. 「언제나 토끼를 따라잡는 것은 거북이다. 토끼에게는 가망이 없다.」",
+    en: "Trollope wrote more than forty novels while working for the Post Office. He kept a diary of the pages written each day, to keep watch on himself. Told that a man of genius would scorn such devices, he answers that even had he been one he might well have submitted to them. Next comes this: \"It is the tortoise which always catches the hare. The hare has no chance.\"",
+  },
+  269: {
+    ko: "무인도에 홀로 남은 크루소가 시간이 흐른 뒤 자기 처지를 돌아보며 하는 말이다. 바로 앞에서 그는 「어두운 쪽보다 밝은 쪽을 보고, 모자란 것보다 누리는 것을 헤아리는 법」을 배웠다고 적는다. 그 버릇이 말로 다 할 수 없는 은밀한 위로를 주었다고 한다. 배도 이웃도 없는 사람의 말이라 가볍지 않다.",
+    en: "Crusoe, alone on his island, says this as he looks back on his condition after years there. Just before it he writes that he had learned \"to look more upon the bright side of my condition, and less upon the dark side, and to consider what I enjoyed rather than what I wanted.\" It gave him secret comforts he could not express. It carries some weight, coming from a man with no ship and no neighbors.",
+  },
+  270: {
+    ko: "뜻밖에도 예절을 다룬 글에 나온다. 베이컨은 지나치게 격식을 차리고 때와 기회를 재느라 일을 그르치는 사람을 나무란다. 바로 앞에 성서의 말을 끌어온다. 「바람을 살피는 이는 씨를 뿌리지 못하고, 구름을 쳐다보는 이는 거두지 못한다.」 알맞은 때를 기다리다 보면 아무것도 시작하지 못한다는 것이다.",
+    en: "It turns up, unexpectedly, in an essay on manners. Bacon is scolding people who lose business by being too ceremonious, too careful \"in observing times and opportunities.\" Just before this he quotes Solomon: \"He that considereth the wind, shall not sow, and he that looketh to the clouds, shall not reap.\" Wait for the perfect moment and nothing gets started.",
+  },
+  271: {
+    ko: "소설 『얼간이 윌슨』은 장마다 주인공 윌슨이 지었다는 달력의 격언으로 문을 연다. 이것은 6장의 것이다. 장의사는 사람이 죽어야 돈을 버는 직업이니, 그마저 섭섭해할 정도라면 꽤 잘 산 셈이다. 같은 자리에 나란히 놓인 격언도 재미있다. 「습관은 창밖으로 내던지는 것이 아니라, 한 계단씩 살살 달래 내려보내는 것이다.」",
+    en: "Each chapter of *Pudd'nhead Wilson* opens with maxims from a calendar its hero is supposed to have written; this one heads chapter 6. An undertaker makes his living when people die, so to be missed even by him is to have lived rather well. Beside it stands another: \"Habit is habit, and not to be flung out of the window by any man, but coaxed down-stairs a step at a time.\"",
+  },
+  272: {
+    ko: "일본에서 공부하던 스물네 살 윤동주가 밤비 내리는 하숙방에서 쓴 시다. 「육첩방은 남의 나라」, 다다미 여섯 장짜리 방도 제 나라가 아니다. 시가 쉽게 써지는 것이 부끄럽다던 그는 끝에 가서 등불을 켠다. 어둠을 다 몰아내지는 못하고 「조금」이다. 마지막 연에서 그는 스스로에게 손을 내밀어 「최초의 악수」를 한다.",
+    en: "Yun Dong-ju was twenty-four and studying in Japan when he wrote this in a rented room, with rain falling in the night. \"This six-mat room is another's country.\" Ashamed that poems come to him so easily, he at last lights a lamp. It does not drive off the dark, only \"a little\" of it. In the final stanza he holds out a hand to himself for \"the first handshake.\"",
+  },
+  273: {
+    ko: "구마모토에서 도쿄의 대학으로 가는 산시로가 기차에서 수염 난 남자를 만난다. 남자가 말한다. 「구마모토보다 도쿄가 넓고, 도쿄보다 일본이 넓고, 일본보다…」 잠깐 끊었다가 이 말을 한다. 그러고는 「얽매이면 안 돼」라고 덧붙인다. 산시로는 그제야 정말로 구마모토를 떠난 기분이 들었다.",
+    en: "Sanshirō is on the train from Kumamoto to university in Tokyo when he meets a man with a mustache. \"Tokyo is bigger than Kumamoto,\" the man says. \"Japan is bigger than Tokyo. And bigger than Japan…\" He pauses, and then says this, adding, \"Don't let yourself be tied down.\" Only then does Sanshirō feel that he has truly left Kumamoto.",
+  },
+  274: {
+    ko: "1917년 폐결핵 진단을 받은 카프카는 누이 오틀라가 농사를 짓던 보헤미아의 시골 마을 취라우로 갔다. 거기서 여덟 달을 지내며 짧은 생각들을 적고, 뒤에 번호를 매겨 종이에 옮겼다. 이것은 그 다섯째다. 돌아갈 수 없는 지점은 보통 피하라고들 하는 곳인데, 카프카는 거기까지 가야 한다고 적었다.",
+    en: "Diagnosed with tuberculosis in 1917, Kafka went to stay in Zürau, a Bohemian village where his sister Ottla was running a farm. He spent eight months there, writing down short thoughts that he later numbered and copied onto slips of paper. This is the fifth. A point of no return is usually a place to avoid. Kafka writes that it is the place to get to.",
+  },
+  275: {
+    ko: "튀니지가 프랑스의 보호령이던 1933년, 스물네 살의 앗샵비가 쓴 시다. 산골짜기와 나무 아래로 부는 바람이 시인에게 이렇게 말한다. 「나는 어떤 목표를 바라면 소망에 올라타고 조심은 잊는다.」 시의 첫 줄 「민중이 어느 날 삶을 원하면 운명은 응답할 수밖에 없다」는 더 널리 알려졌다. 시인은 이듬해 세상을 떠났다.",
+    en: "Al-Shabbi was twenty-four when he wrote this poem in 1933, with Tunisia under French rule. It is the wind that speaks here, blowing between the ravines and under the trees: \"When I long for a goal, I ride upon my wish and forget caution.\" The poem's opening is better known still: \"If one day the people will to live, then fate must answer.\" He died the following year.",
+  },
+  276: {
+    ko: "벤 아자이는 2세기의 유대 현자로, 공부에 유난히 부지런했다고 전한다. 이 문장은 앞말의 이유로 나온다. 「어떤 사람도 업신여기지 말고, 어떤 것도 하찮게 여기지 마라.」 누구에게나 때가 있고 무엇에나 자리가 있기 때문이다. 남을 함부로 보지 말라는 말이면서, 아직 때를 만나지 못한 사람에게는 위로가 되는 말이다.",
+    en: "Ben Azzai was a Jewish sage of the second century, remembered as an unusually diligent student. The line gives the reason for what comes just before it: \"Despise not any man, and carp not at any thing.\" Everyone has an hour, and everything has a place. It is a warning against looking down on others, and a comfort to anyone whose hour has not yet come.",
+  },
+  277: {
+    ko: "따돌림과 추위를 견딘 새끼 새가 백조들 앞에서 고개를 숙인다. 차라리 저 새들에게 죽으려던 참이다. 그런데 물에 비친 제 모습은 백조였다. 그때 이야기꾼이 끼어들어 하는 말이다. 이어서 「그는 겪은 모든 고생이 오히려 기뻤다. 이제야 제 행복을 알아볼 수 있었기 때문이다」라고 쓴다. 안데르센은 가난한 구두 수선공의 아들이었다.",
+    en: "After being mocked and frozen through a winter, the young bird bows his head before the swans, expecting them to kill him, and sees his reflection: he is a swan himself. Here the storyteller breaks in with this line. He goes on to say that the bird was glad now of all the hardship he had been through, for it let him know his happiness. Andersen was the son of a poor shoemaker.",
+  },
 };

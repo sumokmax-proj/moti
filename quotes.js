@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 268
+// 다음 id: 278
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (100개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (104개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (41개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (42개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -69,8 +69,9 @@
 //       id 223 미겔 데 세르반테스 John Ormsby
 //       id 226 붓다 F. Max Müller
 //       id 266 단테 알리기에리 Henry Wadsworth Longfellow
+//       id 276 벤 아자이 Joseph I. Gorfinkle
 //
-//  3) 자체 번역 (90개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (95개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -79,8 +80,9 @@
 //     230,231,232,235,236,237,
 //     242,243,244,245,246,247,
 //     253,254,255,256,257,
-//     263,264,265,267.
-//     (59·114·115·129·197·221·237 는 한국어 원문이라 text.en 만 자체 번역이다.)
+//     263,264,265,267,
+//     272,273,274,275,277.
+//     (59·114·115·129·197·221·237·272 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
 // translator 가 없다는 것은 자체 번역이라는 뜻이다. 이 규칙을 바꾸지 말 것.
@@ -90,7 +92,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~267
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~277
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -144,7 +146,9 @@
 //      254 임제는 「爾且」 를, 255 프루스트는 문장 뒷부분을 뺀 발췌다. 256 괴테는 위키인용집 대신 zeno.org 의 본문 표기를 따랐다.
 //      258·259 는 문장 중간이라 첫 글자를 대문자로 올렸다. 260 애디슨은 원문의 「--」 를 「—」 로 적었다. 258~260·266 은 작품 속 말이라
 //      작가를 저자로 적는다. 261 러블레이스는 철자를 현대식으로 고친 팰그레이브 본문을 따랐다(1649년판은 「Stone Walls doe not」).
-//      263 운문의 말은 『벽암록』이 전한다. 267 하피즈는 간주르의 모음 부호를 그대로 두었다.)
+//      263 운문의 말은 『벽암록』이 전한다. 267 하피즈는 간주르의 모음 부호를 그대로 두었다.
+//      269 디포·273 소세키·275 앗샵비·277 안데르센은 작품 속 화자의 말이라 작가를 저자로 적는다. 272 윤동주는 두 행을 한 문장으로 이었다.
+//      276 벤 아자이는 「אַל תְּהִי בָז」 뒤의 이유 절이다. Gorfinkle 영역은 쌍반점 뒤라 첫 글자를 대문자로 올렸다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -154,7 +158,8 @@
 //     222(『잡기장』 K 293 — 독일어 위키인용집의 출처 있는 항목),
 //     228(로버트 훅에게 보낸 편지 1676.2.5 — 영어 위키인용집의 출처 있는 항목),
 //     230(「파트모스」 3~4행 — 독일어 위키인용집의 출처 있는 항목, 1873년 레클람판 시집 133쪽),
-//     265(카푸스에게 보낸 편지 1903.7.16 — 독일어 위키인용집의 출처 있는 항목)
+//     265(카푸스에게 보낸 편지 1903.7.16 — 독일어 위키인용집의 출처 있는 항목),
+//     274(취라우 잠언 5 — 독일어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -5092,5 +5097,211 @@ const QUOTES = [
     circa: true,
     sourceUrl: "https://ganjoor.net/hafez/ghazal/sh255",
     tags: ["despair", "hope"],
+  },
+  {
+    id: 268,
+    text: {
+      ko: "날마다 하는 작은 일은, 정말로 날마다 하기만 하면, 이따금 힘을 쏟는 헤라클레스의 노고를 이길 것이다.",
+      en: "A small daily task, if it be really daily, will beat the labours of a spasmodic Hercules.",
+    },
+    author: {
+      ko: "앤서니 트롤럽",
+      en: "Anthony Trollope",
+    },
+    original: "A small daily task, if it be really daily, will beat the labours of a spasmodic Hercules.",
+    lang: "en",
+    source: {
+      ko: "『자서전』 7장",
+      en: "*An Autobiography*, ch. 7",
+    },
+    year: 1883,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/5978/pg5978.txt",
+    tags: ["perseverance", "preparation"],
+  },
+  {
+    id: 269,
+    text: {
+      ko: "없는 것을 두고 우리가 품는 모든 불만은, 가진 것에 감사할 줄 모르는 데서 나오는 것 같았다.",
+      en: "All our discontents about what we want appeared to me to spring from the want of thankfulness for what we have.",
+    },
+    author: {
+      ko: "대니얼 디포",
+      en: "Daniel Defoe",
+    },
+    original: "All our discontents about what we want appeared to me to spring from the want of thankfulness for what we have.",
+    lang: "en",
+    source: {
+      ko: "『로빈슨 크루소』, 크루소의 말",
+      en: "*Robinson Crusoe*, spoken by Crusoe",
+    },
+    year: 1719,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/521/pg521.txt",
+    tags: ["meaning", "despair"],
+  },
+  {
+    id: 270,
+    text: {
+      ko: "지혜로운 사람은 찾아오는 기회보다 더 많은 기회를 만든다.",
+      en: "A wise man will make more opportunities, than he finds.",
+    },
+    author: {
+      ko: "프랜시스 베이컨",
+      en: "Francis Bacon",
+    },
+    original: "A wise man will make more opportunities, than he finds.",
+    lang: "en",
+    source: {
+      ko: "『수상록』 「예의와 격식에 대하여」",
+      en: "*Essays*, \"Of Ceremonies and Respects\"",
+    },
+    year: 1625,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/575/pg575.txt",
+    tags: ["success", "challenge"],
+  },
+  {
+    id: 271,
+    text: {
+      ko: "우리가 죽을 때 장의사조차 슬퍼할 만큼, 그렇게 살도록 애쓰자.",
+      en: "Let us endeavor so to live that when we come to die even the undertaker will be sorry.",
+    },
+    author: {
+      ko: "마크 트웨인",
+      en: "Mark Twain",
+    },
+    original: "Let us endeavor so to live that when we come to die even the undertaker will be sorry.",
+    lang: "en",
+    source: {
+      ko: "『얼간이 윌슨(Pudd'nhead Wilson)』 6장 「얼간이 윌슨의 달력」",
+      en: "*Pudd'nhead Wilson*, ch. 6, \"Pudd'nhead Wilson's Calendar\"",
+    },
+    year: 1894,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/102/pg102.txt",
+    tags: ["meaning", "success"],
+  },
+  {
+    id: 272,
+    text: {
+      ko: "등불을 밝혀 어둠을 조금 내몰고, 시대처럼 올 아침을 기다리는 최후의 나.",
+      en: "I light the lamp and drive the darkness back a little, the last of me, waiting for a morning that will come like an era.",
+    },
+    author: {
+      ko: "윤동주",
+      en: "Yun Dong-ju",
+    },
+    original: "등불을 밝혀 어둠을 조금 내몰고 / 시대처럼 올 아침을 기다리는 최후의 나",
+    lang: "ko",
+    source: {
+      ko: "「쉽게 씌어진 시」",
+      en: "\"A Poem Written Easily\"",
+    },
+    year: 1942,
+    sourceUrl: "https://ko.wikisource.org/wiki/%EC%89%BD%EA%B2%8C_%EC%94%8C%EC%96%B4%EC%A7%84_%EC%8B%9C",
+    tags: ["hope", "despair"],
+  },
+  {
+    id: 273,
+    text: {
+      ko: "일본보다 머릿속이 더 넓겠지요.",
+      en: "The inside of your head is wider than Japan, I should say.",
+    },
+    author: {
+      ko: "나쓰메 소세키",
+      en: "Natsume Sōseki",
+    },
+    original: "日本より頭の中のほうが広いでしょう",
+    lang: "ja",
+    source: {
+      ko: "『산시로』 1장, 기차에서 만난 남자의 말",
+      en: "*Sanshirō*, ch. 1, spoken by a man on the train",
+    },
+    year: 1908,
+    sourceUrl: "https://www.aozora.gr.jp/cards/000148/files/794_14946.html",
+    tags: ["freedom"],
+  },
+  {
+    id: 274,
+    text: {
+      ko: "어느 지점부터는 더 이상 돌아갈 길이 없다. 그 지점에 이르러야 한다.",
+      en: "From a certain point on, there is no more turning back. That point is to be reached.",
+    },
+    author: {
+      ko: "프란츠 카프카",
+      en: "Franz Kafka",
+    },
+    original: "Von einem gewissen Punkt an gibt es keine Rückkehr mehr. Dieser Punkt ist zu erreichen.",
+    lang: "de",
+    source: {
+      ko: "취라우 잠언 5",
+      en: "*The Zürau Aphorisms*, 5",
+    },
+    year: 1917,
+    sourceUrl: "https://de.wikiquote.org/wiki/Franz_Kafka",
+    cited: true,
+    tags: ["challenge", "perseverance"],
+  },
+  {
+    id: 275,
+    text: {
+      ko: "산에 오르기를 좋아하지 않는 사람은 영영 구덩이 사이에서 산다.",
+      en: "Whoever does not love to climb mountains will live forever among the pits.",
+    },
+    author: {
+      ko: "아불까심 앗샵비",
+      en: "Abu al-Qasim al-Shabbi",
+    },
+    original: "وَمَنْ لا يُحِبّ صُعُودَ الجِبَـالِ / يَعِشْ أَبَدَ الدَّهْرِ بَيْنَ الحُفَـر",
+    lang: "ar",
+    source: {
+      ko: "「삶의 의지」",
+      en: "\"The Will to Live\"",
+    },
+    year: 1933,
+    sourceUrl: "https://ar.wikisource.org/wiki/%D8%A5%D8%B1%D8%A7%D8%AF%D8%A9_%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9",
+    tags: ["challenge"],
+  },
+  {
+    id: 276,
+    text: {
+      ko: "제때가 없는 사람은 없고, 제자리가 없는 것은 없다.",
+      en: "There is not a man that has not his hour, and there is not a thing that has not its place.",
+    },
+    author: {
+      ko: "벤 아자이",
+      en: "Ben Azzai",
+    },
+    translator: {
+      en: "Joseph I. Gorfinkle",
+      enUrl: "https://www.gutenberg.org/cache/epub/8547/pg8547.txt",
+    },
+    original: "שאין לך אדם שאין לו שעה ואין לך דבר שאין לו מקום",
+    lang: "he",
+    source: {
+      ko: "『미쉬나』 「아보트(조상들의 어록)」 4장 3절",
+      en: "*Mishnah*, Avot (Sayings of the Fathers) 4:3",
+    },
+    year: 200,
+    circa: true,
+    sourceUrl: "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%90%D7%91%D7%95%D7%AA_%D7%93_%D7%92",
+    tags: ["hope", "meaning"],
+  },
+  {
+    id: 277,
+    text: {
+      ko: "백조의 알에서 나왔다면, 오리 마당에서 태어난 것쯤은 아무 상관이 없다!",
+      en: "It does not matter that one was born in a duck yard, if only one has lain in a swan's egg!",
+    },
+    author: {
+      ko: "한스 크리스티안 안데르센",
+      en: "Hans Christian Andersen",
+    },
+    original: "Det gjør ikke noget at være født i Andegaarden, naar man kun har ligget i et Svaneæg!",
+    lang: "da",
+    source: {
+      ko: "동화 「미운 오리 새끼」",
+      en: "\"The Ugly Duckling\"",
+    },
+    year: 1843,
+    sourceUrl: "https://da.wikisource.org/wiki/Den_grimme_%C3%86lling",
+    tags: ["hope", "meaning"],
   },
 ];

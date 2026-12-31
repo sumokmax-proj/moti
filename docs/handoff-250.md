@@ -13,22 +13,12 @@
 - [x] 묶음 2 (238~247)
 - [x] 묶음 3 (248~257)
 - [x] 묶음 4 (258~267)
-- [ ] 묶음 5 (268~277)
+- [x] 묶음 5 (268~277)
 - [ ] 묶음 6 (278~286)
 
 ## 고르고 원문까지 확인했지만 아직 싣지 않은 것
 | id(예정) | 저자 | 원문 | 출처 | 주소 |
 |---|---|---|---|---|
-| 268 | 앤서니 트롤럽 | A small daily task, if it be really daily, will beat the labours of a spasmodic Hercules. | 『자서전』 7장 | https://www.gutenberg.org/cache/epub/5978/pg5978.txt |
-| 269 | 대니얼 디포 | All our discontents about what we want appeared to me to spring from the want of thankfulness for what we have. | 『로빈슨 크루소』, 크루소의 말 | https://www.gutenberg.org/cache/epub/521/pg521.txt |
-| 270 | 프랜시스 베이컨 | A wise man will make more opportunities, than he finds. | 『수상록』 「예의와 격식에 대하여」 | https://www.gutenberg.org/cache/epub/575/pg575.txt |
-| 271 | 마크 트웨인 | Let us endeavor so to live that when we come to die even the undertaker will be sorry. | 『얼간이 윌슨(Pudd'nhead Wilson)』 6장 「얼간이 윌슨의 달력」 | https://www.gutenberg.org/cache/epub/102/pg102.txt |
-| 272 | 윤동주 | 등불을 밝혀 어둠을 조금 내몰고 / 시대처럼 올 아침을 기다리는 최후의 나 | 「쉽게 씌어진 시」 | https://ko.wikisource.org/wiki/%EC%89%BD%EA%B2%8C_%EC%94%8C%EC%96%B4%EC%A7%84_%EC%8B%9C |
-| 273 | 나쓰메 소세키 | 日本より頭の中のほうが広いでしょう | 『산시로』 1장, 기차에서 만난 남자의 말 | https://www.aozora.gr.jp/cards/000148/files/794_14946.html |
-| 274 | 프란츠 카프카 | Von einem gewissen Punkt an gibt es keine Rückkehr mehr. Dieser Punkt ist zu erreichen. | 취라우 잠언 5 | https://de.wikiquote.org/wiki/Franz_Kafka |
-| 275 | 아불까심 앗샵비 | وَمَنْ لا يُحِبّ صُعُودَ الجِبَـالِ / يَعِشْ أَبَدَ الدَّهْرِ بَيْنَ الحُفَـر | 「삶의 의지」 | https://ar.wikisource.org/wiki/%D8%A5%D8%B1%D8%A7%D8%AF%D8%A9_%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9 |
-| 276 | 벤 아자이 | שאין לך אדם שאין לו שעה ואין לך דבר שאין לו מקום | 『미쉬나』 「아보트(조상들의 어록)」 4장 3절 | https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%90%D7%91%D7%95%D7%AA_%D7%93_%D7%92 |
-| 277 | 한스 크리스티안 안데르센 | Det gjør ikke noget at være født i Andegaarden, naar man kun har ligget i et Svaneæg! | 동화 「미운 오리 새끼」 | https://da.wikisource.org/wiki/Den_grimme_%C3%86lling |
 | 278 | 버지니아 울프 | Lock up your libraries if you like; but there is no gate, no lock, no bolt, that you can set upon the freedom of my mind. | 『자기만의 방』 4장 | https://gutenberg.net.au/ebooks02/0200791h.html |
 | 279 | 에드워드 기번 | every man who rises above the common level has received two educations: the first from his teachers; the second, more personal and important, from himself. | 『회고록』, 로잔 시절 | https://www.gutenberg.org/cache/epub/6031/pg6031.txt |
 | 280 | 이디스 워튼 | There are two ways of spreading light: to be / The candle or the mirror that reflects it. | 『아르테미스가 악타이온에게』 「잔테의 베살리우스」 | https://en.wikisource.org/wiki/Artemis_to_Act%C3%A6on_(1909)/Vesalius_in_Zante |
