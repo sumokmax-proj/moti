@@ -30,8 +30,8 @@ motimoti 를 바깥에 알리는 일의 기준. 인스타그램 `@motimoti_page`
 - [ ] 모든 기기·브라우저에서 `https://motimoti.page/?me` 한 번씩(내 방문은 세지 않게)
 
 **자동 게시 준비(한 번, 14장)**
-- [ ] Meta 개발자 앱 만들기 → `motimoti_page` 토큰 받기 → GitHub Secrets 의 `IG_TOKEN` 에 넣기
-- [ ] Actions → Instagram → Run workflow(dry_run) 가 초록불인지
+- [x] Meta 개발자 앱 `MotiMoti`(Instagram 앱 MotiMoti-IG)에 Instagram 사용 사례 · `motimoti_page` 를 Instagram Tester 로 · 토큰을 GitHub Secrets 의 `IG_TOKEN` 에(2026-12-31)
+- [x] Actions → Instagram → Run workflow(dry_run, 2027-01-02) 초록불(2026-12-31)
 
 **손으로 올릴 때(자동 게시 전, 또는 따로 올리고 싶을 때)**
 - [ ] 그림을 1 → 5 순서로 고르기, 미리보기에서 **세로 4:5**(아래 MOTIMOTI 까지 보이게)
@@ -336,6 +336,7 @@ Max 가 게시물을 하나하나 올리지 않게 — 인스타그램의 **공�
 | 2026-11-28 | 프로필 링크는 `motimoti.page/ig` — 링크가 하나면 인스타그램이 주소를 그대로 보여 주어, 꼬리표 없이 짧게 |
 | 2026-12-31 | 자동 게시 — 공식 API 를 GitHub 이 매일 한국 20:30 에 돌린다. 승인(approved)한 게시물만. Max 는 매달 「좋아」만(14장) |
 | 2026-12-31 | 주 1회 토요일로 줄임(명언이 오래 가고, 한 편씩 공들인다). 「알려진 말과 실제」 코너는 하지 않는다. 토큰은 처음 한 번만 — 매주 자동 갱신(Max) |
+| 2026-12-31 | 자동 게시 준비 끝 — 토큰을 넣고 시험 실행(1/2 탕왕, 올리기 직전까지)이 통과. 2027-01-02 부터 토요일마다 저절로 |
 
 
 ## 참고한 자료
