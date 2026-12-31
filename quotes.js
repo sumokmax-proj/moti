@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 307
+// 다음 id: 317
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (118개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (123개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (44개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (45개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -72,8 +72,9 @@
 //       id 276 벤 아자이 Joseph I. Gorfinkle
 //       id 283 프리드리히 니체 Thomas Common
 //       id 286 표도르 도스토옙스키 Constance Garnett
+//       id 307 프리드리히 니체 Thomas Common
 //
-//  3) 자체 번역 (108개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (112개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -86,7 +87,8 @@
 //     272,273,274,275,277,
 //     284,285,
 //     287,288,291,292,294,295,
-//     301,302,303,304,305.
+//     301,302,303,304,305,
+//     308,314,315,316.
 //     (59·114·115·129·197·221·237·272 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -97,7 +99,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -160,7 +162,9 @@
 //      293 앤서니는 문장의 마지막 절을 발췌해 첫 글자를 대문자로 올렸다. 295 베르길리우스·296 콘래드는 작품 속 인물의 말이라
 //      작가를 저자로 적는다. 296 은 구텐베르크 평문의 「--」 를 「—」 로 적었다.
 //      297 디킨슨·299 윌콕스는 시행을 이어 적었다(86 과 같은 방식). 299 의 「them」 은 앞줄의 배들이라 text.ko 에 드러냈다.
-//      301 볼테르·302 레싱은 작품 속 인물의 말이라 작가를 저자로 적는다. 305 페소아는 다른 이름 히카르두 헤이스로 쓴 시다.)
+//      301 볼테르·302 레싱은 작품 속 인물의 말이라 작가를 저자로 적는다. 305 페소아는 다른 이름 히카르두 헤이스로 쓴 시다.
+//      307 니체·310 와일드는 문장 중간이라 첫 글자를 대문자로 올렸다(310 은 뒤 두 절의 발췌). 309 멜빌·310 와일드·316 실러는 작품 속
+//      인물의 말이라 작가를 저자로 적는다. 311 홈스는 쌍점 앞까지 발췌하고 마침표를 찍었다. 314 는 아우구스티누스가 들은 목소리를 적은 것이다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -180,7 +184,12 @@
 //     291(쾨니히스베르크 강연 1930.9.8 — 독일어 위키인용집의 출처 있는 항목),
 //     293(1906.2.15 연설 — 영어 위키인용집의 출처 있는 항목),
 //     305(『히카르두 헤이스 송시』 — 포르투갈어 위키인용집의 출처 있는 항목),
-//     306(일기 1922.10.14 — 영어 위키인용집의 출처 있는 항목, 『캐서린 맨스필드의 일기』(1927))
+//     306(일기 1922.10.14 — 영어 위키인용집의 출처 있는 항목, 『캐서린 맨스필드의 일기』(1927)),
+//     308(「볼프 폰 칼크로이트 백작을 위한 진혼곡」 마지막 행 — 독일어 위키인용집의 출처 있는 항목, 1931년 인젤판 33쪽),
+//     312(「교회법과 봉건법에 관한 논문」 1765 — 영어 위키인용집의 출처 있는 항목),
+//     313(존 애덤스에게 보낸 편지 1815.6.10 — 영어 위키인용집의 출처 있는 항목),
+//     315(『나의 생각』, 플레이아드판 975쪽 — 프랑스어 위키인용집의 출처 있는 항목),
+//     316(『발렌슈타인의 진영』 11장 — 독일어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -5930,5 +5939,217 @@ const QUOTES = [
     sourceUrl: "https://en.wikiquote.org/wiki/Katherine_Mansfield",
     cited: true,
     tags: ["fear", "freedom", "challenge"],
+  },
+  {
+    id: 307,
+    text: {
+      ko: "언젠가 날기를 배우려는 사람은 먼저 서고 걷고 달리고 기어오르고 춤추는 법을 배워야 한다. 나는 법은 날아서 배워지지 않는다!",
+      en: "He who wisheth one day to fly, must first learn standing and walking and running and climbing and dancing:—one doth not fly into flying!",
+    },
+    author: {
+      ko: "프리드리히 니체",
+      en: "Friedrich Nietzsche",
+    },
+    translator: {
+      en: "Thomas Common",
+      enUrl: "https://www.gutenberg.org/cache/epub/1998/pg1998.txt",
+    },
+    original: "wer einst fliegen lernen will, der muss erst stehn und gehn und laufen und klettern und tanzen lernen:—man erfliegt das Fliegen nicht!",
+    lang: "de",
+    source: {
+      ko: "『차라투스트라는 이렇게 말했다』 3부 「중력의 영에 대하여」 2",
+      en: "*Thus Spoke Zarathustra*, part 3, \"The Spirit of Gravity,\" 2",
+    },
+    year: 1884,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/7205/pg7205.txt",
+    tags: ["preparation", "challenge"],
+  },
+  {
+    id: 308,
+    text: {
+      ko: "누가 승리를 말하는가? 견뎌 내는 것이 전부다.",
+      en: "Who speaks of victory? To endure is everything.",
+    },
+    author: {
+      ko: "라이너 마리아 릴케",
+      en: "Rainer Maria Rilke",
+    },
+    original: "Wer spricht von Siegen? Überstehn ist alles.",
+    lang: "de",
+    source: {
+      ko: "「볼프 폰 칼크로이트 백작을 위한 진혼곡」의 마지막 행",
+      en: "\"Requiem for Wolf Graf von Kalckreuth,\" last line",
+    },
+    year: 1908,
+    sourceUrl: "https://de.wikiquote.org/wiki/Rainer_Maria_Rilke",
+    cited: true,
+    tags: ["despair", "perseverance"],
+  },
+  {
+    id: 309,
+    text: {
+      ko: "무엇이 닥쳐올지 다는 알지 못한다. 그러나 무엇이 오든, 나는 웃으며 맞으러 가겠다.",
+      en: "I know not all that may be coming, but be it what it will, I’ll go to it laughing.",
+    },
+    author: {
+      ko: "허먼 멜빌",
+      en: "Herman Melville",
+    },
+    original: "I know not all that may be coming, but be it what it will, I’ll go to it laughing.",
+    lang: "en",
+    source: {
+      ko: "『모비 딕』 39장, 이등 항해사 스터브의 독백",
+      en: "*Moby-Dick*, ch. 39, soliloquy of Stubb, the second mate",
+    },
+    year: 1851,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+    tags: ["fear", "energy"],
+  },
+  {
+    id: 310,
+    text: {
+      ko: "모든 성인에게는 과거가 있고, 모든 죄인에게는 미래가 있다.",
+      en: "Every saint has a past, and every sinner has a future.",
+    },
+    author: {
+      ko: "오스카 와일드",
+      en: "Oscar Wilde",
+    },
+    original: "every saint has a past, and every sinner has a future.",
+    lang: "en",
+    source: {
+      ko: "『하찮은 여인』 3막, 일링워스 경의 대사",
+      en: "*A Woman of No Importance*, act 3, spoken by Lord Illingworth",
+    },
+    year: 1893,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/854/pg854.txt",
+    tags: ["failure", "hope"],
+  },
+  {
+    id: 311,
+    text: {
+      ko: "세상에서 중요한 것은 우리가 어디에 서 있느냐보다, 어느 방향으로 움직이고 있느냐다.",
+      en: "I find the great thing in this world is not so much where we stand, as in what direction we are moving.",
+    },
+    author: {
+      ko: "올리버 웬들 홈스",
+      en: "Oliver Wendell Holmes Sr.",
+    },
+    original: "I find the great thing in this world is not so much where we stand, as in what direction we are moving",
+    lang: "en",
+    source: {
+      ko: "『아침 식탁의 독재자』 4장",
+      en: "*The Autocrat of the Breakfast-Table*, ch. 4",
+    },
+    year: 1858,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/751/pg751.txt",
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 312,
+    text: {
+      ko: "과감히 읽고, 생각하고, 말하고, 쓰자.",
+      en: "Let us dare to read, think, speak, and write.",
+    },
+    author: {
+      ko: "존 애덤스",
+      en: "John Adams",
+    },
+    original: "Let us dare to read, think, speak, and write.",
+    lang: "en",
+    source: {
+      ko: "「교회법과 봉건법에 관한 논문」",
+      en: "\"A Dissertation on the Canon and Feudal Law\"",
+    },
+    year: 1765,
+    sourceUrl: "https://en.wikiquote.org/wiki/John_Adams",
+    cited: true,
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 313,
+    text: {
+      ko: "나는 책 없이는 살 수 없다.",
+      en: "I cannot live without books.",
+    },
+    author: {
+      ko: "토머스 제퍼슨",
+      en: "Thomas Jefferson",
+    },
+    original: "I cannot live without books.",
+    lang: "en",
+    source: {
+      ko: "존 애덤스에게 보낸 편지, 1815년 6월 10일",
+      en: "Letter to John Adams, 10 June 1815",
+    },
+    kind: "letter",
+    year: 1815,
+    sourceUrl: "https://en.wikiquote.org/wiki/Thomas_Jefferson",
+    cited: true,
+    tags: ["passion"],
+  },
+  {
+    id: 314,
+    text: {
+      ko: "집어 들어 읽어라, 집어 들어 읽어라.",
+      en: "Take it up and read, take it up and read.",
+    },
+    author: {
+      ko: "아우구스티누스",
+      en: "Augustine of Hippo",
+    },
+    original: "tolle lege, tolle lege",
+    lang: "la",
+    source: {
+      ko: "『고백록』 8권 12장 29절, 정원에서 들은 목소리",
+      en: "*Confessions* 8.12.29, the voice heard in the garden",
+    },
+    year: 398,
+    circa: true,
+    sourceUrl: "https://www.thelatinlibrary.com/augustine/conf8.shtml",
+    tags: ["despair", "energy"],
+  },
+  {
+    id: 315,
+    text: {
+      ko: "공부는 내게 삶의 염증을 다스리는 으뜸가는 약이었다. 한 시간의 독서로 가시지 않는 슬픔을 나는 겪어 본 적이 없다.",
+      en: "Study has been for me the sovereign remedy against the disgusts of life; I have never had a sorrow that an hour of reading did not take away.",
+    },
+    author: {
+      ko: "몽테스키외",
+      en: "Montesquieu",
+    },
+    original: "L'étude a été pour moi le souverain remède contre les dégoûts, n'ayant jamais eu de chagrin qu'une heure de lecture ne m'ait ôté.",
+    lang: "fr",
+    source: {
+      ko: "『나의 생각(Mes pensées)』",
+      en: "*Mes pensées* (My Thoughts), published posthumously",
+    },
+    year: 1750,
+    circa: true,
+    sourceUrl: "https://fr.wikiquote.org/wiki/Montesquieu",
+    cited: true,
+    tags: ["despair", "passion"],
+  },
+  {
+    id: 316,
+    text: {
+      ko: "너희가 목숨을 걸지 않으면, 삶은 결코 너희의 것이 되지 않으리라.",
+      en: "And if you do not stake your life, never will life be won by you.",
+    },
+    author: {
+      ko: "프리드리히 실러",
+      en: "Friedrich Schiller",
+    },
+    original: "Und setzet ihr nicht das Leben ein, / nie wird euch das Leben gewonnen sein.",
+    lang: "de",
+    source: {
+      ko: "『발렌슈타인의 진영』 11장, 병사들의 합창",
+      en: "*Wallenstein's Camp*, scene 11, the soldiers' chorus",
+    },
+    year: 1798,
+    sourceUrl: "https://de.wikiquote.org/wiki/Friedrich_Schiller",
+    cited: true,
+    tags: ["challenge", "fear"],
   },
 ];

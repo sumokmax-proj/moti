@@ -1086,4 +1086,44 @@ const QUOTES_CONTEXT = {
     ko: "뉴질랜드에서 태어난 단편 작가 맨스필드가 서른네 번째 생일에 제 일기에 쓴 말이다. 남에게 하는 충고가 아니라 저를 다그치는 소리다. 결핵이 깊어 의사들도 손을 쓰지 못하던 때였다. 며칠 뒤 그는 새로운 삶의 방식을 찾아 프랑스의 한 공동체로 들어갔고, 석 달이 못 되어 세상을 떠났다.",
     en: "The short-story writer Katherine Mansfield, born in New Zealand, wrote this in her journal on her thirty-fourth birthday. It is not advice to anyone else; she is urging herself on. Her tuberculosis was far advanced and the doctors could do little. A few days later she entered a community in France, looking for a new way to live. She died less than three months after.",
   },
+  307: {
+    ko: "차라투스트라의 가장 큰 적은 모든 것을 무겁게 짓누르는 「중력의 영」이다. 그 적을 이기려면 날아야 한다. 그런데 정작 그가 내놓는 가르침은 뜻밖에 소박하다. 서는 것부터 하라는 것이다. 이어서 그는 저도 줄사다리로 창문에 오르고 날랜 다리로 높은 돛대에 올랐다고 말한다. 가벼움에도 밟아야 할 단이 있다.",
+    en: "Zarathustra's great enemy is the \"spirit of gravity,\" which weighs everything down, and the way to beat it is to fly. Yet the teaching he offers is surprisingly modest: begin by standing. He goes on to say how he himself climbed to many a window with rope ladders and up high masts with nimble legs. Even lightness has its rungs.",
+  },
+  308: {
+    ko: "열아홉에 세상을 떠난 젊은 시인을 위해 쓴 긴 시의 마지막 줄이다. 두 사람은 만난 적이 없다. 릴케는 그가 조금만 더 머물렀더라면 하고 안타까워한 끝에, 살아 있는 이들에게 이 말을 남긴다. 이기지 못했다고 스스로를 나무라는 날이 있다. 그런 날에는 오늘을 건너온 것만으로 충분하다.",
+    en: "This is the last line of a long poem for a young poet who died at nineteen. The two had never met. Rilke grieves that he did not stay a little longer, and at the end he leaves these words to those who are still here. There are days when we blame ourselves for not having won. On such a day, to have come through it is enough.",
+  },
+  309: {
+    ko: "선장 에이해브가 흰 고래에게 복수하겠다고 선언하고, 선원들은 그 열기에 휩쓸려 잔을 든다. 그날 밤 돛대를 손보던 이등 항해사 스터브가 혼자 중얼거리는 말이다. 그는 무언가 잘못되어 간다는 것을 이미 알아챘다. 모르고 웃는 것이 아니라 알고도 웃는 것이다. 웃음은 그가 바다에서 배운 용기의 한 모양이다.",
+    en: "Captain Ahab has sworn vengeance on the white whale, and the crew, swept up in it, have drunk to the hunt. That night Stubb, the second mate, mutters this to himself while mending a brace. He has already sensed that something is wrong. He is not laughing because he does not know; he laughs knowing. It is the form his courage takes at sea.",
+  },
+  310: {
+    ko: "원문은 「성인과 죄인의 유일한 차이는」으로 시작한다. 연극에서 이 말을 하는 사람은 매력적이지만 무책임한 귀족이다. 제 허물을 재치로 덮으려는 말인 셈인데, 정작 말은 말한 사람보다 훨씬 좋다. 지금 훌륭한 사람도 부끄러운 날을 지나왔고, 지금 부끄러운 사람에게도 아직 쓰지 않은 날이 남아 있다.",
+    en: "The full line begins, \"The only difference between the saint and the sinner is that...\" The man who says it on stage is a charming, irresponsible lord, using wit to cover his own faults. The words are a good deal better than their speaker. The admirable have shameful days behind them, and the ashamed still have days that no one has written yet.",
+  },
+  311: {
+    ko: "하숙집의 아침 식탁에서 혼자 이야기를 도맡는 사내의 입을 빌려 쓴 수필이다. 쌍점 뒤에 뱃사람 같은 말이 이어진다. 하늘의 항구에 닿으려면 때로는 바람을 타고 때로는 거슬러 가야 하지만, 어쨌든 가야 한다. 떠다녀서도 안 되고 닻을 내리고 있어서도 안 된다. 홈스는 의사이면서 시인이었다.",
+    en: "These essays are spoken by a man who does nearly all the talking at a boarding-house breakfast table. After the colon he goes on like a sailor: to reach the port of heaven we must sail sometimes with the wind and sometimes against it, \"but we must sail, and not drift, nor lie at anchor.\" Holmes was a physician as well as a poet.",
+  },
+  312: {
+    ko: "뒷날 미국의 두 번째 대통령이 되는 애덤스가 스물아홉 살에 신문에 실은 글이다. 영국이 신문과 문서에 세금을 매기려 하던 때였다. 바로 앞 문장은 이렇다. 「그러니 앎의 수단을 다정하고 친절하게 아끼자.」 그가 꼽은 용기의 첫자리에 칼이 아니라 읽기가 있다. 읽는 데에도 용기가 필요하던 때가 있었고, 지금도 그런 곳이 있다.",
+    en: "John Adams, later the second president of the United States, published this in a newspaper at twenty-nine, when Britain was about to tax newspapers and documents. The sentence before it reads, \"Let us tenderly and kindly cherish, therefore, the means of knowledge.\" First on his list of daring acts is not the sword but reading. There were times, and there are still places, where that took courage.",
+  },
+  313: {
+    ko: "미국 의회 도서관이 전쟁으로 불타자, 일흔이 넘은 제퍼슨은 평생 모은 책 육천여 권을 나라에 넘겼다. 도서관은 그 책으로 다시 문을 열었다. 텅 빈 서가 앞에서 그는 오랜 맞수이자 친구인 애덤스에게 이렇게 털어놓고, 처음부터 다시 책을 모으기 시작했다. 나라에 책을 내주고도 책 없이는 못 사는 사람이었다.",
+    en: "When war burned the library of Congress, Jefferson, past seventy, sold the nation the books he had spent his life collecting, more than six thousand volumes, and the library began again with them. Then, facing empty shelves, he confessed this to Adams, his old rival and friend, and started collecting all over again.",
+  },
+  314: {
+    ko: "서른한 살의 아우구스티누스가 삶을 바꾸고 싶은데 바꾸지 못해 정원에서 울고 있었다. 그때 이웃집에서 노래하듯 되풀이하는 목소리가 들렸다. 사내아이인지 여자아이인지도 알 수 없었다. 그는 그 말대로 놓아둔 책을 집어 펼치고, 눈이 처음 닿은 데를 읽었다. 그날로 그의 삶이 바뀌었다. 책이 사람을 부르는 때가 있다.",
+    en: "Augustine, aged thirty-one, was weeping in a garden because he wanted to change his life and could not. From a neighbouring house came a voice, a boy's or a girl's, he could not tell, chanting this over and over. He went back to the book he had left, opened it, and read where his eyes first fell. His life turned that day. There are times when a book calls us.",
+  },
+  315: {
+    ko: "『법의 정신』을 쓴 몽테스키외가 책으로 내지 않고 공책에 적어 둔 말이다. 자신이 어떤 사람인지 스스로 그려 보는 대목이라, 남에게 보이려는 자랑이 아니라 제 몸에 듣는 약을 적어 둔 메모에 가깝다. 이 공책들은 그가 떠나고 백 년도 더 지난 뒤에야 세상에 나왔다. 당신의 한 시간짜리 약은 어느 책인가?",
+    en: "Montesquieu, author of *The Spirit of the Laws*, wrote this in private notebooks, in a passage where he sketches his own character. It reads less like a boast than a note of which medicine works for him. The notebooks were not published until more than a hundred years after his death. Which book is your one-hour remedy?",
+  },
+  316: {
+    ko: "삼십년 전쟁의 군대 막사에서 병사들이 한목소리로 부르는 노래의 끝이다. 정작 주인공인 장군은 이 연극에 나타나지 않는다. 병사들에게 이 말은 비유가 아니었다. 하지만 노래는 막사를 떠나 오래 불리며 뜻이 넓어졌다. 삶은 아껴 두기만 해서는 내 것이 되지 않는다. 무엇엔가 걸어 본 만큼 내 것이 된다.",
+    en: "It closes a song the soldiers sing together in a camp of the Thirty Years' War; the general the plays are named for never appears in this one. For the soldiers it was no figure of speech. But the song left the camp, and as people went on singing it the meaning widened. A life only kept safe does not become ours. It is ours to the extent that we have staked it on something.",
+  },
 };
