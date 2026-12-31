@@ -1246,4 +1246,44 @@ const QUOTES_CONTEXT = {
     ko: "헤라클레이토스의 책은 사라지고 남의 글에 인용된 토막들만 남았다. 이 토막은 뒤가 이렇게 이어진다. 그것은 찾아낼 길도 다가갈 길도 없는 것이기 때문이다. 길이 없다면 찾지 말라는 말이 나올 법한데 그는 거꾸로 말한다. 길이 없으니 더욱 바라야 한다고. 옛사람들도 그의 말이 어렵다며 「어두운 사람」이라고 불렀다.",
     en: "The book of Heraclitus is lost; only pieces quoted by others remain. This one goes on: \"for it cannot be searched out and there is no way to it.\" We might expect him to say, then, that there is no use looking. He says the reverse: because there is no path, you have to hope. Even the ancients found him hard and called him \"the Obscure.\"",
   },
+  347: {
+    ko: "로마의 정치가 키케로가 벗이자 이름난 학자인 바로에게 쓴 짧은 편지의 끝이다. 바로 앞은 이렇다. 네가 오지 않으면 우리가 달려가겠다. 곧 놀러 갈 테니 책과 뜰만 있으면 된다는 말이다. 나라가 내전으로 뒤집히고 그의 정치 생명도 저물어 가던 해였다. 바깥이 어지러울수록 그가 바란 것은 단출해졌다.",
+    en: "This closes a short letter from the Roman statesman Cicero to his friend Varro, a famous scholar. Just before it he writes: if you do not come to us, we will run to you. We are coming to visit, he means, and books and a garden will be enough. Civil war had turned the state upside down that year and his own career was fading. The more troubled the world outside, the simpler his wishes became.",
+  },
+  348: {
+    ko: "이어지는 말은 이렇다. 좋은 때에도 지나친 기쁨을 다스린 마음을 지켜라, 언젠가는 떠날 델리우스여. 라틴어의 「어려운」은 본디 「가파른」이라는 뜻이고, 「평정한」은 「평평한」이라는 뜻이다. 비탈에 섰을 때 마음만은 평평하게 두라는 그림이 말 속에 숨어 있다. 그러고서 시인은 소나무 그늘로 술을 내오라고 한다.",
+    en: "It goes on: and in good times too, keep a mind that has tempered its excess of joy, Dellius, for you will one day die. In Latin the word for \"hard\" first meant \"steep,\" and the word for \"calm\" first meant \"level.\" A picture is hidden in the words: when you stand on a slope, keep your mind on the flat. Then the poet calls for wine to be brought out into the shade of a pine.",
+  },
+  349: {
+    ko: "천국을 노래하기에 앞서 단테는 시의 신에게 힘을 빌려 달라고 청한다. 제가 다 해내겠다고는 하지 않는다. 바로 뒤에 그는 말한다. 어쩌면 내 뒤에 더 나은 목소리들이 나올지도 모른다고. 『신곡』이라는 거대한 불길을 다 피워 갈 무렵에도 그는 제 시를 작은 불씨로 여겼다. 나머지는 뒤에 올 사람들의 몫으로 두었다.",
+    en: "Before he sings of heaven, Dante asks the god of poetry to lend him strength. He does not claim that he will manage it all. Right after this line he says: perhaps, following me, better voices will pray. Even as he was bringing the great blaze of the *Divine Comedy* to its last part, he called his poem a little spark, and left the rest to those who would come after.",
+  },
+  350: {
+    ko: "레오나르도가 늘 지니고 다니던 작은 공책에 적은 말이다. 그에게도 스승이 있었다. 전기 작가 바사리는 이런 일화를 전한다. 스승 베로키오의 그림에 어린 레오나르도가 천사 하나를 그려 넣었는데, 그 천사가 너무 뛰어나서 스승이 다시는 붓을 들지 않았다고. 제자가 넘어서는 것이야말로 스승에게는 가장 큰 보답이다.",
+    en: "Leonardo wrote this in one of the small notebooks he carried with him. He too had a master. The biographer Vasari tells how the young Leonardo painted a single angel in a picture by his teacher Verrocchio, and how the angel was so much the finest thing in it that Verrocchio never touched colours again. To be surpassed by a pupil may be the best thanks a teacher can get.",
+  },
+  351: {
+    ko: "점치는 원숭이를 보고 감탄한 돈키호테가 하는 말이다. 많이 읽고 다닌 덕에 이런 신기한 것도 제 눈으로 본다는 것이다. 사실 그 원숭이는 속임수였고, 그는 보기 좋게 속았다. 세르반테스다운 장난이다. 그래도 말은 틀리지 않았다. 방 안에서 책만 읽던 사람이 길에 나서지 않았다면, 이 이야기도 없었을 테니까.",
+    en: "Don Quixote says this in wonder at a fortune-telling ape: thanks to his reading and his travels, he can see even such marvels with his own eyes. The ape, in fact, is a trick, and he has been neatly fooled. It is a joke very like Cervantes. The words are none the less true. If the man who sat in his room reading had never taken to the road, there would be no story at all.",
+  },
+  352: {
+    ko: "스페인어로 네 낱말뿐인 시 한 편이다. 마지막 낱말 「토다비아」는 「여전히」이면서 「아직」이다. 오늘은 여전히 여기 있고, 오늘은 아직 끝나지 않았다. 마차도는 학교에서 말을 가르치며 이런 짧은 노래를 많이 지었다. 늦었다는 생각이 들 때 이 네 낱말을 외워 두면 좋다. 오늘 안에 있는 한, 아직이다.",
+    en: "In Spanish the whole poem is four words. The last, *todavía*, means both \"still\" and \"yet\": today is still here, and today is not yet over. Machado taught languages in schools and wrote many tiny songs like this. The four words are worth learning by heart for the days when you think it is too late. As long as you are inside today, there is still time.",
+  },
+  353: {
+    ko: "성탄절에 옛 친구에게 보낸 편지에서 플로베르는 「예술가를 위한 규칙」이라며 이 말을 적었다. 『보바리 부인』의 작가는 시골집에서 날마다 같은 시간에 책상에 앉아, 한 문장을 붙들고 며칠을 보내기도 했다. 멋진 작품은 멋대로 사는 데서 나온다고들 한다. 그는 거꾸로 말한다. 거센 것은 글에 쓰도록 아껴 두라고.",
+    en: "In a Christmas letter to an old friend, Flaubert set this down as \"a rule for artists.\" The author of *Madame Bovary* sat at his desk in a country house at the same hours every day and could spend days on a single sentence. People like to think that wild work comes from wild living. He says the opposite: save the wildness for the page.",
+  },
+  354: {
+    ko: "왜 그렇게 자기 이야기만 쓰느냐는 비난에 대한 대답이다. 건축가가 건축을 말하듯, 나는 내가 가장 잘 아는 일인 사는 일을 말한다는 것이다. 이 글에서 그는 말에서 떨어져 죽을 뻔했던 날을 자세히 들려준다. 명함에 무어라 적혀 있든 우리도 모두 같은 일을 하고 있다. 그리고 그 기술은 날마다 조금씩 는다.",
+    en: "This is his answer to those who complained that he wrote only about himself. Let the architect speak of building; I speak of the work I know best, which is living. In the same essay he tells in detail of the day he was thrown from his horse and nearly died. Whatever it says on our business cards, we are all in the same trade. And it is a craft in which we can get a little better every day.",
+  },
+  355: {
+    ko: "사랑 이야기에 자주 인용되지만, 파스칼은 믿음을 두고 말했다. 신을 느끼는 것은 마음이지 이성이 아니라는 것이다. 그렇다고 이성을 얕본 사람은 아니다. 그는 열아홉 살 무렵 계산기를 만든 수학자이고, 사람을 「생각하는 갈대」라고 불렀다. 이성을 끝까지 써 본 사람이 그 바깥에도 까닭이 있다고 말하기에 더 귀 기울이게 된다.",
+    en: "It is often quoted about love, but Pascal was speaking of faith: it is the heart that feels God, he says, and not reason. Not that he thought little of reason. He was a mathematician who built a calculating machine at about nineteen, and he called man \"a thinking reed.\" It is because he had used reason to its limits that we listen when he says there are reasons beyond it.",
+  },
+  356: {
+    ko: "모르겐슈테른은 우스꽝스러운 말놀이 시로 독일 사람들을 웃긴 시인이다. 하지만 이 시는 그가 오래 앓던 결핵으로 세상을 떠난 해에 나온 마지막 시집에 있다. 시집 제목이 『우리는 길을 찾았다』다. 열심히 걷는데도 자꾸 같은 자리로 돌아온다면, 더 빨리 걸을 일이 아니다. 잠깐 멈춰서 어디로 가려는지 물을 일이다.",
+    en: "Morgenstern made Germany laugh with his nonsense verse. This poem, though, is from his last collection, published in the year he died of the tuberculosis he had long carried. The book is called *We Found a Path*. If you walk hard and keep coming back to the same spot, the answer is not to walk faster. It is to stop for a moment and ask where you mean to go.",
+  },
 };

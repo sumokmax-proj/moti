@@ -11,7 +11,7 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 347
+// 다음 id: 357
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (53개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (58개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -81,8 +81,13 @@
 //       id 340 페리클레스 Richard Crawley
 //       id 342 에픽테토스 Thomas Wentworth Higginson
 //       id 343 마르쿠스 아우렐리우스 George Long
+//       id 349 단테 알리기에리 Henry Wadsworth Longfellow
+//       id 350 레오나르도 다 빈치 Jean Paul Richter
+//       id 351 미겔 데 세르반테스 John Ormsby
+//       id 354 미셸 드 몽테뉴 Charles Cotton
+//       id 355 블레즈 파스칼 William Finlayson Trotter
 //
-//  3) 자체 번역 (134개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (139개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -99,7 +104,8 @@
 //     308,314,315,316,
 //     321,322,323,324,325,326,
 //     327,328,329,330,331,332,333,334,335,336,
-//     337,338,341,344,345,346.
+//     337,338,341,344,345,346,
+//     347,348,352,353,356.
 //     (59·114·115·129·197·221·237·272·335 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -110,7 +116,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344, 347~349, 351, 353~354
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -181,7 +187,9 @@
 //      330 체호프는 작품 속 인물의 말이라 작가를 저자로 적는다. 332 샤우키는 『아르리살라』 691호가 인용한 시구로 대조했다. 334 응우옌꽁쯔는 베트남어 원문이라 vi 도 원문 그대로다.
 //      335 김천택은 위키문헌의 옛 표기를 original 에 두고 띄어 적었으며, text.ko 는 표준 표기와 요즘 말로 적었다(221 과 같다). 336 후쿠자와는 「と言えり(라고 한다)」 앞까지 발췌했다.
 //      339 세네카는 앞부분을 발췌했다. 340 페리클레스는 투키디데스가 기록한 추도 연설로, 말한 사람을 저자로 적는다(187 과 같은 방식). 문장의 가운데를 발췌했고
-//      Crawley 영역도 같은 구간이라 첫 글자를 대문자로 올렸다. 343 은 「τὸ」 로 묶인 명사구 전체다. 344 테오크리토스는 목자의 말이라 작가를 저자로 적는다.)
+//      Crawley 영역도 같은 구간이라 첫 글자를 대문자로 올렸다. 343 은 「τὸ」 로 묶인 명사구 전체다. 344 테오크리토스는 목자의 말이라 작가를 저자로 적는다.
+//      349 단테는 비유의 첫 행만 발췌했다. 351 세르반테스는 돈키호테의 말이라 작가를 저자로 적는다.
+//      354 몽테뉴는 옛 철자(mestier) 그대로다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -211,7 +219,11 @@
 //     328(「Contra spem spero!」 — 우크라이나어 위키인용집의 출처 있는 항목),
 //     333(『리쿠테이 모하란』 2부 48 — 히브리어 위키인용집의 출처 있는 항목),
 //     345(파포스 『수학 집성』 8권이 전하는 말 — 영어 위키인용집의 출처 있는 항목),
-//     346(단편 B18 — 영어 위키인용집의 출처 있는 항목, 칸(Kahn) 『헤라클레이토스의 기예와 사상』 105쪽)
+//     346(단편 B18 — 영어 위키인용집의 출처 있는 항목, 칸(Kahn) 『헤라클레이토스의 기예와 사상』 105쪽),
+//     350(수기, 포스터 코덱스 III — 이탈리아어 위키인용집의 출처 있는 항목),
+//     352(『새로운 노래』 CLXI — 스페인어 위키인용집의 출처 있는 항목),
+//     355(『팡세』 — 프랑스어 위키인용집의 출처 있는 항목(갈리마르판 397)),
+//     356(『우리는 길을 찾았다』 40쪽 — 독일어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -6835,5 +6847,235 @@ const QUOTES = [
     sourceUrl: "https://en.wikiquote.org/wiki/Heraclitus",
     cited: true,
     tags: ["hope", "challenge"],
+  },
+  {
+    id: 347,
+    text: {
+      ko: "서재에 정원까지 있다면, 모자란 것은 아무것도 없을 것이다.",
+      en: "If you have a garden in your library, nothing will be lacking.",
+    },
+    author: {
+      ko: "키케로",
+      en: "Cicero",
+    },
+    original: "si hortum in bibliotheca habes, deerit nihil.",
+    lang: "la",
+    source: {
+      ko: "바로에게 보낸 편지, 『친구들에게 보낸 편지』 9권 4",
+      en: "Letter to Varro, *Letters to Friends* 9.4",
+    },
+    kind: "letter",
+    year: -46,
+    sourceUrl: "https://www.thelatinlibrary.com/cicero/fam9.shtml",
+    tags: ["meaning"],
+  },
+  {
+    id: 348,
+    text: {
+      ko: "어려운 때에 평정한 마음을 지킬 것을 기억하라.",
+      en: "Remember to keep a level mind when the way is steep.",
+    },
+    author: {
+      ko: "호라티우스",
+      en: "Horace",
+    },
+    original: "Aequam memento rebus in arduis / servare mentem",
+    lang: "la",
+    source: {
+      ko: "『송가』 2권 3",
+      en: "*Odes* 2.3",
+    },
+    year: -23,
+    sourceUrl: "https://www.thelatinlibrary.com/horace/carm2.shtml",
+    tags: ["challenge", "despair"],
+  },
+  {
+    id: 349,
+    text: {
+      ko: "작은 불씨 하나에 큰 불길이 뒤따른다.",
+      en: "A little spark is followed by great flame.",
+    },
+    author: {
+      ko: "단테 알리기에리",
+      en: "Dante Alighieri",
+    },
+    translator: {
+      en: "Henry Wadsworth Longfellow",
+      enUrl: "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+    },
+    original: "Poca favilla gran fiamma seconda",
+    lang: "it",
+    source: {
+      ko: "『신곡』 천국편 1곡 34행",
+      en: "*Divine Comedy*, Paradiso 1.34",
+    },
+    year: 1320,
+    circa: true,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1012/pg1012.txt",
+    tags: ["energy", "hope"],
+  },
+  {
+    id: 350,
+    text: {
+      ko: "스승을 뛰어넘지 못하는 제자는 딱한 제자다.",
+      en: "He is a poor disciple who does not excel his master.",
+    },
+    author: {
+      ko: "레오나르도 다 빈치",
+      en: "Leonardo da Vinci",
+    },
+    translator: {
+      en: "Jean Paul Richter",
+      enUrl: "https://www.gutenberg.org/cache/epub/5000/pg5000.txt",
+    },
+    original: "Tristo è quel discepolo che non avanza il suo maestro.",
+    lang: "it",
+    source: {
+      ko: "수기, 포스터 코덱스 III",
+      en: "Notebooks, Codex Forster III",
+    },
+    kind: "diary",
+    year: 1493,
+    circa: true,
+    sourceUrl: "https://it.wikiquote.org/wiki/Leonardo_da_Vinci",
+    cited: true,
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 351,
+    text: {
+      ko: "많이 읽고 많이 다니는 사람은 많이 보고 많이 안다.",
+      en: "He who reads much and travels much sees and knows a great deal.",
+    },
+    author: {
+      ko: "미겔 데 세르반테스",
+      en: "Miguel de Cervantes",
+    },
+    translator: {
+      en: "John Ormsby",
+      enUrl: "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+    },
+    original: "el que lee mucho y anda mucho, vee mucho y sabe mucho",
+    lang: "es",
+    source: {
+      ko: "『돈키호테』 2부 25장, 돈키호테의 말",
+      en: "*Don Quixote*, part 2, ch. 25, spoken by Don Quixote",
+    },
+    year: 1615,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2000/pg2000.txt",
+    tags: ["preparation", "energy"],
+  },
+  {
+    id: 352,
+    text: {
+      ko: "오늘은 언제나 아직이다.",
+      en: "Today is always still.",
+    },
+    author: {
+      ko: "안토니오 마차도",
+      en: "Antonio Machado",
+    },
+    original: "Hoy es siempre todavía.",
+    lang: "es",
+    source: {
+      ko: "『새로운 노래』, 「격언과 노래」 8",
+      en: "*New Songs* (Nuevas canciones), \"Proverbs and Songs\" 8",
+    },
+    year: 1924,
+    sourceUrl: "https://es.wikiquote.org/wiki/Antonio_Machado",
+    cited: true,
+    tags: ["hope", "energy"],
+  },
+  {
+    id: 353,
+    text: {
+      ko: "삶에서는 규칙적이고 시민처럼 평범하라. 그래야 작품에서 거세고 독창적일 수 있다.",
+      en: "Be regular in your life and ordinary like a bourgeois, so that you may be violent and original in your works.",
+    },
+    author: {
+      ko: "귀스타브 플로베르",
+      en: "Gustave Flaubert",
+    },
+    original: "soyez réglé dans votre vie et ordinaire comme un bourgeois, afin d’être violent et original dans vos œuvres.",
+    lang: "fr",
+    source: {
+      ko: "테넌트 부인에게 보낸 편지, 1876년 12월 25일",
+      en: "Letter to Madame Tennant, 25 December 1876",
+    },
+    kind: "letter",
+    year: 1876,
+    sourceUrl: "https://fr.wikisource.org/wiki/Correspondance_de_Gustave_Flaubert/Tome_7/1628",
+    tags: ["passion", "preparation"],
+  },
+  {
+    id: 354,
+    text: {
+      ko: "내 직업이자 내 기술은, 사는 것이다.",
+      en: "My trade and art is to live.",
+    },
+    author: {
+      ko: "미셸 드 몽테뉴",
+      en: "Michel de Montaigne",
+    },
+    translator: {
+      en: "Charles Cotton",
+      enUrl: "https://www.gutenberg.org/cache/epub/3600/pg3600.txt",
+    },
+    original: "Mon mestier et mon art, c’est vivre.",
+    lang: "fr",
+    source: {
+      ko: "『수상록』 2권 6장 「연습에 대하여」",
+      en: "*Essays* 2.6, \"Use Makes Perfect\"",
+    },
+    year: 1590,
+    circa: true,
+    sourceUrl: "https://fr.wikisource.org/wiki/Essais/Livre_II/Chapitre_6",
+    tags: ["meaning", "passion"],
+  },
+  {
+    id: 355,
+    text: {
+      ko: "마음에는 이성이 알지 못하는 저만의 까닭이 있다.",
+      en: "The heart has its reasons, which reason does not know.",
+    },
+    author: {
+      ko: "블레즈 파스칼",
+      en: "Blaise Pascal",
+    },
+    translator: {
+      en: "William Finlayson Trotter",
+      enUrl: "https://www.gutenberg.org/cache/epub/18269/pg18269.txt",
+    },
+    original: "Le cœur a ses raisons que la raison ne connaît point.",
+    lang: "fr",
+    source: {
+      ko: "『팡세』 단장 277 (브룅슈빅판)",
+      en: "*Pensées* 277 (Brunschvicg)",
+    },
+    year: 1670,
+    sourceUrl: "https://fr.wikiquote.org/wiki/Blaise_Pascal",
+    cited: true,
+    tags: ["passion", "meaning"],
+  },
+  {
+    id: 356,
+    text: {
+      ko: "목적지를 모르는 사람은 길을 가질 수 없다. 평생 같은 동그라미를 맴돌게 된다.",
+      en: "Whoever does not know the goal cannot have the way, and will trot around the same circle all life long.",
+    },
+    author: {
+      ko: "크리스티안 모르겐슈테른",
+      en: "Christian Morgenstern",
+    },
+    original: "Wer vom Ziel nicht weiß, / kann den Weg nicht haben, / wird im selben Kreis / all sein Leben traben.",
+    lang: "de",
+    source: {
+      ko: "『우리는 길을 찾았다』(1914) 40쪽",
+      en: "*Wir fanden einen Pfad* (We Found a Path, 1914), p. 40",
+    },
+    year: 1914,
+    sourceUrl: "https://de.wikiquote.org/wiki/Christian_Morgenstern",
+    cited: true,
+    tags: ["preparation", "meaning"],
   },
 ];
