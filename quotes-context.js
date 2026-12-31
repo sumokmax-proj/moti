@@ -1286,4 +1286,44 @@ const QUOTES_CONTEXT = {
     ko: "모르겐슈테른은 우스꽝스러운 말놀이 시로 독일 사람들을 웃긴 시인이다. 하지만 이 시는 그가 오래 앓던 결핵으로 세상을 떠난 해에 나온 마지막 시집에 있다. 시집 제목이 『우리는 길을 찾았다』다. 열심히 걷는데도 자꾸 같은 자리로 돌아온다면, 더 빨리 걸을 일이 아니다. 잠깐 멈춰서 어디로 가려는지 물을 일이다.",
     en: "Morgenstern made Germany laugh with his nonsense verse. This poem, though, is from his last collection, published in the year he died of the tuberculosis he had long carried. The book is called *We Found a Path*. If you walk hard and keep coming back to the same spot, the answer is not to walk faster. It is to stop for a moment and ask where you mean to go.",
   },
+  357: {
+    ko: "시는 가벼운 걸음으로 시작한다. 두 발로, 홀가분한 마음으로 나는 열린 길에 나선다. 건강하고 자유롭고 세상은 내 앞에 있다. 그러고는 이 말이다. 다음 줄에서 그는 더는 징징대지도 미루지도 않겠다고, 아무것도 모자라지 않다고 한다. 길에 나서기도 전에 다 가진 사람처럼 말한다. 행운을 기다리는 동안 우리는 문 안에 서 있다.",
+    en: "The poem sets out with a light step: afoot and light-hearted I take to the open road, healthy, free, the world before me. Then comes this. In the next line he says he will whimper no more, postpone no more, and needs nothing. He talks like someone who has everything before the journey has even begun. While we wait for good fortune, we are still standing indoors.",
+  },
+  358: {
+    ko: "어려운 책의 마지막에 이르러 칸트는 고개를 든다. 이어서 그는 말한다. 셀 수 없는 별들 앞에서 나는 한 점에 지나지 않는 하찮은 존재다. 그러나 내 안의 법칙은 나를 한없이 드높인다. 작아지는 느낌과 커지는 느낌이 한 사람 안에 함께 있다. 오늘 밤 하늘을 한 번 올려다보자. 둘 다 아직 거기 있다.",
+    en: "At the end of a difficult book Kant lifts his eyes. The countless stars, he goes on, make me feel as nothing, a creature on a speck in the universe; the law within me raises my worth without limit. Feeling small and feeling great live together in the same person. Look up at the sky tonight. Both are still there.",
+  },
+  359: {
+    ko: "바로 앞은 「덕의 유일한 보상은 덕이다」다. 이어서 에머슨은 말한다. 남의 집에 들어간다고 그 사람에게 가까워지는 것은 아니라고. 소개를 받고 예의를 차리는 것으로는 닿지 못하는 데가 있다는 것이다. 곁에 아무도 없는 것 같은 날에는 기다리기 쉽다. 이 문장은 차례를 바꾼다. 먼저 되어 주어라.",
+    en: "Just before this comes \"The only reward of virtue is virtue.\" Emerson goes on: you do not come nearer to a man by getting into his house. There is a place that introductions and good manners do not reach. On days when it seems no one is beside us, it is easy to wait. This sentence turns the order round. Be one first.",
+  },
+  360: {
+    ko: "오스트리아의 작가 에브너에셴바흐는 오랫동안 희곡을 썼지만 무대에서 번번이 혹평을 받았다. 소설과 짧은 경구로 이름을 얻은 것은 쉰 살 무렵이다. 그사이에 시계 만드는 기술까지 배운 사람이다. 재능이 있는지 없는지는 앉아서 따져 봐야 끝이 없다. 서툴더라도 한번 해 보면, 그것이 증거의 첫 줄이 된다.",
+    en: "The Austrian writer Ebner-Eschenbach spent long years writing plays that the critics tore apart. She made her name with stories and short sayings only at around fifty, and along the way she had even trained as a watchmaker. Whether we have talent is a question with no end if we argue it sitting down. Do the thing once, however clumsily, and you have the first line of the proof.",
+  },
+  361: {
+    ko: "시인이자 농부였던 헤시오도스가 유산 문제로 다툰 동생 페르세스를 타이르는 시다. 바로 앞에서 그는 나쁜 것은 떼로 얻을 수 있다고 말한다. 길이 평탄하고 아주 가까이 살기 때문이다. 좋은 것으로 가는 길이 거칠다는 말은 누구나 한다. 그가 보탠 것은 「처음에는」이라는 한마디다. 거친 것은 처음이다.",
+    en: "Hesiod, a poet and a farmer, wrote this to admonish his brother Perses, with whom he had quarrelled over their inheritance. Badness, he says just before, can be had in heaps: the road to her is smooth and she lives very near. Anyone can tell you that the way to something good is rough. What he adds is \"at the first.\" The rough part is the beginning.",
+  },
+  362: {
+    ko: "결혼식 날, 사랑하는 사람에게 이미 아내가 있다는 것이 드러난다. 그는 함께 떠나자고 매달리고, 제인의 마음속에서도 감정이 소리친다. 세상에 누가 너를 아끼느냐, 네가 무엇을 하든 누가 다치느냐고. 이 말은 그에 대한 대답이다. 제인은 새벽에 거의 빈손으로 그 집을 나선다. 갈 곳이 없었지만, 자신은 잃지 않았다.",
+    en: "On what was to be her wedding day, Jane has learned that the man she loves already has a wife. He begs her to go away with him, and inside her Feeling cries out too: who in the world cares for you, and who will be hurt by what you do? This is her answer. At dawn she leaves the house with almost nothing. She has nowhere to go, but she has not lost herself.",
+  },
+  363: {
+    ko: "프로이트는 사람이 얼마나 충동에 끌려다니는지를 누구보다 많이 본 의사다. 바로 앞에서도 그는 지성이 충동에 견주면 힘이 없다고 인정한다. 그러나 이 약함에는 무언가 특별한 데가 있다며 이 말을 한다. 셀 수 없이 거절당한 끝에, 결국은 귀 기울이는 사람을 얻는다는 것이다. 큰 소리가 늘 오래가는 것은 아니다.",
+    en: "Freud was a doctor who had seen better than most how impulse drags people about. Just before this he grants that the intellect is powerless beside our drives. But there is something special about this weakness, he says, and then writes these words. After countless rejections, it does in the end find someone to listen. The loudest voice is not always the one that lasts.",
+  },
+  364: {
+    ko: "워싱턴은 노예로 태어나 자유를 얻고, 흑인 학생들을 위한 학교를 세웠다. 원문에는 「피부색이 어떠하든」이라는 말이 더 있다. 그는 미움이 약한 사람을 짓누르는 쪽도 약하게 만든다는 것을 스승에게서 배웠다고 한다. 미워할 까닭이 없어서 한 말이 아니다. 까닭이 넘치는 사람이, 제 영혼의 크기만은 남이 정하지 못하게 했다.",
+    en: "Washington was born into slavery, won his freedom and founded a school for Black students. From his own teacher, he says, he learned that great men cultivate love, and that to oppress the unfortunate makes the oppressor weak. He did not say this because he had no reason to hate. He had reasons enough. He would not let anyone else decide the size of his soul.",
+  },
+  365: {
+    ko: "어릴 때는 풀밭도 시냇물도 천상의 빛을 두른 것처럼 보였다. 어른이 된 시인은 그 빛이 사라졌음을 안다. 시는 그것이 돌아온다고 약속하지 않는다. 대신 남은 것들을 꼽는다. 함께 느끼는 마음, 괴로움에서 솟아난 위로가 되는 생각, 세월이 가져다주는 지혜. 영화 「초원의 빛」의 제목이 여기서 나왔다.",
+    en: "As a child he saw meadow and stream dressed in a heavenly light. Now a grown man, the poet knows that the light has gone, and the poem does not promise that it will come back. Instead he counts what is left: the sympathy we were born with, the soothing thoughts that spring out of human suffering, the years that bring wisdom. The film *Splendor in the Grass* takes its title from here.",
+  },
+  366: {
+    ko: "사냥에서 돌아오던 길, 개가 둥지에서 떨어진 새끼 참새에게 다가간다. 그때 어미 새가 나무에서 돌멩이처럼 개의 코앞으로 떨어진다. 온몸을 떨면서도 제 몸으로 새끼를 가린다. 개가 멈칫하고 물러선다. 시인은 개를 불러 자리를 뜨며, 사랑은 죽음보다도 죽음의 두려움보다도 강하다고 생각한다. 이 말이 그 끝이다.",
+    en: "On the way home from hunting, his dog creeps up to a young sparrow fallen from its nest. Suddenly an old bird drops like a stone from a tree, right in front of the dog's jaws, and shields the little one with its own trembling body. The dog stops and backs away. The poet calls it off and leaves, thinking that love is stronger than death and the fear of death. This is the last line.",
+  },
 };

@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 357
+// 다음 id: 367
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (123개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (128개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (58개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (59개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -86,8 +86,9 @@
 //       id 351 미겔 데 세르반테스 John Ormsby
 //       id 354 미셸 드 몽테뉴 Charles Cotton
 //       id 355 블레즈 파스칼 William Finlayson Trotter
+//       id 358 임마누엘 칸트 Thomas Kingsmill Abbott
 //
-//  3) 자체 번역 (139개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (143개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -105,7 +106,8 @@
 //     321,322,323,324,325,326,
 //     327,328,329,330,331,332,333,334,335,336,
 //     337,338,341,344,345,346,
-//     347,348,352,353,356.
+//     347,348,352,353,356,
+//     360,361,363,366.
 //     (59·114·115·129·197·221·237·272·335 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -116,7 +118,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344, 347~349, 351, 353~354
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344, 347~349, 351, 353~354, 357, 359, 361~362, 364~366
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -189,7 +191,9 @@
 //      339 세네카는 앞부분을 발췌했다. 340 페리클레스는 투키디데스가 기록한 추도 연설로, 말한 사람을 저자로 적는다(187 과 같은 방식). 문장의 가운데를 발췌했고
 //      Crawley 영역도 같은 구간이라 첫 글자를 대문자로 올렸다. 343 은 「τὸ」 로 묶인 명사구 전체다. 344 테오크리토스는 목자의 말이라 작가를 저자로 적는다.
 //      349 단테는 비유의 첫 행만 발췌했다. 351 세르반테스는 돈키호테의 말이라 작가를 저자로 적는다.
-//      354 몽테뉴는 옛 철자(mestier) 그대로다.)
+//      354 몽테뉴는 옛 철자(mestier) 그대로다.
+//      358 칸트는 위키인용집의 문구로 대조하고 영역은 Abbott 을 썼다.
+//      362 는 제인의 말이라 작가를 저자로 적는다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -223,7 +227,10 @@
 //     350(수기, 포스터 코덱스 III — 이탈리아어 위키인용집의 출처 있는 항목),
 //     352(『새로운 노래』 CLXI — 스페인어 위키인용집의 출처 있는 항목),
 //     355(『팡세』 — 프랑스어 위키인용집의 출처 있는 항목(갈리마르판 397)),
-//     356(『우리는 길을 찾았다』 40쪽 — 독일어 위키인용집의 출처 있는 항목)
+//     356(『우리는 길을 찾았다』 40쪽 — 독일어 위키인용집의 출처 있는 항목),
+//     358(『실천이성비판』 맺음말 — 독일어 위키인용집의 출처 있는 항목),
+//     360(『아포리즘』 — 독일어 위키인용집의 출처 있는 항목(레클람판 10쪽)),
+//     363(『환상의 미래』 10장(1927) 87쪽 — 독일어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -7077,5 +7084,213 @@ const QUOTES = [
     sourceUrl: "https://de.wikiquote.org/wiki/Christian_Morgenstern",
     cited: true,
     tags: ["preparation", "meaning"],
+  },
+  {
+    id: 357,
+    text: {
+      ko: "이제부터 나는 행운을 바라지 않는다. 나 자신이 행운이다.",
+      en: "Henceforth I ask not good-fortune, I myself am good-fortune.",
+    },
+    author: {
+      ko: "월트 휘트먼",
+      en: "Walt Whitman",
+    },
+    original: "Henceforth I ask not good-fortune, I myself am good-fortune",
+    lang: "en",
+    source: {
+      ko: "『풀잎』 「열린 길의 노래」 1",
+      en: "*Leaves of Grass*, \"Song of the Open Road,\" 1",
+    },
+    year: 1856,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1322/pg1322.txt",
+    tags: ["freedom", "energy"],
+  },
+  {
+    id: 358,
+    text: {
+      ko: "자주, 오래 생각할수록 늘 새롭고 더 큰 감탄과 경외로 마음을 채우는 것이 둘 있다. 내 머리 위의 별이 빛나는 하늘과 내 안의 도덕 법칙이다.",
+      en: "Two things fill the mind with ever new and increasing admiration and awe, the oftener and the more steadily we reflect on them: the starry heavens above and the moral law within.",
+    },
+    author: {
+      ko: "임마누엘 칸트",
+      en: "Immanuel Kant",
+    },
+    translator: {
+      en: "Thomas Kingsmill Abbott",
+      enUrl: "https://www.gutenberg.org/cache/epub/5683/pg5683.txt",
+    },
+    original: "Zwei Dinge erfüllen das Gemüt mit immer neuer und zunehmender Bewunderung und Ehrfurcht, je öfter und anhaltender sich das Nachdenken damit beschäftigt: Der bestirnte Himmel über mir, und das moralische Gesetz in mir.",
+    lang: "de",
+    source: {
+      ko: "『실천이성비판』 맺음말",
+      en: "*Critique of Practical Reason*, Conclusion",
+    },
+    year: 1788,
+    sourceUrl: "https://de.wikiquote.org/wiki/Immanuel_Kant",
+    cited: true,
+    tags: ["meaning"],
+  },
+  {
+    id: 359,
+    text: {
+      ko: "벗을 얻는 유일한 길은 스스로 벗이 되는 것이다.",
+      en: "the only way to have a friend is to be one.",
+    },
+    author: {
+      ko: "랠프 월도 에머슨",
+      en: "Ralph Waldo Emerson",
+    },
+    original: "the only way to have a friend is to be one.",
+    lang: "en",
+    source: {
+      ko: "『에세이 1집』 「우정」",
+      en: "*Essays: First Series*, \"Friendship\"",
+    },
+    year: 1841,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2944/pg2944.txt",
+    tags: ["challenge", "meaning"],
+  },
+  {
+    id: 360,
+    text: {
+      ko: "할 수 있다는 증거는 하나뿐이다. 하는 것이다.",
+      en: "For ability there is only one proof: doing.",
+    },
+    author: {
+      ko: "마리 폰 에브너에셴바흐",
+      en: "Marie von Ebner-Eschenbach",
+    },
+    original: "Für das Können gibt es nur einen Beweis: das Tun",
+    lang: "de",
+    source: {
+      ko: "『아포리즘』",
+      en: "*Aphorisms* (Aphorismen)",
+    },
+    year: 1880,
+    sourceUrl: "https://de.wikiquote.org/wiki/Marie_von_Ebner-Eschenbach",
+    cited: true,
+    tags: ["energy", "success"],
+  },
+  {
+    id: 361,
+    text: {
+      ko: "덕 앞에 신들은 땀을 놓았다. 거기 이르는 길은 멀고 가파르며 처음에는 거칠다. 그러나 꼭대기에 닿으면, 그때는 쉬워진다.",
+      en: "Before virtue the gods have placed sweat. The road to her is long and steep, and rough at first; but when you reach the top, then she is easy.",
+    },
+    author: {
+      ko: "헤시오도스",
+      en: "Hesiod",
+    },
+    original: "τῆς δ᾽ ἀρετῆς ἱδρῶτα θεοὶ προπάροιθεν ἔθηκαν / ἀθάνατοι: μακρὸς δὲ καὶ ὄρθιος οἶμος ἐς αὐτὴν / καὶ τρηχὺς τὸ πρῶτον: ἐπὴν δ᾽ εἰς ἄκρον ἵκηται, / ῥηιδίη δὴ ἔπειτα πέλει",
+    lang: "grc",
+    source: {
+      ko: "『일과 날』 289~292행",
+      en: "*Works and Days* 289–292",
+    },
+    year: -700,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0131%3Acard%3D286",
+    tags: ["perseverance", "challenge"],
+  },
+  {
+    id: 362,
+    text: {
+      ko: "내가 나를 아낀다. 외로울수록, 벗이 없을수록, 기댈 데가 없을수록, 나는 더욱 나 자신을 존중할 것이다.",
+      en: "I care for myself. The more solitary, the more friendless, the more unsustained I am, the more I will respect myself.",
+    },
+    author: {
+      ko: "샬럿 브론테",
+      en: "Charlotte Brontë",
+    },
+    original: "I care for myself. The more solitary, the more friendless, the more unsustained I am, the more I will respect myself.",
+    lang: "en",
+    source: {
+      ko: "『제인 에어』 27장, 제인의 속말",
+      en: "*Jane Eyre*, ch. 27, Jane's inner voice",
+    },
+    year: 1847,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1260/pg1260.txt",
+    tags: ["freedom", "despair"],
+  },
+  {
+    id: 363,
+    text: {
+      ko: "지성의 목소리는 나지막하지만, 귀 기울이게 할 때까지 쉬지 않는다.",
+      en: "The voice of the intellect is quiet, but it does not rest until it has gained a hearing.",
+    },
+    author: {
+      ko: "지그문트 프로이트",
+      en: "Sigmund Freud",
+    },
+    original: "die Stimme des Intellekts ist leise, aber sie ruht nicht, ehe sie sich Gehör geschafft hat.",
+    lang: "de",
+    source: {
+      ko: "『환상의 미래』 10장",
+      en: "*The Future of an Illusion*, ch. 10",
+    },
+    year: 1927,
+    sourceUrl: "https://de.wikiquote.org/wiki/Sigmund_Freud",
+    cited: true,
+    tags: ["perseverance", "hope"],
+  },
+  {
+    id: 364,
+    text: {
+      ko: "그 누구도, 내가 그를 미워하게 만들어 내 영혼을 옹졸하고 비천하게 만들도록 두지 않으리라.",
+      en: "I would permit no man, no matter what his colour might be, to narrow and degrade my soul by making me hate him.",
+    },
+    author: {
+      ko: "부커 T. 워싱턴",
+      en: "Booker T. Washington",
+    },
+    original: "I would permit no man, no matter what his colour might be, to narrow and degrade my soul by making me hate him.",
+    lang: "en",
+    source: {
+      ko: "『노예의 굴레를 벗고』 11장",
+      en: "*Up from Slavery*, ch. 11",
+    },
+    year: 1901,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2376/pg2376.txt",
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 365,
+    text: {
+      ko: "풀의 눈부심, 꽃의 영광이 있던 그 시간을 무엇도 되돌려 줄 수 없다 해도, 우리는 슬퍼하지 않고, 오히려 뒤에 남은 것에서 힘을 찾으리라.",
+      en: "Though nothing can bring back the hour / Of splendour in the grass, of glory in the flower; / We will grieve not, rather find / Strength in what remains behind.",
+    },
+    author: {
+      ko: "윌리엄 워즈워스",
+      en: "William Wordsworth",
+    },
+    original: "Though nothing can bring back the hour / Of splendour in the grass, of glory in the flower; / We will grieve not, rather find / Strength in what remains behind",
+    lang: "en",
+    source: {
+      ko: "「어린 시절을 회상하고 영생불멸을 깨닫는 노래(송시)」",
+      en: "\"Ode: Intimations of Immortality from Recollections of Early Childhood\"",
+    },
+    year: 1807,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/8824/pg8824.txt",
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 366,
+    text: {
+      ko: "사랑으로만, 오직 사랑으로만 삶은 지탱되고 움직인다.",
+      en: "Only by it, only by love is life held together and moved.",
+    },
+    author: {
+      ko: "이반 투르게네프",
+      en: "Ivan Turgenev",
+    },
+    original: "Только ею, только любовью держится и движется жизнь.",
+    lang: "ru",
+    source: {
+      ko: "산문시 「참새」, 1878년 4월",
+      en: "Prose poem \"The Sparrow,\" April 1878",
+    },
+    year: 1878,
+    sourceUrl: "https://ru.wikisource.org/wiki/%D0%92%D0%BE%D1%80%D0%BE%D0%B1%D0%B5%D0%B9_(%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2)",
+    tags: ["meaning", "fear"],
   },
 ];
