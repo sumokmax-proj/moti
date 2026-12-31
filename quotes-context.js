@@ -1326,4 +1326,44 @@ const QUOTES_CONTEXT = {
     ko: "사냥에서 돌아오던 길, 개가 둥지에서 떨어진 새끼 참새에게 다가간다. 그때 어미 새가 나무에서 돌멩이처럼 개의 코앞으로 떨어진다. 온몸을 떨면서도 제 몸으로 새끼를 가린다. 개가 멈칫하고 물러선다. 시인은 개를 불러 자리를 뜨며, 사랑은 죽음보다도 죽음의 두려움보다도 강하다고 생각한다. 이 말이 그 끝이다.",
     en: "On the way home from hunting, his dog creeps up to a young sparrow fallen from its nest. Suddenly an old bird drops like a stone from a tree, right in front of the dog's jaws, and shields the little one with its own trembling body. The dog stops and backs away. The poet calls it off and leaves, thinking that love is stronger than death and the fear of death. This is the last line.",
   },
+  367: {
+    ko: "바로 앞에 그는 이렇게 적었다. 「이 모든 것은 꿈이다. 그래도 몇 가지 실험으로 살펴보자.」 그리고 이 말에 이어, 이런 일에는 실험이 가장 좋은 시험이라고 덧붙인다. 패러데이는 제본소에서 일하며 손님들의 책으로 과학을 익힌 사람이다. 마음껏 꿈꾸고, 꼼꼼히 확인한다. 과학은 이 두 가지로 되어 있다.",
+    en: "Just before this he wrote in capitals: \"ALL THIS IS A DREAM. Still examine it by a few experiments.\" And after it he adds that in such things experiment is the best test. Faraday had learned his first science from the books he bound as a bookbinder's apprentice. Dream as widely as you like, then check with care. Science is made of these two things.",
+  },
+  368: {
+    ko: "궁정 시인 타소를 두고 하는 말이다. 뛰어난 시인이지만 혼자 틀어박혀 지내다 보니 사람들을 의심하고 쉽게 상처받는다. 그를 아끼는 여인이 걱정하며 이 말을 한다. 혼자 있는 시간은 솜씨를 길러 주지만, 사람 사이의 일은 사람 사이에서만 배울 수 있다. 지금 당신에게 모자란 것은 고요인가, 물결인가?",
+    en: "They are speaking of Tasso, the court poet. He is a brilliant writer, but he shuts himself away, and so he has grown suspicious and is easily hurt. A lady who cares for him says this in worry. Time alone trains our skill, but how to live among people can only be learned among people. Which are you short of just now, the stillness or the stream?",
+  },
+  369: {
+    ko: "『보물섬』의 작가가 『월든』의 소로를 두고 쓴 글에 나온다. 그는 소로의 고집을 짓궂게 꼬집기도 하지만, 그 삶의 뜻을 이 한 문장으로 간추렸다. 앞의 말과 뒤의 말은 다투는 것처럼 들린다. 지금의 나로 있으라면서 달라지라고 한다. 하지만 도토리가 참나무가 되는 것은 다른 것이 되는 일이 아니다.",
+    en: "It comes from an essay on Thoreau by the author of *Treasure Island*. He teases Thoreau for his stubbornness, but he sums up the meaning of that life in this one sentence. The two halves seem to quarrel: be what you are, and yet become something more. But when an acorn turns into an oak, it is not turning into something else.",
+  },
+  370: {
+    ko: "그리스어로는 단 두 낱말, 소리까지 닮은 말이다. 파테이 마토스. 겪음으로 배움. 트로이 전쟁이 끝나기를 기다리는 늙은이들이 부르는 노래에 나온다. 이어지는 줄은 이렇다. 잠 속에서도 아픈 기억이 가슴 앞에 방울져 떨어지고, 바라지 않던 이에게도 지혜는 온다. 고난이 좋다는 말은 아니다. 그냥 지나가지는 않는다는 말이다.",
+    en: "In Greek it is just two words that sound alike: *pathei mathos*, by suffering, learning. Old men waiting for the Trojan War to end sing it. The lines go on: even in sleep the pain that remembers drips before the heart, and wisdom comes to us against our will. This does not say that suffering is good. It says that suffering does not pass through us and leave nothing.",
+  },
+  371: {
+    ko: "앞에는 이런 말이 있다. 병과 슬픔이 옮는 세상에서 웃음도 옮는다는 것은 공평하고 고귀한 섭리라고. 구두쇠 스크루지의 조카가 옆구리를 붙들고 웃기 시작하자 아내가 따라 웃고, 모인 친구들이 다 함께 웃음을 터뜨린다. 유령과 함께 숨어 지켜보던 스크루지의 마음도 어느새 가벼워진다. 오늘 누군가 먼저 웃으면 된다.",
+    en: "Before it Dickens says that it is a fair and noble adjustment of things that, while disease and sorrow are infectious, laughter is too. Scrooge's nephew starts to laugh, holding his sides; his wife laughs with him, and then all their friends roar. The old miser, watching unseen with a ghost beside him, feels his own heart grow light. It only takes one person to start.",
+  },
+  372: {
+    ko: "성경에서 모세는 불붙었는데도 타지 않는 떨기나무를 보고, 거룩한 땅이라는 말에 신발을 벗는다. 시인은 그런 나무가 어디에나 있다고 한다. 다음 줄은 짓궂다. 나머지는 둘러앉아 블랙베리를 딴다. 바로 앞에서도 그는 작은 것은 없다며 벌의 날갯소리와 발밑의 조약돌을 노래했다. 오늘 지나친 나무 한 그루를 떠올려 보자.",
+    en: "In the Bible Moses sees a bush that burns and is not consumed, hears that the ground is holy, and takes off his shoes. The poet says such bushes are everywhere. Her next line is mischievous: the rest sit round it and pluck blackberries. Just before, she has said that nothing is small, not the hum of a bee, not the pebble at your foot. Think of one tree you walked past today.",
+  },
+  373: {
+    ko: "시인 핀다로스가 시라쿠사의 왕 히에론에게 바친 노래에 나온다. 바로 뒤에서 그는 아첨꾼을 조심시킨다. 아이들 눈에는 원숭이도 늘 예쁘다고. 남들의 칭찬에 비친 모습 말고, 진짜 너를 배워 알라는 뜻이다. 뒷날 니체가 이 구절을 아껴 「너는 너 자신이 되어야 한다」고 되살렸다. 이천사백 년을 건너온 말이다.",
+    en: "It comes from a song the poet Pindar made for Hieron, king of Syracuse. Right after it he warns the king about flatterers: to children, he says, an ape is always pretty. Learn who you really are, he means, and not what you look like in other people's praise. Nietzsche loved this line and brought it to life again as \"You shall become the person you are.\"",
+  },
+  374: {
+    ko: "그때 미국에서는 필리핀을 차지하는 것이 나라의 「운명」이라는 말이 유행했다. 브라이언은 그 말에 맞서 연설했다. 남의 나라를 빼앗는 일을 운명 탓으로 돌리지 말라는 것이다. 그는 대통령 선거에 세 번 나가 세 번 모두 졌다. 어쩔 수 없다는 말이 들릴 때, 정말 그런지 되묻게 하는 문장이다.",
+    en: "In America at the time it was fashionable to say that taking the Philippines was the nation's \"destiny.\" Bryan was speaking against that: do not blame fate for the seizing of another people's country. He ran for president three times and lost all three. When someone tells you that there is no choice, this is a sentence for asking whether that is so.",
+  },
+  375: {
+    ko: "작곡가 슈만이 음악을 배우는 어린이들을 위해 쓴 짧은 규칙들 가운데 하나다. 다른 규칙들은 자상하고도 매섭다. 박자를 지켜서 쳐라. 아무렇게나 뚱땅거리지 마라. 언제나 산뜻하게 치고, 곡을 치다 말지 마라. 날마다 몇 시간씩 기계처럼 손가락만 놀리는 것도 꾸짖는다. 끝이 없다는 말은 겁주는 말이 아니다. 늘 다음 곡이 있다는 말이다.",
+    en: "This is one of the short rules that the composer Schumann wrote for children learning music. The others are kind and stern at once: play in time; never strum; always play freshly, and never leave a piece half finished. He also scolds those who drill their fingers like machines for hours every day. \"No end\" is not meant to frighten. It means that there is always another piece to play.",
+  },
+  376: {
+    ko: "해군 대령이 배에 여자를 태우면 편히 모실 수가 없어 싫다고 하자, 제독의 아내인 크로프트 부인이 나무란다. 여자들이 이성을 지닌 사람이 아니라 다 고운 마님인 것처럼 말하지 말라고. 그러고서 이 말을 한다. 부인은 남편과 함께 여러 바다를 건넌 사람이다. 물결을 바라지는 않아도, 물결이 있으리라는 것은 안다.",
+    en: "A navy captain says that he hates to have women on board, since a ship can never be made comfortable enough for them. Mrs. Croft, an admiral's wife, scolds him for talking as if women were all fine ladies instead of rational creatures. Then she says this. She has crossed many seas beside her husband. She does not wish for waves, but she knows that they will come.",
+  },
 };

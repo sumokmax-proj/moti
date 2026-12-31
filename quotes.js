@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 367
+// 다음 id: 377
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (128개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (134개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (59개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (60개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -87,8 +87,9 @@
 //       id 354 미셸 드 몽테뉴 Charles Cotton
 //       id 355 블레즈 파스칼 William Finlayson Trotter
 //       id 358 임마누엘 칸트 Thomas Kingsmill Abbott
+//       id 370 아이스킬로스 Gilbert Murray
 //
-//  3) 자체 번역 (143개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (146개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -107,7 +108,8 @@
 //     327,328,329,330,331,332,333,334,335,336,
 //     337,338,341,344,345,346,
 //     347,348,352,353,356,
-//     360,361,363,366.
+//     360,361,363,366,
+//     368,373,375.
 //     (59·114·115·129·197·221·237·272·335 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -118,7 +120,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344, 347~349, 351, 353~354, 357, 359, 361~362, 364~366
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344, 347~349, 351, 353~354, 357, 359, 361~362, 364~366, 369~373, 376
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -193,7 +195,9 @@
 //      349 단테는 비유의 첫 행만 발췌했다. 351 세르반테스는 돈키호테의 말이라 작가를 저자로 적는다.
 //      354 몽테뉴는 옛 철자(mestier) 그대로다.
 //      358 칸트는 위키인용집의 문구로 대조하고 영역은 Abbott 을 썼다.
-//      362 는 제인의 말이라 작가를 저자로 적는다.)
+//      362 는 제인의 말이라 작가를 저자로 적는다.
+//      368 괴테는 희곡 속 인물의 말, 371 디킨스는 소설 속 서술자의 말이라 작가를 저자로 적는다. 370 아이스킬로스는 두 낱말만 발췌했고, Murray 영역도
+//      그 자리의 한 행이다. 376 오스틴도 소설 속 인물의 말이다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -230,7 +234,11 @@
 //     356(『우리는 길을 찾았다』 40쪽 — 독일어 위키인용집의 출처 있는 항목),
 //     358(『실천이성비판』 맺음말 — 독일어 위키인용집의 출처 있는 항목),
 //     360(『아포리즘』 — 독일어 위키인용집의 출처 있는 항목(레클람판 10쪽)),
-//     363(『환상의 미래』 10장(1927) 87쪽 — 독일어 위키인용집의 출처 있는 항목)
+//     363(『환상의 미래』 10장(1927) 87쪽 — 독일어 위키인용집의 출처 있는 항목),
+//     367(실험 일지 10040번(1849.3.19) — 영어 위키인용집의 출처 있는 항목, 벤스 존스 『패러데이의 생애와 편지』 2권 248쪽),
+//     368(『토르콰토 타소』 — 독일어 위키인용집의 출처 있는 항목),
+//     374(연설 「미국의 사명」(1899.2.22) — 영어 위키인용집의 출처 있는 항목),
+//     375(『음악의 집과 삶의 규칙』 4쪽 — 독일어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -7292,5 +7300,216 @@ const QUOTES = [
     year: 1878,
     sourceUrl: "https://ru.wikisource.org/wiki/%D0%92%D0%BE%D1%80%D0%BE%D0%B1%D0%B5%D0%B9_(%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2)",
     tags: ["meaning", "fear"],
+  },
+  {
+    id: 367,
+    text: {
+      ko: "자연의 법칙에 어긋나지 않는다면, 참이기에는 너무 놀라운 것이란 없다.",
+      en: "Nothing is too wonderful to be true, if it be consistent with the laws of nature.",
+    },
+    author: {
+      ko: "마이클 패러데이",
+      en: "Michael Faraday",
+    },
+    original: "Nothing is too wonderful to be true, if it be consistent with the laws of nature",
+    lang: "en",
+    source: {
+      ko: "실험 일지 10040번, 1849년 3월 19일",
+      en: "Laboratory journal, entry 10,040, 19 March 1849",
+    },
+    kind: "diary",
+    year: 1849,
+    sourceUrl: "https://en.wikiquote.org/wiki/Michael_Faraday",
+    cited: true,
+    tags: ["passion", "hope"],
+  },
+  {
+    id: 368,
+    text: {
+      ko: "재능은 고요 속에서 자라고, 인격은 세상의 물결 속에서 자란다.",
+      en: "A talent is formed in stillness, a character in the stream of the world.",
+    },
+    author: {
+      ko: "요한 볼프강 폰 괴테",
+      en: "Johann Wolfgang von Goethe",
+    },
+    original: "Es bildet ein Talent sich in der Stille, ein Charakter in dem Strom der Welt.",
+    lang: "de",
+    source: {
+      ko: "희곡 『토르콰토 타소』 1막 2장, 레오노레의 대사",
+      en: "*Torquato Tasso*, act 1, scene 2, spoken by Leonore",
+    },
+    year: 1790,
+    sourceUrl: "https://de.wikiquote.org/wiki/Johann_Wolfgang_von_Goethe",
+    cited: true,
+    tags: ["preparation", "challenge"],
+  },
+  {
+    id: 369,
+    text: {
+      ko: "있는 그대로의 우리가 되는 것, 그리고 될 수 있는 우리가 되는 것, 그것이 삶의 유일한 목적이다.",
+      en: "To be what we are, and to become what we are capable of becoming, is the only end of life.",
+    },
+    author: {
+      ko: "로버트 루이스 스티븐슨",
+      en: "Robert Louis Stevenson",
+    },
+    original: "To be what we are, and to become what we are capable of becoming, is the only end of life.",
+    lang: "en",
+    source: {
+      ko: "『사람과 책에 대한 친근한 연구』 「헨리 데이비드 소로」",
+      en: "*Familiar Studies of Men and Books*, \"Henry David Thoreau\"",
+    },
+    year: 1880,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/425/pg425.txt",
+    tags: ["meaning", "freedom"],
+  },
+  {
+    id: 370,
+    text: {
+      ko: "사람은 고난을 겪으며 배운다.",
+      en: "Man by Suffering shall Learn.",
+    },
+    author: {
+      ko: "아이스킬로스",
+      en: "Aeschylus",
+    },
+    translator: {
+      en: "Gilbert Murray",
+      enUrl: "https://www.gutenberg.org/cache/epub/14417/pg14417.txt",
+    },
+    original: "πάθει μάθος",
+    lang: "grc",
+    source: {
+      ko: "『아가멤논』 177행, 장로들의 합창",
+      en: "*Agamemnon* 177, the chorus of elders",
+    },
+    year: -458,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0003%3Acard%3D176",
+    tags: ["despair", "perseverance"],
+  },
+  {
+    id: 371,
+    text: {
+      ko: "세상에 웃음과 좋은 기분만큼 막을 길 없이 옮는 것은 없다.",
+      en: "there is nothing in the world so irresistibly contagious as laughter and good-humour.",
+    },
+    author: {
+      ko: "찰스 디킨스",
+      en: "Charles Dickens",
+    },
+    original: "there is nothing in the world so irresistibly contagious as laughter and good-humour.",
+    lang: "en",
+    source: {
+      ko: "『크리스마스 캐럴』 3절",
+      en: "*A Christmas Carol*, Stave Three",
+    },
+    year: 1843,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/46/pg46.txt",
+    tags: ["energy", "hope"],
+  },
+  {
+    id: 372,
+    text: {
+      ko: "땅은 하늘로 가득하고, 흔한 떨기나무마다 신으로 불타고 있다. 그러나 보는 이만이 신발을 벗는다.",
+      en: "Earth’s crammed with heaven, / And every common bush afire with God: / But only he who sees, takes off his shoes.",
+    },
+    author: {
+      ko: "엘리자베스 배럿 브라우닝",
+      en: "Elizabeth Barrett Browning",
+    },
+    original: "Earth’s crammed with heaven, / And every common bush afire with God: / But only he who sees, takes off his shoes",
+    lang: "en",
+    source: {
+      ko: "『오로라 리』 7권",
+      en: "*Aurora Leigh*, book 7",
+    },
+    year: 1856,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/56621/pg56621.txt",
+    tags: ["meaning"],
+  },
+  {
+    id: 373,
+    text: {
+      ko: "네가 어떤 사람인지 배우고, 그런 사람이 되어라.",
+      en: "Learn what you are, and become it.",
+    },
+    author: {
+      ko: "핀다로스",
+      en: "Pindar",
+    },
+    original: "γένοι᾽ οἷος ἐσσὶ μαθών",
+    lang: "grc",
+    source: {
+      ko: "『피티아 송가』 2번 72행",
+      en: "*Pythian Odes* 2.72",
+    },
+    year: -470,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0161%3Abook%3DP.%3Apoem%3D2",
+    tags: ["meaning", "freedom"],
+  },
+  {
+    id: 374,
+    text: {
+      ko: "운명은 우연의 문제가 아니라 선택의 문제다. 기다릴 것이 아니라 이루어 낼 것이다.",
+      en: "Destiny is not a matter of chance; it is a matter of choice. It is not a thing to be waited for; it is a thing to be achieved.",
+    },
+    author: {
+      ko: "윌리엄 제닝스 브라이언",
+      en: "William Jennings Bryan",
+    },
+    original: "Destiny is not a matter of chance; it is a matter of choice. It is not a thing to be waited for; it is a thing to be achieved.",
+    lang: "en",
+    source: {
+      ko: "연설 「미국의 사명」, 1899년 2월 22일 워싱턴",
+      en: "\"America's Mission,\" speech in Washington, D.C., 22 February 1899",
+    },
+    kind: "speech",
+    year: 1899,
+    sourceUrl: "https://en.wikiquote.org/wiki/William_Jennings_Bryan",
+    cited: true,
+    tags: ["challenge", "freedom"],
+  },
+  {
+    id: 375,
+    text: {
+      ko: "배움에는 끝이 없다.",
+      en: "There is no end to learning.",
+    },
+    author: {
+      ko: "로베르트 슈만",
+      en: "Robert Schumann",
+    },
+    original: "Es ist des Lernens kein Ende.",
+    lang: "de",
+    source: {
+      ko: "『음악의 집과 삶의 규칙』",
+      en: "*Musical House-Rules and Life-Maxims* (Musikalische Haus- und Lebensregeln)",
+    },
+    year: 1850,
+    sourceUrl: "https://de.wikiquote.org/wiki/Robert_Schumann",
+    cited: true,
+    tags: ["preparation", "perseverance"],
+  },
+  {
+    id: 376,
+    text: {
+      ko: "우리 가운데 누구도 평생 잔잔한 물 위에만 있으리라 기대하지 않는다.",
+      en: "We none of us expect to be in smooth water all our days.",
+    },
+    author: {
+      ko: "제인 오스틴",
+      en: "Jane Austen",
+    },
+    original: "We none of us expect to be in smooth water all our days.",
+    lang: "en",
+    source: {
+      ko: "『설득』 8장, 크로프트 부인의 말",
+      en: "*Persuasion*, ch. 8, spoken by Mrs. Croft",
+    },
+    year: 1817,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/105/pg105.txt",
+    tags: ["challenge", "fear"],
   },
 ];
