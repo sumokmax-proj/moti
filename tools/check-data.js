@@ -177,16 +177,14 @@ const tagCount = {};
 quotes.forEach((q) => q.tags.forEach((t) => (tagCount[t] = (tagCount[t] || 0) + 1)));
 report.note("태그별 편수 (편집용)", [...rules.tags].map((t) => `${t} ${tagCount[t] || 0}`).join(" · "));
 
-function localToday() {
-  // 한국 시간 아침에는 UTC 날짜가 하루 늦다. 기기 시간으로 본다.
-  const d = new Date();
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+function latestToday() {
+  // GitHub 서버는 UTC 라 한국의 오늘이 내일로 보인다. 날짜가 가장 빠른 곳(UTC+14)의 오늘로 본다.
+  return new Date(Date.now() + 14 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
 /* ── 판권 — 판권면의 펴낸 날과 엮은이. 명언을 실을 때 날짜를 함께 고친다. ── */
 const edition = source.match(/^const EDITION = \{ date: "(\d{4}-\d{2}-\d{2})", editor: "([^"]+)" \};$/m);
-const editionOk = edition && !Number.isNaN(Date.parse(edition[1])) && edition[1] <= localToday();
+const editionOk = edition && !Number.isNaN(Date.parse(edition[1])) && edition[1] <= latestToday();
 report.check("판권 — 펴낸 날·엮은이", Boolean(editionOk),
   edition ? `${edition[1]} · ${edition[2]}` : "quotes.js 에서 「const EDITION = { date, editor }」 한 줄을 찾지 못함");
 
