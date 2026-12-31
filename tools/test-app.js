@@ -31,6 +31,7 @@
  *   로그인    본 앱과 스테이징이 따로 · 누르기 전에는 Firebase 요청 0건 · 세 언어 · 로그인·새로고침·로그아웃 · 취소·막힘·연결 실패
  *             · 카카오톡 안에서는 안내만 · 320x568 (Firebase 는 가짜로 바꿔 넣는다)
  *   동기화    기기 두 대와 가짜 서버 — 합치기 · 빼기 · 오프라인 · 도중에 담기 · 늦은 시계 · 다른 계정 · 계정 삭제
+ *   로그인 창 아이폰 홈 화면 앱처럼 소식 없이 닫혀도 갇히지 않음 — 로그인 · 계정 삭제 확인
  *   처리방침  /privacy/ 세 언어 · 판권면과 로그인 종이의 링크
  *   글꼴      파일·라이선스 · 모든 페이지가 fonts/ 로 그려짐 · Google 글꼴 요청 0건
  *   PC 화면   스크롤 막대가 보이는 브라우저에서 가로 막대 없음 — 즐겨찾기 0·1·30편, 종이, 세 언어
@@ -1142,13 +1143,24 @@ const FAKE_AUTH = `
   export const getAuth = () => ({ authStateReady: async () => {} });
   export class GoogleAuthProvider { setCustomParameters() {} }
   export const onAuthStateChanged = (_, fn) => { tell = fn; fn(user); };
+  // 아이폰 홈 화면 앱처럼 — 창을 닫아도 아무 소식이 없다. 새 창을 열면 앞의 것은 취소된다.
+  let cancel = null;
+  const popupWindow = async () => {
+    window.popups = (window.popups || 0) + 1;
+    if (cancel) cancel({ code: "auth/cancelled-popup-request" });
+    cancel = null;
+    if (!window.hangPopup) return;
+    await new Promise((done, fail) => { window.finishPopup = done; cancel = fail; });
+    cancel = null;
+  };
   export const signInWithPopup = async () => {
     window.popupInGesture = navigator.userActivation.isActive;
     if (window.failWith) throw { code: window.failWith };
+    await popupWindow();
     const name = window.fakeAccount || "reader";
     set({ uid: name + "-uid", email: name + "@example.com", at: Date.now() - (window.signedInAgo || 0) });
   };
-  export const reauthenticateWithPopup = async () => { window.reauthed = navigator.userActivation.isActive; };
+  export const reauthenticateWithPopup = async () => { window.reauthed = navigator.userActivation.isActive; await popupWindow(); };
   export const deleteUser = async (u) => { await window.fakeServer("kill", u.uid); set(null); };
   export const signOut = async () => set(null);`;
 const FAKE_DB = `
@@ -1420,6 +1432,52 @@ async function suiteSync(browser) {
   await s.context().close();
 }
 
+/* ── 로그인 창이 소식 없이 닫힐 때 (아이폰 홈 화면 앱) ─────── */
+async function suitePopup(browser) {
+  const act = (p, name) => p.locator("#login-action", { hasText: name });
+  const says = (p, words) => p.locator("#login-status", { hasText: words }).waitFor({ timeout: 7000 });
+  const { page: p, server } = await openDevice(browser);
+  await p.evaluate(() => { toggleFavorite(QUOTES[0]); window.hangPopup = true; });
+  await p.click("#favorites-nav-btn");
+  await p.click("#login-btn");
+  await act(p, "Google로 계속하기").click();
+  report.check("창이 뜬 동안 잠깐은 두 번 눌리지 않음", await act(p, "로그인하는 중").isDisabled());
+  await says(p, "창을 닫았다면 다시 눌러 주세요");
+  report.check("소식이 없으면 5초 뒤 버튼이 풀림", await act(p, "Google로 계속하기").isEnabled());
+
+  await p.click("#login-action");
+  await p.waitForTimeout(200);
+  report.check("다시 누르면 새 창 — 앞 창의 취소가 화면을 건드리지 않음",
+    (await p.evaluate(() => window.popups)) === 2 && await act(p, "로그인하는 중").isDisabled() && await p.locator("#login-status").isHidden());
+  await says(p, "창을 닫았다면 다시 눌러 주세요");
+  await p.evaluate(() => window.finishPopup());
+  await p.locator("#login-small", { hasText: "즐겨찾기 1편 · 동기화됨" }).waitFor({ timeout: 4000 });
+  report.check("늦게 끝난 로그인도 그대로 받고, 안내는 사라짐", await act(p, "로그아웃").isEnabled() && await p.locator("#login-status").isHidden());
+
+  await p.click("#login-action");
+  await act(p, "Google로 계속하기").waitFor({ timeout: 3000 });
+  await p.evaluate(() => { window.hangPopup = false; window.signedInAgo = 3600e3; });
+  await p.click("#login-action");
+  await p.locator("#login-small", { hasText: "동기화됨" }).waitFor({ timeout: 4000 });
+
+  // 계정 삭제의 확인 창
+  await p.evaluate(() => { window.hangPopup = true; });
+  await p.click("#login-second");
+  await act(p, "삭제하기").click();
+  await says(p, "창을 닫았다면 다시 눌러 주세요");
+  report.check("계정 삭제 확인 창도 갇히지 않음", await act(p, "삭제하기").isEnabled());
+  await p.locator("#login-second", { hasText: "취소" }).click();
+  await p.evaluate(() => window.finishPopup());
+  await p.waitForTimeout(400);
+  report.check("취소한 뒤 확인 창을 마쳐도 계정을 지우지 않음", server.docs.size === 1 && server.gone.size === 0 && await act(p, "로그아웃").isVisible());
+  await p.locator("#login-second", { hasText: "계정 삭제" }).click();
+  await act(p, "삭제하기").click();
+  await p.evaluate(() => window.finishPopup());
+  await says(p, "계정을 삭제했습니다");
+  report.check("확인을 마치면 지움", server.docs.size === 0 && server.gone.size === 1);
+  await p.context().close();
+}
+
 /* ── 개인정보 처리방침 (/privacy/) ─────────────────── */
 async function suitePrivacy(browser) {
   const p = await freshPage(browser, { viewport: { width: 320, height: 568 }, locale: "ko-KR" }, "privacy/");
@@ -1557,7 +1615,7 @@ async function suiteDesktop() {
   try {
     browser = await chromium.launch(launchOpts);
     const only = process.argv.slice(2); // 이름을 주면 그것만: node tools/test-app.js 로그인 동기화
-    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin], ["동기화", suiteSync], ["처리방침", suitePrivacy], ["글꼴", suiteFonts], ["PC 화면", suiteDesktop]]) {
+    for (const [name, suite] of [["화면", suiteRender], ["최근 20%", suiteRecent], ["주르륵", suiteRiffle], ["되돌아가기", suiteBack], ["즐겨찾기", suiteFavorites], ["더 자주 펼치기", suiteWeight], ["화면 안정", suiteStable], ["베트남어", suiteVietnamese], ["출처 쪽지", suiteNote], ["즐겨찾기 쪽지", suiteFavoriteNote], ["판권면", suiteColophon], ["앱의 목표", suiteGoal], ["의견 창구", suiteFeedback], ["방문 집계", suiteAnalytics], ["명언 주소", suiteAddress], ["명언 카드", suiteCards], ["책 한 권 값 보태기", suiteSupport], ["로그인", suiteLogin], ["동기화", suiteSync], ["로그인 창", suitePopup], ["처리방침", suitePrivacy], ["글꼴", suiteFonts], ["PC 화면", suiteDesktop]]) {
       if (only.length && !only.includes(name)) continue;
       try {
         await suite(browser);

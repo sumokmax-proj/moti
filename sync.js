@@ -67,6 +67,7 @@ const LOGIN_UI = {
     google: "Google로 계속하기",
     loading: "준비하는 중…",
     working: "로그인하는 중…",
+    waiting: "구글 창에서 계속해 주세요. 창을 닫았다면 다시 눌러 주세요.",
     logout: "로그아웃",
     signedInAs: "로그인한 계정",
     inApp: "이 앱 안의 브라우저에서는 구글 로그인이 막힐 수 있습니다. Safari나 Chrome에서 motimoti.page를 열어 로그인해 주세요.",
@@ -103,6 +104,7 @@ const LOGIN_UI = {
     google: "Continue with Google",
     loading: "Getting ready…",
     working: "Logging in…",
+    waiting: "Continue in the Google window. If you closed it, tap again.",
     logout: "Log out",
     signedInAs: "Logged in as",
     inApp: "Google may block logging in from inside this app. Open motimoti.page in Safari or Chrome to log in.",
@@ -139,6 +141,7 @@ const LOGIN_UI = {
     google: "Tiếp tục với Google",
     loading: "Đang chuẩn bị…",
     working: "Đang đăng nhập…",
+    waiting: "Hãy tiếp tục trong cửa sổ Google. Nếu đã đóng, hãy chạm lại.",
     logout: "Đăng xuất",
     signedInAs: "Đang đăng nhập bằng",
     inApp: "Google có thể chặn đăng nhập trong ứng dụng này. Hãy mở motimoti.page bằng Safari hoặc Chrome để đăng nhập.",
@@ -173,7 +176,14 @@ function privacyLink() {
   let loading = null;  // 불러오는 중인 약속. 두 번 불러오지 않는다
   let db = null;       // Firestore. 로그인한 뒤에만 불러온다
   let user = null;
-  let working = false; // 로그인 창이 떠 있거나 계정을 지우는 중
+  let working = false; // 로그인 창이나 계정 삭제 확인 창이 떠 있다
+  /* 아이폰의 홈 화면 앱에서는 Firebase 가 로그인 창이 닫힌 것을 모른다(창을 붙잡아 두지
+     못한다). 닫으면 약속이 영영 끝나지 않아 버튼이 잠긴 채 갇혔다(2026-12-29, Thao 의 폰).
+     그래서 5초가 지나면 창이 어떻게 됐든 버튼을 푼다. 늦게 끝난 로그인도 그대로 받는다. */
+  const POPUP_WAIT_MS = 5000;
+  let waiting = false;  // 5초가 지났다 — 다시 누를 수 있다
+  let waitTimer = null;
+  let attempt = 0;      // 몇 번째 창인가. 버려진 창의 결과가 새 창의 화면을 건드리지 않게
   let confirming = false; // 「계정을 삭제할까요?」
   let removing = false;
   let problem = null;  // 화면에 보일 한 줄을 만드는 함수(언어가 바뀌면 다시 만든다)
@@ -450,9 +460,9 @@ function privacyLink() {
     if (!user) {
       return {
         title: s.login, text: s.why, small: s.optional,
-        status: inAppBrowser ? s.inApp : problem ? problem(s) : "",
+        status: inAppBrowser ? s.inApp : problem ? problem(s) : waiting ? s.waiting : "",
         action: inAppBrowser ? null
-          : working ? [s.working, null, true]
+          : working && !waiting ? [s.working, null, true]
           : auth ? [s.google, signIn]
           : loading ? [s.loading, null, true]
           : [problem ? s.retry : s.loading, loadAuth, !problem],
@@ -462,9 +472,10 @@ function privacyLink() {
     if (removing) return { title: email, text: s.removeAsk, small: s.removeNote, action: [s.removing, null, true] };
     if (confirming) {
       return {
-        title: email, text: s.removeAsk, small: s.removeNote, status: problem ? problem(s) : "",
-        action: [s.removeYes, removeAccount],
-        second: [s.keep, () => { confirming = false; problem = null; render(); }],
+        title: email, text: s.removeAsk, small: s.removeNote, status: problem ? problem(s) : waiting ? s.waiting : "",
+        action: working && !waiting ? [s.removing, null, true] : [s.removeYes, removeAccount],
+        // 취소하면 떠 있던 확인 창도 버린다 — 나중에 그 창을 마쳐도 지우지 않는다.
+        second: [s.keep, () => { dropPopup(); confirming = false; problem = null; render(); }],
       };
     }
     if (needsAnswer()) {
@@ -536,6 +547,7 @@ function privacyLink() {
       api.onAuthStateChanged(instance, (next) => {
         user = next;
         confirming = false;
+        dropPopup();
         syncProblem = null;
         store(SIGNED_IN_KEY, user ? "1" : null);
         render();
@@ -556,6 +568,25 @@ function privacyLink() {
     return provider;
   }
 
+  // 창을 열 때마다 부른다. 돌려준 번호가 attempt 와 다르면 그 창은 버려진 것이다.
+  function startPopup() {
+    dropPopup();
+    working = true;
+    problem = null;
+    waitTimer = setTimeout(() => {
+      waiting = true;
+      render();
+    }, POPUP_WAIT_MS);
+    return attempt;
+  }
+
+  function dropPopup() {
+    attempt += 1;
+    working = false;
+    waiting = false;
+    clearTimeout(waitTimer);
+  }
+
   function popupProblem(err, otherwise) {
     const code = codeOf(err);
     if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return (s) => s.cancelled;
@@ -567,19 +598,18 @@ function privacyLink() {
   /* 팝업은 누른 그 순간에 열어야 한다 — 사이에 기다림(await)이 끼면 Safari 가 막는다.
      그래서 Firebase 는 종이를 열 때 미리 불러 두고, 여기서는 곧바로 연다. */
   async function signIn() {
-    working = true;
-    problem = null;
+    const mine = startPopup();
     const popup = auth.api.signInWithPopup(auth.instance, newProvider());
     render();
     try {
       await popup;
       track("login");
     } catch (err) {
+      if (mine !== attempt) return; // 다시 눌러 새 창을 열었다
       problem = popupProblem(err, "failed");
-    } finally {
-      working = false;
-      render();
     }
+    if (mine === attempt) dropPopup();
+    render();
   }
 
   async function signOut() {
@@ -621,13 +651,27 @@ function privacyLink() {
     const me = user;
     const { api } = auth;
     const age = Date.now() - Date.parse(me.metadata.lastSignInTime);
-    const check = age < 3 * 60 * 1000 ? null : api.reauthenticateWithPopup(me, newProvider());
+    if (age >= 3 * 60 * 1000) {
+      const mine = startPopup();
+      const check = api.reauthenticateWithPopup(me, newProvider());
+      render();
+      try {
+        await check;
+      } catch (err) {
+        if (mine !== attempt) return;
+        dropPopup();
+        problem = popupProblem(err, "removeFailed");
+        render();
+        return;
+      }
+      if (mine !== attempt || user !== me) return; // 그사이 취소했다 — 지우지 않는다
+      dropPopup();
+    }
     problem = null;
     removing = true;
     render();
     let gone = false;
     try {
-      await check;
       await syncing;
       const { api: fsApi, store: fs } = await loadDb();
       await fsApi.deleteDoc(fsApi.doc(fs, "users", me.uid));
