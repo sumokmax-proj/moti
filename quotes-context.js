@@ -1366,4 +1366,44 @@ const QUOTES_CONTEXT = {
     ko: "해군 대령이 배에 여자를 태우면 편히 모실 수가 없어 싫다고 하자, 제독의 아내인 크로프트 부인이 나무란다. 여자들이 이성을 지닌 사람이 아니라 다 고운 마님인 것처럼 말하지 말라고. 그러고서 이 말을 한다. 부인은 남편과 함께 여러 바다를 건넌 사람이다. 물결을 바라지는 않아도, 물결이 있으리라는 것은 안다.",
     en: "A navy captain says that he hates to have women on board, since a ship can never be made comfortable enough for them. Mrs. Croft, an admiral's wife, scolds him for talking as if women were all fine ladies instead of rational creatures. Then she says this. She has crossed many seas beside her husband. She does not wish for waves, but she knows that they will come.",
   },
+  377: {
+    ko: "바로 앞에서 소로는 그림을 그리고 조각을 새기는 것도 대단하지만, 우리가 바라보는 공기 자체를 새기고 그리는 것이 훨씬 영광스럽다고 말한다. 숲으로 간 까닭을 밝히는 유명한 대목 바로 앞이다. 붓을 못 잡아도 된다. 아침의 첫 십 분을 어떻게 쓰는지, 누구에게 어떤 얼굴로 인사하는지가 이미 작품이다.",
+    en: "Just before this Thoreau says that it is something to paint a picture or carve a statue, but far more glorious to carve and paint the very atmosphere through which we look. It stands right before the famous passage on why he went to the woods. You need not be able to hold a brush. How you spend the first ten minutes of the morning, and the face with which you greet someone, are already the work.",
+  },
+  378: {
+    ko: "적은 몇 배나 많고 아군은 지치고 병들었다. 신하가 적이 곧 쳐들어온다고 알리자, 왕은 이렇게 대답한다. 조금 전까지만 해도 군사가 더 있었으면 하고 바라던 신하는 이제 둘이서라도 싸우겠다고 말한다. 갖춰지지 않은 것을 세기 시작하면 끝이 없다. 하나만 갖추어지면 되는 때가 있다.",
+    en: "The enemy are many times their number, and their own men are tired and sick. When a lord brings word that the French are about to charge, this is the king's reply. The cousin who a moment ago was wishing for more men now says he would fight the battle with the king alone. If we start counting what is not ready, there is no end to it. Sometimes only one thing has to be.",
+  },
+  379: {
+    ko: "대서양을 홀로 날아 건넌 첫 여성 비행사 이어하트는 시도 썼다. 이어지는 줄은 이렇다. 용기를 모르는 영혼은 작은 것들에서 놓여나지 못하고, 쓰라린 기쁨이 날개 소리를 듣는 산꼭대기도 알지 못한다. 1937년 그는 세계를 한 바퀴 도는 비행 중에 태평양에서 사라졌다. 마음의 평화는 피해서 얻는 것이 아니라고 그는 썼다.",
+    en: "Earhart, the first woman to fly the Atlantic alone, also wrote poems. The lines go on: the soul that does not know courage knows no release from little things, nor the mountain heights where bitter joy can hear the sound of wings. In 1937 she vanished over the Pacific while flying around the world. Peace of mind, she wrote, is not something you get by keeping away.",
+  },
+  380: {
+    ko: "어린 노예였던 더글러스는 여러 아이 가운데 뽑혀 농장에서 볼티모어로 보내졌다. 그 도시에서 그는 글자를 만났고, 그것이 자유로 가는 길이 되었다. 그는 그 일을 하늘의 도움이라고 믿었다. 남들이 미신이라고 웃을 줄 알면서도 그대로 적으며 이 말을 붙였다. 비웃음은 지나가지만, 나 자신과는 평생 함께 살아야 한다.",
+    en: "As a child in slavery, Douglass was picked from many others and sent from the plantation to Baltimore. There he met the alphabet, and it became his road to freedom. He believed that heaven had helped him. He knew that people might laugh at this as superstition, and he set it down anyway with these words. Ridicule passes. We have to live with ourselves all our lives.",
+  },
+  381: {
+    ko: "토요일 아침, 앤이 단풍 든 가지를 한 아름 안고 춤추듯 뛰어 들어온다. 구월에서 십일월로 바로 건너뛰면 끔찍하지 않겠느냐고도 한다. 마릴라 아주머니의 대답은 「지저분한 것들」이다. 고아원을 거쳐 온 앤에게는 당연한 것이 하나도 없었다. 그래서 시월도 선물이 된다. 이번 달에도 기뻐할 까닭이 하나쯤 있을 것이다.",
+    en: "One Saturday morning Anne comes dancing in with her arms full of red maple branches. It would be terrible, she says, if we just skipped from September to November. Marilla's reply is \"Messy things.\" Anne had come to her from an orphanage, and she took nothing for granted, so even October is a present. There must be at least one reason to be glad of this month too.",
+  },
+  382: {
+    ko: "영어의 말장난이다. 「스스로를 가볍게 여긴다」는 말은 자신을 너무 심각하게 받아들이지 않는다는 뜻인데, 천사는 그래서 정말로 가볍다는 것이다. 체스터턴은 덩치가 아주 큰 사람이었고, 그것을 두고 스스로 농담하기를 즐겼다. 실수한 날, 자신을 한번 웃어넘길 수 있다면 몸이 조금은 떠오를 것이다.",
+    en: "It is a play on words: to take yourself lightly is not to take yourself too seriously, and that, he says, is why angels really are light. Chesterton was a very large man who enjoyed joking about it. On a day when you have made a mistake, if you can manage to laugh at yourself once, you may feel your feet lift a little off the ground.",
+  },
+  383: {
+    ko: "「삶에는 팔 아름다움이 있다」로 시작하는 시다. 삶이 파는 물건은 이렇다. 절벽에 하얗게 부서지는 푸른 파도, 비 맞은 소나무 냄새, 너를 사랑하는 눈. 돈으로 살 수 있는 것은 하나도 없다. 그러니 값은 다른 것으로 치른다. 멈춰 서는 시간과 기울이는 마음이다. 시인은 그 값을 아끼지 말라고 한다.",
+    en: "The poem opens \"Life has loveliness to sell.\" Here are the goods: blue waves whitened on a cliff, the scent of pine trees in the rain, eyes that love you. None of them can be bought with money, so the price is paid in something else: the time it takes to stop, and the attention we give. The poet tells us not to be sparing with it.",
+  },
+  384: {
+    ko: "남북 전쟁이 한창이던 겨울, 링컨이 의회에 보낸 글이다. 바로 앞에서 그는 말한다. 고요한 과거의 신조는 폭풍 치는 현재에 맞지 않는다고. 한 달 뒤 그는 노예 해방 선언에 서명했다. 예전에 통하던 방법이 듣지 않을 때, 우리는 같은 방법을 더 세게 써 보려 한다. 그는 상황이 새롭다는 것부터 인정하자고 한다.",
+    en: "Lincoln sent this to Congress in the winter of the Civil War. Just before it he writes that the dogmas of the quiet past are inadequate to the stormy present. One month later he signed the Emancipation Proclamation. When the old method stops working, we tend to try the same method harder. He asks us to begin by admitting that the situation is new.",
+  },
+  385: {
+    ko: "미국의 산과 숲을 지키는 데 평생을 바친 뮤어가 유타의 산을 오르며 쓴 글이다. 그날 그가 찾던 것은 바위와 눈뿐이었고, 꽃은 바라지도 않았다. 그런데 얼마 가지 않아 길이 온통 꽃과 나비로 덮여 있었다. 무엇을 얻으려고 나선 산책이 아니어도 좋다. 집에서 십 분 거리의 나무 밑에서도 통하는 말이다.",
+    en: "Muir, who gave his life to protecting America's mountains and forests, wrote this about a climb in Utah. That day he was after rocks and snow and was hardly hoping for flowers. He had not gone far before he found the way covered in blossoms, with moths and butterflies above them. You need not set out to find anything. It works just as well under a tree ten minutes from home.",
+  },
+  386: {
+    ko: "넉넉한 점심을 먹은 뒤의 느긋함을 그린 대목이다. 좋은 음식과 이야기 사이에서 마음속 등불이 켜진다. 울프는 이어서 여자 대학의 초라한 저녁상을 보여 주며 묻는다. 왜 누구는 이런 여유를 누리고 누구는 누리지 못하는가. 자기 자신으로 있을 여유는 저절로 오지 않는다. 그래서 더 많은 사람이 누려야 한다.",
+    en: "She is describing the ease that follows a generous lunch: among good food and good talk, a lamp is lit inside. Then Woolf shows us the thin dinner at a women's college and asks why some people are given such ease and others are not. The room to be oneself does not come by itself. That is why it ought to belong to many more people.",
+  },
 };

@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 377
+// 다음 id: 387
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (134개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (144개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -109,7 +109,8 @@
 //     337,338,341,344,345,346,
 //     347,348,352,353,356,
 //     360,361,363,366,
-//     368,373,375.
+//     368,373,375,
+//     .
 //     (59·114·115·129·197·221·237·272·335 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -120,7 +121,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344, 347~349, 351, 353~354, 357, 359, 361~362, 364~366, 369~373, 376
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344, 347~349, 351, 353~354, 357, 359, 361~362, 364~366, 369~373, 376~378, 380~383, 385
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -197,7 +198,8 @@
 //      358 칸트는 위키인용집의 문구로 대조하고 영역은 Abbott 을 썼다.
 //      362 는 제인의 말이라 작가를 저자로 적는다.
 //      368 괴테는 희곡 속 인물의 말, 371 디킨스는 소설 속 서술자의 말이라 작가를 저자로 적는다. 370 아이스킬로스는 두 낱말만 발췌했고, Murray 영역도
-//      그 자리의 한 행이다. 376 오스틴도 소설 속 인물의 말이다.)
+//      그 자리의 한 행이다. 376 오스틴도 소설 속 인물의 말이다.
+//      378 셰익스피어·381 몽고메리는 작품 속 인물의 말이라 작가를 저자로 적는다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -238,7 +240,10 @@
 //     367(실험 일지 10040번(1849.3.19) — 영어 위키인용집의 출처 있는 항목, 벤스 존스 『패러데이의 생애와 편지』 2권 248쪽),
 //     368(『토르콰토 타소』 — 독일어 위키인용집의 출처 있는 항목),
 //     374(연설 「미국의 사명」(1899.2.22) — 영어 위키인용집의 출처 있는 항목),
-//     375(『음악의 집과 삶의 규칙』 4쪽 — 독일어 위키인용집의 출처 있는 항목)
+//     375(『음악의 집과 삶의 규칙』 4쪽 — 독일어 위키인용집의 출처 있는 항목),
+//     379(1928년 무렵의 시 — 영어 위키인용집의 출처 있는 항목, 동생이 쓴 전기에 실림),
+//     384(의회에 보낸 연례 교서(1862.12.1) — 영어 위키인용집의 출처 있는 항목),
+//     386(『자기만의 방』 1장 17쪽 — 영어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -7511,5 +7516,210 @@ const QUOTES = [
     year: 1817,
     sourceUrl: "https://www.gutenberg.org/cache/epub/105/pg105.txt",
     tags: ["challenge", "fear"],
+  },
+  {
+    id: 377,
+    text: {
+      ko: "하루의 질을 바꾸는 것, 그것이 가장 높은 예술이다.",
+      en: "To affect the quality of the day, that is the highest of arts.",
+    },
+    author: {
+      ko: "헨리 데이비드 소로",
+      en: "Henry David Thoreau",
+    },
+    original: "To affect the quality of the day, that is the highest of arts.",
+    lang: "en",
+    source: {
+      ko: "『월든』 2장 「나는 어디서, 무엇을 위해 살았는가」",
+      en: "*Walden*, ch. 2, \"Where I Lived, and What I Lived For\"",
+    },
+    year: 1854,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+    tags: ["meaning", "energy"],
+  },
+  {
+    id: 378,
+    text: {
+      ko: "우리 마음이 준비되었다면, 모든 것이 준비된 것이다.",
+      en: "All things are ready, if our minds be so.",
+    },
+    author: {
+      ko: "윌리엄 셰익스피어",
+      en: "William Shakespeare",
+    },
+    original: "All things are ready, if our minds be so.",
+    lang: "en",
+    source: {
+      ko: "『헨리 5세』 4막 3장, 헨리 왕의 대사",
+      en: "*Henry V*, act 4, scene 3, spoken by King Henry",
+    },
+    year: 1599,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1521/pg1521.txt",
+    tags: ["preparation", "fear"],
+  },
+  {
+    id: 379,
+    text: {
+      ko: "용기는 평화를 내주는 대가로 삶이 요구하는 값이다.",
+      en: "Courage is the price that Life exacts for granting peace.",
+    },
+    author: {
+      ko: "아멜리아 이어하트",
+      en: "Amelia Earhart",
+    },
+    original: "Courage is the price that Life exacts for granting peace.",
+    lang: "en",
+    source: {
+      ko: "시 「용기」",
+      en: "Poem, \"Courage\"",
+    },
+    year: 1928,
+    circa: true,
+    sourceUrl: "https://en.wikiquote.org/wiki/Amelia_Earhart",
+    cited: true,
+    tags: ["fear", "freedom"],
+  },
+  {
+    id: 380,
+    text: {
+      ko: "나는 나를 속여 스스로를 혐오하느니, 남들의 비웃음을 살지라도 나 자신에게 진실하고 싶다.",
+      en: "I prefer to be true to myself, even at the hazard of incurring the ridicule of others, rather than to be false, and incur my own abhorrence.",
+    },
+    author: {
+      ko: "프레더릭 더글러스",
+      en: "Frederick Douglass",
+    },
+    original: "I prefer to be true to myself, even at the hazard of incurring the ridicule of others, rather than to be false, and incur my own abhorrence.",
+    lang: "en",
+    source: {
+      ko: "『미국 노예, 프레더릭 더글러스의 삶에 관한 이야기』 5장",
+      en: "*Narrative of the Life of Frederick Douglass*, ch. 5",
+    },
+    year: 1845,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/23/pg23.txt",
+    tags: ["freedom", "fear"],
+  },
+  {
+    id: 381,
+    text: {
+      ko: "시월이 있는 세상에 살고 있어서 정말 기뻐요.",
+      en: "I’m so glad I live in a world where there are Octobers.",
+    },
+    author: {
+      ko: "루시 모드 몽고메리",
+      en: "L. M. Montgomery",
+    },
+    original: "I’m so glad I live in a world where there are Octobers.",
+    lang: "en",
+    source: {
+      ko: "『빨간 머리 앤』 16장, 앤의 말",
+      en: "*Anne of Green Gables*, ch. 16, spoken by Anne",
+    },
+    year: 1908,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/45/pg45.txt",
+    tags: ["energy", "hope"],
+  },
+  {
+    id: 382,
+    text: {
+      ko: "천사들이 날 수 있는 것은 스스로를 가볍게 여길 줄 알기 때문이다.",
+      en: "Angels can fly because they can take themselves lightly.",
+    },
+    author: {
+      ko: "G. K. 체스터턴",
+      en: "G. K. Chesterton",
+    },
+    original: "Angels can fly because they can take themselves lightly.",
+    lang: "en",
+    source: {
+      ko: "『정통』 7장 「영원한 혁명」",
+      en: "*Orthodoxy*, ch. 7, \"The Eternal Revolution\"",
+    },
+    year: 1908,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/16769/pg16769.txt",
+    tags: ["freedom"],
+  },
+  {
+    id: 383,
+    text: {
+      ko: "아름다움을 위해 가진 것을 모두 써라. 그것을 사고, 결코 값을 헤아리지 마라.",
+      en: "Spend all you have for loveliness, / Buy it and never count the cost.",
+    },
+    author: {
+      ko: "세라 티즈데일",
+      en: "Sara Teasdale",
+    },
+    original: "Spend all you have for loveliness, / Buy it and never count the cost",
+    lang: "en",
+    source: {
+      ko: "『사랑의 노래』 「맞바꿈(Barter)」",
+      en: "*Love Songs*, \"Barter\"",
+    },
+    year: 1917,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/442/pg442.txt",
+    tags: ["passion", "energy"],
+  },
+  {
+    id: 384,
+    text: {
+      ko: "우리의 처지가 새로우니, 우리는 새롭게 생각하고 새롭게 행동해야 한다.",
+      en: "As our case is new, so we must think anew, and act anew.",
+    },
+    author: {
+      ko: "에이브러햄 링컨",
+      en: "Abraham Lincoln",
+    },
+    original: "As our case is new, so we must think anew, and act anew.",
+    lang: "en",
+    source: {
+      ko: "의회에 보낸 연례 교서, 1862년 12월 1일",
+      en: "Annual Message to Congress, 1 December 1862",
+    },
+    kind: "speech",
+    year: 1862,
+    sourceUrl: "https://en.wikiquote.org/wiki/Abraham_Lincoln",
+    cited: true,
+    tags: ["challenge", "energy"],
+  },
+  {
+    id: 385,
+    text: {
+      ko: "자연과 함께 걸을 때마다 사람은 구한 것보다 훨씬 많은 것을 받는다.",
+      en: "in every walk with Nature one receives far more than he seeks.",
+    },
+    author: {
+      ko: "존 뮤어",
+      en: "John Muir",
+    },
+    original: "in every walk with Nature one receives far more than he seeks.",
+    lang: "en",
+    source: {
+      ko: "『가파른 산길(Steep Trails)』 9장",
+      en: "*Steep Trails*, ch. 9",
+    },
+    year: 1918,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/326/pg326.txt",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 386,
+    text: {
+      ko: "서두를 필요 없다. 반짝일 필요 없다. 자기 자신 말고는 그 누구도 될 필요 없다.",
+      en: "No need to hurry. No need to sparkle. No need to be anybody but oneself.",
+    },
+    author: {
+      ko: "버지니아 울프",
+      en: "Virginia Woolf",
+    },
+    original: "No need to hurry. No need to sparkle. No need to be anybody but oneself.",
+    lang: "en",
+    source: {
+      ko: "『자기만의 방』 1장",
+      en: "*A Room of One's Own*, ch. 1",
+    },
+    year: 1929,
+    sourceUrl: "https://en.wikiquote.org/wiki/Virginia_Woolf",
+    cited: true,
+    tags: ["freedom", "meaning"],
   },
 ];
