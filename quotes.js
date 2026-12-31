@@ -11,7 +11,7 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 327
+// 다음 id: 337
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
@@ -78,7 +78,7 @@
 //       id 319 안연 James Legge
 //       id 320 손무 Lionel Giles
 //
-//  3) 자체 번역 (118개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (128개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -93,8 +93,9 @@
 //     287,288,291,292,294,295,
 //     301,302,303,304,305,
 //     308,314,315,316,
-//     321,322,323,324,325,326.
-//     (59·114·115·129·197·221·237·272 는 한국어 원문이라 text.en 만 자체 번역이다.)
+//     321,322,323,324,325,326,
+//     327,328,329,330,331,332,333,334,335,336.
+//     (59·114·115·129·197·221·237·272·335 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
 // translator 가 없다는 것은 자체 번역이라는 뜻이다. 이 규칙을 바꾸지 말 것.
@@ -104,7 +105,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~336
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -171,7 +172,9 @@
 //      307 니체·310 와일드는 문장 중간이라 첫 글자를 대문자로 올렸다(310 은 뒤 두 절의 발췌). 309 멜빌·310 와일드·316 실러는 작품 속
 //      인물의 말이라 작가를 저자로 적는다. 311 홈스는 쌍점 앞까지 발췌하고 마침표를 찍었다. 314 는 아우구스티누스가 들은 목소리를 적은 것이다.
 //      319 안연은 『맹자』, 324 사광은 『설원』, 325 초장왕은 『사기』가 전하는 말로, 말한 사람을 저자로 적는다(187 과 같은 방식).
-//      322 황벽은 『완릉록』 끝의 게송으로, 널리 도는 「一番」 이 아니라 위키문헌 본문의 「一翻」 을 따랐다. 326 왕양명은 앞서 보낸 편지의 말을 스스로 다시 인용한 것이다.)
+//      322 황벽은 『완릉록』 끝의 게송으로, 널리 도는 「一番」 이 아니라 위키문헌 본문의 「一翻」 을 따랐다. 326 왕양명은 앞서 보낸 편지의 말을 스스로 다시 인용한 것이다.
+//      330 체호프는 작품 속 인물의 말이라 작가를 저자로 적는다. 332 샤우키는 『아르리살라』 691호가 인용한 시구로 대조했다. 334 응우옌꽁쯔는 베트남어 원문이라 vi 도 원문 그대로다.
+//      335 김천택은 위키문헌의 옛 표기를 original 에 두고 띄어 적었으며, text.ko 는 표준 표기와 요즘 말로 적었다(221 과 같다). 336 후쿠자와는 「と言えり(라고 한다)」 앞까지 발췌했다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -196,7 +199,10 @@
 //     312(「교회법과 봉건법에 관한 논문」 1765 — 영어 위키인용집의 출처 있는 항목),
 //     313(존 애덤스에게 보낸 편지 1815.6.10 — 영어 위키인용집의 출처 있는 항목),
 //     315(『나의 생각』, 플레이아드판 975쪽 — 프랑스어 위키인용집의 출처 있는 항목),
-//     316(『발렌슈타인의 진영』 11장 — 독일어 위키인용집의 출처 있는 항목)
+//     316(『발렌슈타인의 진영』 11장 — 독일어 위키인용집의 출처 있는 항목),
+//     327(「캅카스」 1845.11.18 — 우크라이나어 위키인용집의 출처 있는 항목),
+//     328(「Contra spem spero!」 — 우크라이나어 위키인용집의 출처 있는 항목),
+//     333(『리쿠테이 모하란』 2부 48 — 히브리어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -6384,5 +6390,213 @@ const QUOTES = [
     year: 1517,
     sourceUrl: "https://zh.wikisource.org/wiki/%E7%8E%8B%E9%99%BD%E6%98%8E%E9%9B%86/%E5%8D%B704",
     tags: ["challenge"],
+  },
+  {
+    id: 327,
+    text: {
+      ko: "싸워라, 그러면 이길 것이다!",
+      en: "Keep fighting, and you will prevail!",
+    },
+    author: {
+      ko: "타라스 셰우첸코",
+      en: "Taras Shevchenko",
+    },
+    original: "Борітеся — поборете",
+    lang: "uk",
+    source: {
+      ko: "「캅카스(Кавказ)」, 1845년 11월 18일",
+      en: "\"The Caucasus\" (Kavkaz), 18 November 1845",
+    },
+    year: 1845,
+    sourceUrl: "https://uk.wikiquote.org/wiki/%D0%A2%D0%B0%D1%80%D0%B0%D1%81_%D0%A8%D0%B5%D0%B2%D1%87%D0%B5%D0%BD%D0%BA%D0%BE",
+    cited: true,
+    tags: ["challenge", "hope"],
+  },
+  {
+    id: 328,
+    text: {
+      ko: "아니, 나는 눈물 사이로 웃고 싶다. 불행 한가운데서 노래 부르고 싶다. 희망이 없어도 희망하고 싶다. 나는 살고 싶다!",
+      en: "No, I want to laugh through my tears, to sing songs in the midst of misfortune, to hope even without hope. I want to live!",
+    },
+    author: {
+      ko: "레샤 우크라인카",
+      en: "Lesya Ukrainka",
+    },
+    original: "Ні, я хочу крізь сльози сміятись, / Серед лиха співати пісні, / Без надії таки сподіватись, / Жити хочу!",
+    lang: "uk",
+    source: {
+      ko: "「희망 없이 희망하노라(Contra spem spero!)」",
+      en: "\"Contra spem spero!\" (Against Hope, I Hope)",
+    },
+    year: 1890,
+    sourceUrl: "https://uk.wikiquote.org/wiki/%D0%9B%D0%B5%D1%81%D1%8F_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%BA%D0%B0",
+    cited: true,
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 329,
+    text: {
+      ko: "별들이 켜진다면, 그것은 누군가에게 필요하기 때문이 아닌가?",
+      en: "If the stars are being lit, then doesn't that mean someone needs it?",
+    },
+    author: {
+      ko: "블라디미르 마야콥스키",
+      en: "Vladimir Mayakovsky",
+    },
+    original: "Ведь, если звезды зажигают — / значит — это кому-нибудь нужно?",
+    lang: "ru",
+    source: {
+      ko: "「들어 보세요!(Послушайте!)」",
+      en: "\"Listen!\" (Poslushayte!)",
+    },
+    year: 1914,
+    sourceUrl: "https://ru.wikisource.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D1%83%D1%88%D0%B0%D0%B9%D1%82%D0%B5!_(%D0%9C%D0%B0%D1%8F%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9)",
+    tags: ["meaning", "hope"],
+  },
+  {
+    id: 330,
+    text: {
+      ko: "사람은 모든 것이 아름다워야 한다. 얼굴도, 옷도, 영혼도, 생각도.",
+      en: "In a human being everything should be beautiful: the face, the clothes, the soul and the thoughts.",
+    },
+    author: {
+      ko: "안톤 체호프",
+      en: "Anton Chekhov",
+    },
+    original: "В человеке должно быть все прекрасно: и лицо, и одежда, и душа, и мысли.",
+    lang: "ru",
+    source: {
+      ko: "희곡 『바냐 아저씨』 2막, 의사 아스트로프의 대사",
+      en: "*Uncle Vanya*, act 2, spoken by the doctor Astrov",
+    },
+    year: 1897,
+    sourceUrl: "https://ru.wikisource.org/wiki/%D0%94%D1%8F%D0%B4%D1%8F_%D0%92%D0%B0%D0%BD%D1%8F_(%D0%A7%D0%B5%D1%85%D0%BE%D0%B2)/%D0%94%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B5_%D0%B2%D1%82%D0%BE%D1%80%D0%BE%D0%B5",
+    tags: ["meaning"],
+  },
+  {
+    id: 331,
+    text: {
+      ko: "아는 이는 힘이 있다. 앎으로 늙은 마음도 젊어진다.",
+      en: "Whoever has knowledge has power; through knowledge an old heart grows young.",
+    },
+    author: {
+      ko: "피르다우시",
+      en: "Ferdowsi",
+    },
+    original: "توانا بُوَد هر که دانا بُوَد / ز دانش، دل پیر، بُرنا بود",
+    lang: "fa",
+    source: {
+      ko: "『샤나메(왕들의 책)』 첫머리",
+      en: "*Shahnameh* (Book of Kings), opening section",
+    },
+    year: 1010,
+    circa: true,
+    sourceUrl: "https://ganjoor.net/ferdousi/shahname/aghaz/sh1",
+    tags: ["preparation", "energy"],
+  },
+  {
+    id: 332,
+    text: {
+      ko: "바라는 것은 소망만으로 얻어지지 않는다. 세상은 싸워서 얻는 것이다.",
+      en: "What we seek is not attained by wishing; the world is taken by striving.",
+    },
+    author: {
+      ko: "아흐마드 샤우키",
+      en: "Ahmed Shawqi",
+    },
+    original: "وما نيل المطالب بالتمني ... ولكن تؤخذ الدنيا غِلابا",
+    lang: "ar",
+    source: {
+      ko: "「내 마음에 물어보라(سلوا قلبي)」",
+      en: "\"Ask My Heart\" (Salu Qalbi)",
+    },
+    year: 1914,
+    circa: true,
+    sourceUrl: "https://ar.wikisource.org/wiki/%D9%85%D8%AC%D9%84%D8%A9_%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D9%84%D8%A9/%D8%A7%D9%84%D8%B9%D8%AF%D8%AF_691/%D9%87%D8%B2%D9%84._._.!",
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 333,
+    text: {
+      ko: "사람은 아주아주 좁은 다리를 건너야 한다. 무엇보다 중요한 것은 조금도 겁먹지 않는 것이다.",
+      en: "A person must cross a very, very narrow bridge, and the main thing of all is not to give way to fear at all.",
+    },
+    author: {
+      ko: "브레슬로프의 나흐만",
+      en: "Nachman of Breslov",
+    },
+    original: "האדם צריך לעבור על גשר צר מאד מאד, והכלל והעיקר שלא יתפחד כלל.",
+    lang: "he",
+    source: {
+      ko: "『리쿠테이 모하란』 2부 48",
+      en: "*Likutei Moharan*, part 2, 48",
+    },
+    year: 1808,
+    circa: true,
+    sourceUrl: "https://he.wikiquote.org/wiki/%D7%A0%D7%97%D7%9E%D7%9F_%D7%9E%D7%91%D7%A8%D7%A1%D7%9C%D7%91",
+    cited: true,
+    tags: ["fear"],
+  },
+  {
+    id: 334,
+    text: {
+      ko: "하늘과 땅 사이에 났다는 이름을 얻었으니, 산과 강 앞에 무언가 이름을 남겨야 한다.",
+      en: "Having gained the name of one who lives between heaven and earth, I must leave some name before the mountains and rivers.",
+    },
+    author: {
+      ko: "응우옌꽁쯔",
+      en: "Nguyễn Công Trứ",
+    },
+    original: "Đã mang tiếng ở trong trời đất, / Phải có danh gì với núi sông.",
+    lang: "vi",
+    source: {
+      ko: "「과거 길에 스스로 읊다(Đi thi tự vịnh)」",
+      en: "\"On My Way to the Examinations\" (Đi thi tự vịnh)",
+    },
+    year: 1815,
+    circa: true,
+    sourceUrl: "https://vi.wikisource.org/wiki/%C4%90i_thi_t%E1%BB%B1_v%E1%BB%8Bnh",
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 335,
+    text: {
+      ko: "잘 간다고 달리지 말고, 못 간다고 쉬지 마라. 부디 그치지 말고 짧은 시간도 아껴 써라. 가다가 그만두면 아니 간 것만 못하다.",
+      en: "Do not race because you are going well; do not rest because you are going badly. Never stop, and treasure each brief moment. To quit midway is worse than not to go.",
+    },
+    author: {
+      ko: "김천택",
+      en: "Kim Cheon-taek",
+    },
+    original: "잘 가노라 닷지 말며 못 가노라 쉬지 말라 / 브ᄃᆡ 긋지 말고 寸陰을 앗겻슬아 / 가다가 中止곳 ᄒᆞ면 안이 갈만 못ᄒᆞᆫ이라",
+    lang: "ko",
+    source: {
+      ko: "시조 「잘 가노라 닷지 말며」",
+      en: "Sijo, \"Do Not Race Because You Are Going Well\"",
+    },
+    year: 1728,
+    circa: true,
+    sourceUrl: "https://ko.wikisource.org/wiki/%EC%9E%98_%EA%B0%80%EB%85%B8%EB%9D%BC_%EB%8B%B7%EC%A7%80_%EB%A7%90%EB%A9%B0",
+    tags: ["perseverance", "energy"],
+  },
+  {
+    id: 336,
+    text: {
+      ko: "하늘은 사람 위에 사람을 만들지 않고, 사람 아래에 사람을 만들지 않는다.",
+      en: "Heaven creates no person above another person, and no person below another person.",
+    },
+    author: {
+      ko: "후쿠자와 유키치",
+      en: "Fukuzawa Yukichi",
+    },
+    original: "天は人の上に人を造らず人の下に人を造らず",
+    lang: "ja",
+    source: {
+      ko: "『학문의 권장』 초편, 첫 문장",
+      en: "*An Encouragement of Learning* (Gakumon no susume), section 1, first sentence",
+    },
+    year: 1872,
+    sourceUrl: "https://www.aozora.gr.jp/cards/000296/files/47061_29420.html",
+    tags: ["freedom", "preparation"],
   },
 ];

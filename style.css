@@ -782,6 +782,7 @@ button.favorite-item-author:focus-visible {
   font-size: 15px;
   line-height: 1.8;
   word-break: keep-all;
+  overflow-wrap: anywhere; /* 띄어쓰기 없는 일본어·한문이 옆으로 넘치지 않게 */
 }
 
 .note-orig-label {

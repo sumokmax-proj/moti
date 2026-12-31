@@ -1166,4 +1166,44 @@ const QUOTES_CONTEXT = {
     ko: "비유로만 한 말이 아니다. 철학자 왕양명은 이때 정말로 군대를 이끌고 산속의 도적을 치러 가는 길이었다. 내일이면 적의 소굴로 들어간다고 제자들에게 알리는 편지에서, 그는 예전에 한 이 말을 다시 꺼낸다. 좀도둑을 쓸어 내는 일이 무슨 대단한 일이겠느냐, 너희가 마음의 도적을 쓸어 낸다면 그것이야말로 위업이라고.",
     en: "This was not only a figure of speech. The philosopher Wang Yangming really was leading troops against bandits in the mountains. In a letter telling his students that he would enter the enemy's lair the next day, he brings back this saying of his. What is so remarkable about sweeping away petty robbers? If you can clear out the bandits of the mind, he writes, that will be a truly great achievement.",
   },
+  327: {
+    ko: "우크라이나어로는 단 두 낱말이다. 「싸우다」와 「싸워 이기다」가 한 뿌리에서 나와, 싸움 속에 이미 이김이 들어 있는 것처럼 들린다. 시인은 제정 러시아의 군대에 맞선 캅카스 사람들에게 이 시를 바쳤다. 농노로 태어나 벗들이 몸값을 치러 자유를 얻은 그는, 이런 시들 때문에 열 해 동안 유형을 살았다.",
+    en: "In Ukrainian it is only two words, and \"fight\" and \"prevail\" grow from the same root, so that the victory seems already to be inside the struggle. Shevchenko wrote the poem for the peoples of the Caucasus who were resisting the armies of imperial Russia. Born a serf and freed when friends bought him out, he paid for poems like this with ten years of exile.",
+  },
+  328: {
+    ko: "라틴어로 된 제목은 「희망을 거슬러 희망한다」는 뜻이다. 우크라이나의 시인 레샤 우크라인카는 어릴 때 뼈에 결핵을 앓기 시작해 평생 아픈 몸으로 살았다. 이 시를 쓸 때 스무 살이 채 안 되었다. 그가 바란 것은 병이 나은 뒤의 삶이 아니다. 눈물이 있는 채로 웃고, 불행이 있는 채로 노래하는 지금의 삶이다.",
+    en: "The Latin title means \"Against hope, I hope.\" The Ukrainian poet Lesya Ukrainka had tuberculosis of the bone from childhood and lived with illness all her life. She was not yet twenty when she wrote this. What she asks for is not a life after the illness is gone. It is to laugh with the tears still there, and to sing with the misfortune still there, now.",
+  },
+  329: {
+    ko: "제목은 「들어 보세요!」다. 이어지는 시에서 누군가가 한낮의 먼지바람을 뚫고 신에게 달려가, 별이 꼭 하나는 있어야 한다고 울며 매달린다. 별 없는 고통은 견딜 수 없다고. 시인은 끝에서 이 물음을 다시 묻는다. 그러니 저녁마다 지붕 위에 별이 하나라도 켜져야 하는 것 아니냐고. 스무 살 무렵의 마야콥스키가 썼다.",
+    en: "The poem is called \"Listen!\" In it someone fights through a storm of midday dust, bursts in on God and begs, weeping, that there must be at least one star, because he cannot bear the torment of a starless sky. At the end the poet asks this again: so it must be needed, that every evening over the roofs at least one star should light up? Mayakovsky was about twenty.",
+  },
+  330: {
+    ko: "시골 의사 아스트로프가 늦은 밤에 하는 말이다. 그는 아름다운 한 여인을 두고 말을 잇는다. 그 사람은 물론 아름답다, 하지만 먹고 자고 거닐며 모두를 홀릴 뿐, 하는 일이 아무것도 없다. 그러니 이 말은 잘 꾸미라는 충고가 아니다. 얼굴과 옷에 들이는 정성을 영혼과 생각에도 들이라는 말이다.",
+    en: "Astrov, a country doctor, says this late at night. He is speaking of a beautiful woman, and he goes on: she is lovely, no question, but she only eats, sleeps, walks about and charms us all with her beauty, and nothing more. So this is no advice on looking good. It asks us to give our soul and our thoughts the care we give our face and our clothes.",
+  },
+  331: {
+    ko: "「아는 것이 힘이다」라면 다들 프랜시스 베이컨을 떠올린다. 그보다 육백 년쯤 앞서 페르시아의 시인 피르다우시가 이렇게 썼다. 그것도 뒷줄까지 붙여서. 이 시가 여는 『샤나메』는 신화와 역사 속 왕들의 이야기를 오만 짝 안팎의 시구로 엮은 책이다. 그는 여기에 서른 해 남짓을 바쳤다고 전한다.",
+    en: "\"Knowledge is power\" makes most of us think of Francis Bacon. Some six hundred years before him the Persian poet Ferdowsi had written this, and he added the second half. It stands near the opening of the *Shahnameh*, which tells the stories of the kings of myth and history in some fifty thousand couplets. He is said to have given it more than thirty years of his life.",
+  },
+  332: {
+    ko: "이집트의 시인 샤우키는 살아 있을 때 「시인들의 왕자」로 불렸다. 예언자의 탄생일을 기리는 이 긴 시는 뒷날 가수 움 쿨숨의 노래로 아랍 세계에 퍼졌다. 당시 잡지는 움 쿨숨이 이 구절에 이르면 청중이 떠나갈 듯 끓어올랐다고 전한다. 바라기만 하던 마음을 벌떡 일으켜 세우는 한 줄이다.",
+    en: "The Egyptian poet Shawqi was known in his lifetime as the \"Prince of Poets.\" This long poem for the Prophet's birthday later spread through the Arab world in the voice of the singer Umm Kulthum. A magazine of the time reports how the audience boiled over with excitement when she reached this verse. It is a line that gets a wishful heart up on its feet.",
+  },
+  333: {
+    ko: "「온 세상은 아주 좁은 다리」라는 노래로 널리 알려졌지만, 책에 적힌 말은 조금 다르다. 히브리어 동사의 모양은 두려움이 찾아오는 것보다 스스로 겁을 불러들이는 것에 가깝다. 다리는 정말로 좁다. 두려운 마음이 드는 것까지 막을 수는 없다. 다만 그 두려움을 스스로 키우지는 말라는 말이다.",
+    en: "Many know it from a song, \"The whole world is a very narrow bridge,\" but the words in the book are a little different. The form of the Hebrew verb is closer to working oneself into fear than to simply being afraid. The bridge really is narrow, and we cannot stop fear from coming. What the rabbi asks is that we not feed it ourselves.",
+  },
+  334: {
+    ko: "과거를 보러 가는 길에 읊은 시다. 첫 줄부터 배짱이 좋다. 가는데 빈손으로 돌아올 수야 있겠는가. 하지만 응우옌꽁쯔는 마흔이 넘어서야 급제했다. 그 뒤 장수로, 관리로 오르내리며 바닷가의 거친 땅을 논으로 일구어 많은 사람을 먹여 살렸다. 그가 정말로 산과 강 앞에 남긴 이름은 그 땅에 있다.",
+    en: "He composed it on the road to the state examinations, and it opens boldly: having set out, how could I come back empty-handed? In fact Nguyễn Công Trứ was past forty before he passed. He went on to rise and fall as a general and official, and he turned wild coastland into rice fields that fed a great many people. The name he left before the mountains and rivers is there, in that land.",
+  },
+  335: {
+    ko: "김천택은 입으로만 전하던 노래를 모아 『청구영언』을 엮은 사람이다. 포교를 지낸 가객으로, 사대부가 아니었다. 이 시조는 빠른 사람과 느린 사람을 함께 타이른다. 잘 간다고 내달리지 말고, 못 간다고 주저앉지 마라. 원문의 「촌음」은 한 치의 그늘, 해시계의 그림자가 한 치 움직이는 짧은 시간을 말한다.",
+    en: "Kim Cheon-taek compiled *Cheonggu yeongeon*, the first great anthology of sijo, gathering songs that had lived mostly in people's mouths. He was a singer who had served as a police officer, not a nobleman. His own song counsels the quick and the slow together. \"Each brief moment\" is, in the original, \"an inch of shadow\": the time it takes the shade on a sundial to move an inch.",
+  },
+  336: {
+    ko: "이 말만 떼어 평등의 선언으로 외곤 하지만, 책은 곧바로 묻는다. 그런데 어째서 세상에는 어진 이와 어리석은 이, 가난한 이와 넉넉한 이가 있는가? 그의 답은 배움이다. 책 제목이 『학문의 권장』인 까닭이다. 원문은 이 말끝에 「라고 한다」를 붙여 들은 말처럼 적었다. 신분제가 막 무너진 일본에서 이 책은 엄청나게 팔렸다.",
+    en: "People quote it as a declaration of equality, but the book at once asks: then why are there wise and foolish, rich and poor? Its answer is learning, which is why it is called *An Encouragement of Learning*. In the original the sentence ends with \"so it is said,\" as if he were passing on something he had heard. In a Japan where the old class system had just fallen, the book sold in enormous numbers.",
+  },
 };
