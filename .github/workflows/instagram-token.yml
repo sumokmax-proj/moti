@@ -1,0 +1,59 @@
+# 인스타그램 토큰 자동 갱신 — 처음 한 번 넣은 IG_TOKEN 을 매주 갱신해, 다시 넣을 일이 없게 한다.
+#
+#   토큰은 60일 쓰고, 만료 전에 갱신하면 그날부터 다시 60일이다. 갱신한 토큰은 IG_TOKEN 에서 만든 키로
+#   암호화해(AES-256-GCM) ig-token 브랜치의 token.enc 에 둔다 — 그 브랜치에는 이 파일 하나만 있다.
+#   자동 게시(instagram.yml)는 이 저장본을 먼저 쓰고, 없거나 풀리지 않으면 IG_TOKEN 을 쓴다.
+#   토큰을 새로 받아 IG_TOKEN 을 바꾸면 예전 저장본은 저절로 무시되고, 다음 갱신 때 새로 쓰인다.
+#   갱신이 실패하면(토큰이 이미 만료 등) GitHub 이 메일을 보낸다. tools/ig-token.js
+
+name: Instagram token
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # 매주 월요일 03:17 UTC(한국 12:17)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-token
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 갱신해 둔 토큰 가져오기
+        run: |
+          git fetch -q origin ig-token 2>/dev/null && git show FETCH_HEAD:token.enc > "$RUNNER_TEMP/token.enc" || echo "저장된 토큰 없음 — IG_TOKEN 에서 시작"
+
+      - name: 갱신
+        id: refresh
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN_STORE: ${{ runner.temp }}/token.enc
+        run: |
+          if [ -z "$IG_TOKEN" ]; then echo "IG_TOKEN 이 아직 없다 — 넘어간다"; exit 0; fi
+          node tools/ig-token.js refresh --out "$RUNNER_TEMP/new.enc"
+
+      - name: 암호화한 토큰을 ig-token 브랜치에
+        if: steps.refresh.outputs.refreshed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir "$RUNNER_TEMP/store" && cd "$RUNNER_TEMP/store"
+          git init -q
+          cp "$RUNNER_TEMP/new.enc" token.enc
+          git add token.enc
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Instagram token, refreshed (encrypted)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:ig-token

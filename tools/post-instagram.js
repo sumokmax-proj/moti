@@ -18,12 +18,14 @@
  *   - 같은 캡션이 계정의 최근 게시물에 이미 있으면 다시 올리지 않고 그 주소만 적는다.
  *   - 토큰은 출력하지 않는다. API 의 오류 메시지만 보인다.
  *
- * 환경 변수: IG_TOKEN(필수, GitHub Secrets) · IG_USERNAME · IG_API_VERSION · PROMO_SITE · IG_API_BASE(시험용) · IG_DATE */
+ * 토큰: 매주 갱신해 둔 것(ig-token 브랜치의 token.enc, tools/ig-token.js)이 있으면 그것, 없으면 IG_TOKEN.
+ * 환경 변수: IG_TOKEN(필수, GitHub Secrets) · IG_TOKEN_STORE · IG_USERNAME · IG_API_VERSION · PROMO_SITE · IG_API_BASE(시험용) · IG_DATE */
 
 const fs = require("fs");
 const path = require("path");
 const { ROOT } = require("./lib");
 const { listPosts, postDir, todayKST } = require("./make-promo");
+const { loadToken } = require("./ig-token");
 
 const API_VERSION = process.env.IG_API_VERSION || "v23.0";
 const API = `${(process.env.IG_API_BASE || "https://graph.instagram.com").replace(/\/$/, "")}/${API_VERSION}`;
@@ -32,8 +34,9 @@ const USERNAME = process.env.IG_USERNAME || "motimoti_page";
 
 class Stop extends Error {}
 
+let token = null; // run() 이 고른다 — 갱신해 둔 저장본(ig-token 브랜치) 또는 IG_TOKEN
+
 async function api(method, pathname, params = {}) {
-  const token = process.env.IG_TOKEN;
   const url = new URL(`${API}/${pathname}`);
   let body;
   if (method === "GET") {
@@ -90,7 +93,8 @@ async function run({ dryRun = false, date = todayKST(), root = ROOT, log = conso
     log(`${date} — 올릴 게시물이 없다`);
     return { posted: [] };
   }
-  if (!process.env.IG_TOKEN) throw new Stop(`${date} 에 올릴 게시물이 ${due.length}건 있는데 IG_TOKEN 이 없다`);
+  ({ token } = loadToken());
+  if (!token) throw new Stop(`${date} 에 올릴 게시물이 ${due.length}건 있는데 IG_TOKEN 이 없다`);
 
   const me = await api("GET", "me", { fields: "user_id,username" });
   if (me.username !== USERNAME) throw new Stop(`토큰의 계정이 @${me.username} 이다(@${USERNAME} 이어야 한다) — 올리지 않는다`);

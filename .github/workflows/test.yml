@@ -10,7 +10,7 @@ name: Test
 
 on:
   push:
-    branches: ["**"]
+    branches: ["**", "!ig-token"] # ig-token 은 암호화한 토큰만 담은 브랜치(instagram-token.yml)
   pull_request:
   workflow_dispatch:
 

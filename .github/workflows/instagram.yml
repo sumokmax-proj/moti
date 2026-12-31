@@ -4,8 +4,9 @@
 #   그림은 배포(pages.yml)가 motimoti.page/promo/ 에 그려 둔다. 올린 뒤 url 을 커밋하고 사이트를
 #   다시 배포한다 → motimoti.page/ig 에 실린다.
 #
-#   필요한 것: 저장소 Settings → Secrets and variables → Actions → IG_TOKEN
+#   필요한 것: 저장소 Settings → Secrets and variables → Actions → IG_TOKEN — 처음 한 번만.
 #              (Meta 개발자 앱의 Instagram 로그인 토큰, instagram_business_content_publish 권한)
+#              60일 토큰이지만 instagram-token.yml 이 매주 갱신해 암호화해 둔다 — 다시 넣을 일이 없다.
 #   손으로 돌리기: Actions → Instagram → Run workflow. 처음에는 dry_run 으로(올리기 직전까지만).
 #   실패하면(토큰 만료 등) GitHub 이 메일을 보낸다 — 아무것도 올라가지 않은 채로 멈춘다.
 
@@ -45,10 +46,16 @@ jobs:
         with:
           node-version: 22
 
+      # 매주 갱신해 둔 토큰(암호화, ig-token 브랜치) — 없으면 IG_TOKEN 을 그대로 쓴다
+      - name: 갱신해 둔 토큰 가져오기
+        run: |
+          git fetch -q origin ig-token 2>/dev/null && git show FETCH_HEAD:token.enc > "$RUNNER_TEMP/token.enc" || echo "저장된 토큰 없음 — IG_TOKEN 을 쓴다"
+
       - name: 오늘 올릴 게시물 올리기
         id: post
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN_STORE: ${{ runner.temp }}/token.enc
           IG_DATE: ${{ inputs.date }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |

@@ -13,6 +13,7 @@ const { createReport } = require("./lib");
 
 const report = createReport("인스타그램 자동 게시 시험");
 const TOKEN = "test-token";
+const NEW_TOKEN = "test-token-refreshed";
 const DATE = "2099-01-05";
 const CAPTION = "첫 줄.\n\n#명언 #오늘의문장";
 
@@ -20,7 +21,7 @@ const calls = [];
 let state = {};
 function reset(over = {}) {
   calls.length = 0;
-  state = { username: "motimoti_page", recent: [], missingImage: false, expired: false, nextId: 1, ...over };
+  state = { username: "motimoti_page", recent: [], missingImage: false, expired: false, refreshFails: false, nextId: 1, tokens: [TOKEN, NEW_TOKEN], ...over };
 }
 
 function startServer() {
@@ -41,9 +42,13 @@ function startServer() {
       return send(404, "no");
     }
     // 가짜 인스타그램 API
-    const p = url.pathname.replace(/^\/v23\.0\//, "");
+    const p = url.pathname.replace(/^\/v23\.0\//, "").replace(/^\//, "");
     calls.push({ method: req.method, path: p, params });
-    if (params.access_token !== TOKEN) return send(400, { error: { message: "bad token", code: 190 } });
+    if (!state.tokens.includes(params.access_token)) return send(400, { error: { message: "bad token", code: 190 } });
+    if (p === "refresh_access_token") {
+      if (state.refreshFails) return send(400, { error: { message: "token too new to refresh" } });
+      return send(200, { access_token: NEW_TOKEN, token_type: "bearer", expires_in: 5184000 });
+    }
     if (state.expired) return send(400, { error: { message: "Error validating access token: Session has expired", code: 190 } });
     if (p === "me") return send(200, { user_id: "17841", username: state.username });
     if (p === "17841/media" && req.method === "GET") return send(200, { data: state.recent });
@@ -137,6 +142,37 @@ function writePosts(root, entry) {
     r = await attempt();
     process.env.IG_TOKEN = saved;
     report.check("토큰이 없는데 올릴 게시물이 있으면 — 멈춤", /IG_TOKEN/.test(r.err || "") && calls.length === 0);
+
+    // ── 토큰 자동 갱신 (tools/ig-token.js) ──
+    const { refresh, loadToken } = require("./ig-token");
+    const store = path.join(root, "token.enc");
+    reset();
+    let rr = await refresh({ out: store, store, log: quiet, now: Date.parse("2099-01-01T00:00:00Z") });
+    const enc = fs.readFileSync(store, "utf8");
+    report.check("토큰 갱신 — 새 토큰을 암호화해 저장(파일에 토큰 글자 없음) · 60일 뒤 만료일",
+      rr.refreshed && rr.changed && rr.expiresAt === "2099-03-02" && !enc.includes(NEW_TOKEN) && !enc.includes(TOKEN) && loadToken({ store }).token === NEW_TOKEN);
+
+    writePosts(root, {});
+    reset({ tokens: [NEW_TOKEN] }); // 처음 토큰은 이제 안 된다
+    process.env.IG_TOKEN_STORE = store;
+    r = await attempt();
+    delete process.env.IG_TOKEN_STORE;
+    report.check("게시 — 갱신해 둔 토큰을 쓴다(처음 토큰이 만료돼도)", !r.err && r.ok.posted.length === 1 && calls.every((c) => c.params.access_token === NEW_TOKEN), r.err || "");
+
+    report.check("IG_TOKEN 을 새로 바꾸면 — 예전 저장본은 무시하고 새 IG_TOKEN", loadToken({ secret: "another-token", store }).token === "another-token" && loadToken({ secret: "another-token", store }).from === "secret");
+
+    reset();
+    rr = await refresh({ out: path.join(root, "x.enc"), store: path.join(root, "none.enc"), log: quiet });
+    report.check("다시 갱신 — 저장본이 없으면 IG_TOKEN 에서 시작", rr.refreshed && fs.existsSync(path.join(root, "x.enc")));
+
+    reset({ refreshFails: true });
+    rr = await refresh({ out: path.join(root, "y.enc"), log: quiet });
+    report.check("갱신이 거절돼도 토큰이 아직 쓸 만하면(발급 24시간 안 등) — 조용히 넘어감", rr.refreshed === false && !fs.existsSync(path.join(root, "y.enc")));
+
+    reset({ refreshFails: true, expired: true });
+    let msg = "";
+    try { await refresh({ out: path.join(root, "z.enc"), log: quiet }); } catch (e) { msg = e.message; }
+    report.check("토큰이 이미 만료됐으면 — 새 토큰을 넣으라고 알림", /새 토큰/.test(msg));
   } finally {
     server.close();
     fs.rmSync(root, { recursive: true, force: true });
