@@ -1206,4 +1206,44 @@ const QUOTES_CONTEXT = {
     ko: "이 말만 떼어 평등의 선언으로 외곤 하지만, 책은 곧바로 묻는다. 그런데 어째서 세상에는 어진 이와 어리석은 이, 가난한 이와 넉넉한 이가 있는가? 그의 답은 배움이다. 책 제목이 『학문의 권장』인 까닭이다. 원문은 이 말끝에 「라고 한다」를 붙여 들은 말처럼 적었다. 신분제가 막 무너진 일본에서 이 책은 엄청나게 팔렸다.",
     en: "People quote it as a declaration of equality, but the book at once asks: then why are there wise and foolish, rich and poor? Its answer is learning, which is why it is called *An Encouragement of Learning*. In the original the sentence ends with \"so it is said,\" as if he were passing on something he had heard. In a Japan where the old class system had just fallen, the book sold in enormous numbers.",
   },
+  337: {
+    ko: "시는 이렇게 이어진다. 이렇게 말해도 사람들은 믿지 않으리라. 산은 잠시 잠들어 있었을 뿐, 그 옛날 그들은 모두 불타며 움직였다. 여성들이 스스로 펴낸 잡지 『세이토』의 창간호를 연 시다. 움직이지 않는 것처럼 보이는 것들이 있다. 요사노는 그것이 산의 본모습이 아니라 잠든 모습일 뿐이라고 말한다.",
+    en: "The poem goes on: though I say this, no one will believe me; the mountains have only been asleep for a while; long ago they all moved, burning with fire. It opened the first issue of *Seitō*, a magazine that Japanese women founded and edited themselves. Some things look as if they will never move. Yosano says that is not what a mountain is. It is only a mountain asleep.",
+  },
+  338: {
+    ko: "공부하라고 다그칠 때 자주 불려 나오는 구절이지만, 시의 자리는 뜻밖이다. 바로 앞줄은 이렇다. 즐거우면 마땅히 즐기고, 말술이 있으니 이웃을 불러 모아라. 인생은 길 위의 먼지처럼 흩날리니 형제가 꼭 핏줄이어야 하겠느냐고도 한다. 그가 힘쓰라고 한 것에는 오늘을 함께 기뻐하는 일도 들어 있었다.",
+    en: "The lines are often brought out to push students to work, but the poem's setting is a surprise. Just before them it says: when there is joy, be joyful; there is a measure of wine, so call the neighbours in. Life blows about like dust on the road, it says; must brothers be of the same blood? The striving he had in mind also included being glad together today.",
+  },
+  339: {
+    ko: "사람들은 자연이 인간에게 너무 짧은 삶을 주었다고 불평한다. 동물에게도 더 긴 목숨을 주면서 말이다. 세네카는 그 불평을 이 한 문장으로 받아넘긴다. 이어서 그는 말한다. 삶은 충분히 길고, 다 잘 쓰기만 하면 가장 큰 일을 이루기에도 넉넉하게 주어졌다고. 물은 모자라지 않았다. 새고 있었을 뿐이다.",
+    en: "People complain that nature has given us too short a life, when even some animals are granted a longer one. Seneca turns the complaint aside with this sentence. Life is long enough, he goes on, and it has been given in generous measure for the very greatest things, if all of it is well invested. The jar was never too small. It was leaking.",
+  },
+  340: {
+    ko: "전쟁 첫해에 목숨을 잃은 이들을 장사 지내며 아테네의 지도자 페리클레스가 한 연설이다. 그리스어는 군더더기 없이 세 낱말을 잇는다. 행복은 자유로움이고, 자유로움은 굳센 마음이다. 행복을 찾다가 막혔다면 거꾸로 따라가 보자. 행복하지 않은 것은 자유롭지 않아서이고, 자유롭지 않은 것은 겁이 나서일 때가 있다.",
+    en: "Pericles, the leader of Athens, said this at the funeral of those who died in the first year of the war. The Greek joins three words with nothing to spare: the happy is the free, and the free is the brave. If you are stuck in the search for happiness, try following the chain backwards. Sometimes we are unhappy because we are not free, and not free because we are afraid.",
+  },
+  341: {
+    ko: "어렵기로 이름난 책 『형이상학』은 이렇게 쉬운 문장으로 시작한다. 증거로 그는 우리가 감각을, 그중에서도 보는 일을 사랑한다는 점을 든다. 쓸 데가 없을 때도 우리는 그냥 보고 싶어 한다. 공부가 재미없던 사람도 창밖의 소란에는 고개를 돌린다. 알고 싶은 마음은 배워서 생긴 것이 아니라 처음부터 있던 것이다.",
+    en: "The *Metaphysics*, famous for being hard, opens with a sentence as easy as this. As a sign of it Aristotle points to the delight we take in our senses, sight above all: we like simply to look, even when there is no use in it. Someone bored by lessons still turns to see what the noise outside is. The wish to know was not taught to us. It was there from the start.",
+  },
+  342: {
+    ko: "에픽테토스는 노예였다가 자유를 얻어 철학을 가르친 사람이다. 책은 쓰지 않았고, 제자가 받아 적은 강의가 남았다. 그는 운동선수를 예로 든다. 선수들은 먼저 어떤 선수가 될지 정하고 그에 맞춰 훈련한다. 먼 거리를 달릴 사람과 짧은 거리를 달릴 사람은 먹는 것도 걷는 것도 다르다. 순서가 중요하다. 되고 싶은 사람이 먼저다.",
+    en: "Epictetus had been a slave, won his freedom and taught philosophy. He wrote no books; what we have is what a pupil took down. His example is the athlete, who first decides what kind of athlete to be and then trains to suit. A long-distance runner eats one way and walks one way, a sprinter another. The order matters. Who you want to be comes first.",
+  },
+  343: {
+    ko: "그리스어로 여덟 낱말이 채 안 되는, 한 항목 전부다. 로마 황제가 남에게 보일 생각 없이 저를 타이르려고 적은 공책이다. 그는 누구에게든 마음껏 복수할 힘이 있던 사람이다. 그런 사람이 복수의 가장 좋은 방법으로 고른 것이 닮지 않는 것이었다. 미운 사람을 오래 들여다볼수록 닮아 가기 쉽다는 것을 알았던 모양이다.",
+    en: "This is the whole entry, fewer than ten words in the Greek. It is from the notebook a Roman emperor kept to counsel himself, not to show to anyone. He had the power to take any revenge he liked on almost anyone alive. And the best way he could find was not to become like them. He seems to have known how easily we grow to resemble the person we keep staring at in anger.",
+  },
+  344: {
+    ko: "소를 치는 두 사람이 풀밭에서 이야기를 나눈다. 바토스가 세상을 떠난 여인을 그리며 제 운명이 모질다고 한탄하자, 벗 코리돈이 이렇게 말해 준다. 그리고 덧붙인다. 제우스도 어떤 날은 맑고 어떤 날은 비를 내린다고. 그러자 바토스는 「힘을 내겠네」 하고는 올리브를 뜯어 먹는 송아지를 쫓으러 간다. 삶은 그렇게 이어진다.",
+    en: "Two herdsmen are talking in a pasture. When Battus grieves for a woman who has died and laments his hard fate, his friend Corydon tells him this. Zeus too, he adds, is sometimes clear and sometimes sends rain. \"I take heart,\" says Battus, and at once they have to chase the calves away from an olive tree. That is how life goes on.",
+  },
+  345: {
+    ko: "지렛대의 원리를 설명하며 했다고 전하는 말이다. 그가 직접 쓴 책이 아니라 몇백 년 뒤의 수학자 파포스가 전한다. 지렛대만 충분히 길면 작은 힘으로도 아무리 무거운 것이든 들 수 있다. 다만 발 디딜 곳이 하나 있어야 한다. 큰일 앞에서 모자란 것은 힘이 아니라, 먼저 딛고 설 작은 자리일 때가 있다.",
+    en: "He is said to have spoken these words to explain the lever. They come not from a book of his own but from Pappus, a mathematician who lived centuries later. With a long enough lever a small force can lift any weight at all; you only need one place to plant your feet. When a task looks too great, what is missing may be not strength but that one small spot to stand on.",
+  },
+  346: {
+    ko: "헤라클레이토스의 책은 사라지고 남의 글에 인용된 토막들만 남았다. 이 토막은 뒤가 이렇게 이어진다. 그것은 찾아낼 길도 다가갈 길도 없는 것이기 때문이다. 길이 없다면 찾지 말라는 말이 나올 법한데 그는 거꾸로 말한다. 길이 없으니 더욱 바라야 한다고. 옛사람들도 그의 말이 어렵다며 「어두운 사람」이라고 불렀다.",
+    en: "The book of Heraclitus is lost; only pieces quoted by others remain. This one goes on: \"for it cannot be searched out and there is no way to it.\" We might expect him to say, then, that there is no use looking. He says the reverse: because there is no path, you have to hope. Even the ancients found him hard and called him \"the Obscure.\"",
+  },
 };

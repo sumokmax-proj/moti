@@ -49,7 +49,7 @@ motimoti 는 잠깐 힘을 얻고 사라지는 동기부여가 아니라, **오�
 - `.design/` — 확정안 5화면과 시안 A~G
 - [QUOTE_STANDARDS.md](QUOTE_STANDARDS.md) — 명언 기준 · [PLANNING.md](PLANNING.md) — 기획과 결정 기록 · [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md) — 출시 점검표 · [PROMOTION_PLAN.md](PROMOTION_PLAN.md) — 홍보 기준(인스타그램 등)
 
-## 명언 — 300편, 기준은 까다롭게
+## 명언 — 310편, 기준은 까다롭게
 
 명언은 대화하며 함께 고르고, [QUOTE_STANDARDS.md](QUOTE_STANDARDS.md) 로 거른다. 핵심만:
 

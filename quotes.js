@@ -11,7 +11,7 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 337
+// 다음 id: 347
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (49개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (53개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -77,8 +77,12 @@
 //       id 318 공자 James Legge
 //       id 319 안연 James Legge
 //       id 320 손무 Lionel Giles
+//       id 339 세네카 John W. Basore
+//       id 340 페리클레스 Richard Crawley
+//       id 342 에픽테토스 Thomas Wentworth Higginson
+//       id 343 마르쿠스 아우렐리우스 George Long
 //
-//  3) 자체 번역 (128개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (134개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -94,7 +98,8 @@
 //     301,302,303,304,305,
 //     308,314,315,316,
 //     321,322,323,324,325,326,
-//     327,328,329,330,331,332,333,334,335,336.
+//     327,328,329,330,331,332,333,334,335,336,
+//     337,338,341,344,345,346.
 //     (59·114·115·129·197·221·237·272·335 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -105,7 +110,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~336
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -174,7 +179,9 @@
 //      319 안연은 『맹자』, 324 사광은 『설원』, 325 초장왕은 『사기』가 전하는 말로, 말한 사람을 저자로 적는다(187 과 같은 방식).
 //      322 황벽은 『완릉록』 끝의 게송으로, 널리 도는 「一番」 이 아니라 위키문헌 본문의 「一翻」 을 따랐다. 326 왕양명은 앞서 보낸 편지의 말을 스스로 다시 인용한 것이다.
 //      330 체호프는 작품 속 인물의 말이라 작가를 저자로 적는다. 332 샤우키는 『아르리살라』 691호가 인용한 시구로 대조했다. 334 응우옌꽁쯔는 베트남어 원문이라 vi 도 원문 그대로다.
-//      335 김천택은 위키문헌의 옛 표기를 original 에 두고 띄어 적었으며, text.ko 는 표준 표기와 요즘 말로 적었다(221 과 같다). 336 후쿠자와는 「と言えり(라고 한다)」 앞까지 발췌했다.)
+//      335 김천택은 위키문헌의 옛 표기를 original 에 두고 띄어 적었으며, text.ko 는 표준 표기와 요즘 말로 적었다(221 과 같다). 336 후쿠자와는 「と言えり(라고 한다)」 앞까지 발췌했다.
+//      339 세네카는 앞부분을 발췌했다. 340 페리클레스는 투키디데스가 기록한 추도 연설로, 말한 사람을 저자로 적는다(187 과 같은 방식). 문장의 가운데를 발췌했고
+//      Crawley 영역도 같은 구간이라 첫 글자를 대문자로 올렸다. 343 은 「τὸ」 로 묶인 명사구 전체다. 344 테오크리토스는 목자의 말이라 작가를 저자로 적는다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -202,7 +209,9 @@
 //     316(『발렌슈타인의 진영』 11장 — 독일어 위키인용집의 출처 있는 항목),
 //     327(「캅카스」 1845.11.18 — 우크라이나어 위키인용집의 출처 있는 항목),
 //     328(「Contra spem spero!」 — 우크라이나어 위키인용집의 출처 있는 항목),
-//     333(『리쿠테이 모하란』 2부 48 — 히브리어 위키인용집의 출처 있는 항목)
+//     333(『리쿠테이 모하란』 2부 48 — 히브리어 위키인용집의 출처 있는 항목),
+//     345(파포스 『수학 집성』 8권이 전하는 말 — 영어 위키인용집의 출처 있는 항목),
+//     346(단편 B18 — 영어 위키인용집의 출처 있는 항목, 칸(Kahn) 『헤라클레이토스의 기예와 사상』 105쪽)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -6598,5 +6607,233 @@ const QUOTES = [
     year: 1872,
     sourceUrl: "https://www.aozora.gr.jp/cards/000296/files/47061_29420.html",
     tags: ["freedom", "preparation"],
+  },
+  {
+    id: 337,
+    text: {
+      ko: "산이 움직이는 날이 온다.",
+      en: "The day when mountains move is coming.",
+    },
+    author: {
+      ko: "요사노 아키코",
+      en: "Yosano Akiko",
+    },
+    original: "山の動く日きたる",
+    lang: "ja",
+    source: {
+      ko: "「산이 움직이는 날」(『세이토』 창간호, 1911)",
+      en: "\"The Day the Mountains Move\" (first issue of *Seitō*, 1911)",
+    },
+    year: 1911,
+    sourceUrl: "https://www.aozora.gr.jp/cards/000885/files/2557_15784.html",
+    tags: ["hope", "challenge"],
+  },
+  {
+    id: 338,
+    text: {
+      ko: "한창때는 거듭 오지 않고, 하루에 새벽은 두 번 있기 어렵다. 때를 놓치지 말고 힘써라. 세월은 사람을 기다리지 않는다.",
+      en: "The prime of life does not come twice, and one day can hardly have two dawns. While there is time, strive on; the months and years wait for no one.",
+    },
+    author: {
+      ko: "도연명",
+      en: "Tao Yuanming",
+    },
+    original: "盛年不重來，一日難再晨。 及時當勉勵，歲月不待人。",
+    lang: "lzh",
+    source: {
+      ko: "「잡시(雜詩)」 첫째 수",
+      en: "\"Miscellaneous Poems,\" no. 1",
+    },
+    year: 414,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%9B%9C%E8%A9%A9_(%E9%99%B6%E6%B7%B5%E6%98%8E)",
+    tags: ["energy", "preparation"],
+  },
+  {
+    id: 339,
+    text: {
+      ko: "우리에게 시간이 모자란 것이 아니라, 우리가 많은 시간을 잃어버린 것이다.",
+      en: "It is not that we have a short space of time, but that we waste much of it.",
+    },
+    author: {
+      ko: "세네카",
+      en: "Seneca",
+    },
+    translator: {
+      en: "John W. Basore",
+      enUrl: "https://en.wikisource.org/wiki/On_the_shortness_of_life/Chapter_I",
+    },
+    original: "Non exiguum temporis habemus, sed multum perdidimus.",
+    lang: "la",
+    source: {
+      ko: "『인생의 짧음에 대하여』 1장 3절",
+      en: "*On the Shortness of Life* 1.3",
+    },
+    year: 49,
+    circa: true,
+    sourceUrl: "https://www.thelatinlibrary.com/sen/sen.brevita.shtml",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 340,
+    text: {
+      ko: "행복은 자유에 있고, 자유는 용기에 있다고 여겨라.",
+      en: "Judging happiness to be the fruit of freedom and freedom of valour.",
+    },
+    author: {
+      ko: "페리클레스",
+      en: "Pericles",
+    },
+    translator: {
+      en: "Richard Crawley",
+      enUrl: "https://www.gutenberg.org/cache/epub/7142/pg7142.txt",
+    },
+    original: "τὸ εὔδαιμον τὸ ἐλεύθερον, τὸ δ᾽ ἐλεύθερον τὸ εὔψυχον κρίναντες",
+    lang: "grc",
+    source: {
+      ko: "투키디데스 『펠로폰네소스 전쟁사』 2권 43장, 전사자 추도 연설",
+      en: "Thucydides, *The Peloponnesian War* 2.43, the Funeral Oration",
+    },
+    kind: "speech",
+    year: -431,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0199%3Abook%3D2%3Achapter%3D43",
+    tags: ["freedom", "fear"],
+  },
+  {
+    id: 341,
+    text: {
+      ko: "모든 사람은 본디 알기를 바란다.",
+      en: "All human beings by nature desire to know.",
+    },
+    author: {
+      ko: "아리스토텔레스",
+      en: "Aristotle",
+    },
+    original: "πάντες ἄνθρωποι τοῦ εἰδέναι ὀρέγονται φύσει.",
+    lang: "grc",
+    source: {
+      ko: "『형이상학』 1권 1장, 첫 문장 (980a)",
+      en: "*Metaphysics* 1.1, first sentence (980a)",
+    },
+    year: -340,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0051%3Abook%3D1%3Asection%3D980a",
+    tags: ["passion", "meaning"],
+  },
+  {
+    id: 342,
+    text: {
+      ko: "어떤 사람이 되고 싶은지 먼저 너 자신에게 말하라. 그런 다음 그에 맞게 할 일을 하라.",
+      en: "First, say to yourself what you would be; and then do what you have to do.",
+    },
+    author: {
+      ko: "에픽테토스",
+      en: "Epictetus",
+    },
+    translator: {
+      en: "Thomas Wentworth Higginson",
+      enUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0237%3Atext%3Ddisc%3Abook%3D3%3Achapter%3D23",
+    },
+    original: "τίς εἶναι θέλεις, σαυτῷ πρῶτον εἰπέ: εἶθ᾽ οὕτως ποίει ἃ ποιεῖς.",
+    lang: "grc",
+    source: {
+      ko: "『담화록』 3권 23장",
+      en: "*Discourses* 3.23",
+    },
+    year: 108,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0235%3Atext%3Ddisc%3Abook%3D3%3Achapter%3D23",
+    tags: ["preparation", "meaning"],
+  },
+  {
+    id: 343,
+    text: {
+      ko: "가장 좋은 복수는 그와 같은 사람이 되지 않는 것이다.",
+      en: "The best way of avenging thyself is not to become like the wrong-doer.",
+    },
+    author: {
+      ko: "마르쿠스 아우렐리우스",
+      en: "Marcus Aurelius",
+    },
+    translator: {
+      en: "George Long",
+      enUrl: "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+    },
+    original: "Ἄριστος τρόπος τοῦ ἀμύνεσθαι τὸ μὴ ἐξομοιοῦσθαι.",
+    lang: "grc",
+    source: {
+      ko: "『명상록』 6권 6",
+      en: "*Meditations* 6.6",
+    },
+    year: 175,
+    circa: true,
+    sourceUrl: "https://el.wikisource.org/wiki/%CE%A4%CE%B1_%CE%B5%CE%B9%CF%82_%CE%B5%CE%B1%CF%85%CF%84%CF%8C%CE%BD/6",
+    tags: ["freedom", "meaning"],
+  },
+  {
+    id: 344,
+    text: {
+      ko: "힘을 내야 하네. 내일은 더 나을지도 모르네. 희망은 살아 있는 이들에게 있네.",
+      en: "Take heart; perhaps tomorrow will be better. There is hope among the living.",
+    },
+    author: {
+      ko: "테오크리토스",
+      en: "Theocritus",
+    },
+    original: "θαρσεῖν χρὴ φίλε Βάττε: τάχ᾽ αὔριον ἔσσετ᾽ ἄμεινον. ἐλπίδες ἐν ζωοῖσιν",
+    lang: "grc",
+    source: {
+      ko: "『목가』 4편 41~42행, 코리돈의 말",
+      en: "*Idylls* 4.41–42, spoken by Corydon",
+    },
+    year: -270,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0228%3Atext%3DId.%3Apoem%3D4",
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 345,
+    text: {
+      ko: "내게 설 자리를 달라. 그러면 지구를 움직이겠다.",
+      en: "Give me a place to stand, and I will move the earth.",
+    },
+    author: {
+      ko: "아르키메데스",
+      en: "Archimedes",
+    },
+    original: "δῶς μοι πᾶ στῶ καὶ τὰν γᾶν κινάσω.",
+    lang: "grc",
+    source: {
+      ko: "파포스 『수학 집성』 8권이 전하는 말",
+      en: "Quoted by Pappus of Alexandria, *Synagoge* (Collection), book 8",
+    },
+    kind: "testimony",
+    year: -250,
+    circa: true,
+    sourceUrl: "https://en.wikiquote.org/wiki/Archimedes",
+    cited: true,
+    tags: ["challenge", "energy"],
+  },
+  {
+    id: 346,
+    text: {
+      ko: "바랄 수 없는 것을 바라지 않으면, 찾아내지 못할 것이다.",
+      en: "If one does not hope for the unhoped-for, one will not find it.",
+    },
+    author: {
+      ko: "헤라클레이토스",
+      en: "Heraclitus",
+    },
+    original: "ἐὰν μὴ ἔλπηται ἀνέλπιστον, οὐκ ἐξευρήσει",
+    lang: "grc",
+    source: {
+      ko: "단편 B18",
+      en: "Fragment B18",
+    },
+    year: -500,
+    circa: true,
+    sourceUrl: "https://en.wikiquote.org/wiki/Heraclitus",
+    cited: true,
+    tags: ["hope", "challenge"],
   },
 ];
