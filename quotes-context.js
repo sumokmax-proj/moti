@@ -1126,4 +1126,44 @@ const QUOTES_CONTEXT = {
     ko: "삼십년 전쟁의 군대 막사에서 병사들이 한목소리로 부르는 노래의 끝이다. 정작 주인공인 장군은 이 연극에 나타나지 않는다. 병사들에게 이 말은 비유가 아니었다. 하지만 노래는 막사를 떠나 오래 불리며 뜻이 넓어졌다. 삶은 아껴 두기만 해서는 내 것이 되지 않는다. 무엇엔가 걸어 본 만큼 내 것이 된다.",
     en: "It closes a song the soldiers sing together in a camp of the Thirty Years' War; the general the plays are named for never appears in this one. For the soldiers it was no figure of speech. But the song left the camp, and as people went on singing it the meaning widened. A life only kept safe does not become ours. It is ours to the extent that we have staked it on something.",
   },
+  317: {
+    ko: "같은 것을 두고 세 사람이 있다. 아는 사람, 좋아하는 사람, 즐기는 사람. 공자는 무엇을 알고 무엇을 즐기는지 말하지 않았다. 레그는 그것을 「진리」로 읽어 옮겼지만, 우리는 저마다 제 일을 넣어 읽어도 좋다. 배우고 때때로 익히면 기쁘다는 그의 다른 말과 함께 읽어 보자.",
+    en: "Three people stand before the same thing: one knows it, one loves it, one delights in it. Confucius does not say what the thing is. Legge read it as \"the truth,\" but we may each put our own work in its place. Read it with another line of his in this book, on the pleasure of learning and putting what we learn into practice.",
+  },
+  318: {
+    ko: "여름에는 모든 나무가 푸르러 가려낼 수가 없다. 이천삼백 년 뒤, 제주로 귀양 간 김정희에게 옛 제자 이상적이 먼 길로 귀한 책을 거듭 보내 주었다. 권세를 잃은 스승 곁에 사람들이 떠난 뒤였다. 김정희는 고마움에 추운 날의 나무 몇 그루를 그리고 이 구절을 적었다. 그 그림이 「세한도」다.",
+    en: "In summer every tree is green and none stands out. Some twenty-three centuries later the Korean scholar Kim Jeong-hui, exiled to Jeju Island and forgotten by most, kept receiving rare books from a former pupil, Yi Sang-jeok. In thanks he drew a few trees in the cold and wrote out this line beside them. That drawing, *Sehando*, is now a national treasure of Korea.",
+  },
+  319: {
+    ko: "순은 중국 전설 속의 가장 훌륭한 임금이다. 안연은 공자가 가장 아낀 제자로, 가난한 골목에서 밥 한 그릇과 물 한 바가지로 살면서도 즐거움을 잃지 않았다. 그 가난한 제자가 임금과 저를 나란히 세우고 묻는다. 맹자는 자신 없어하는 이웃 나라의 태자를 북돋우려고 이 말을 들려주었다.",
+    en: "Shun is the greatest of the legendary kings of China. Yan Hui, the pupil Confucius loved best, lived in a poor lane on a bowl of rice and a gourd of water and never lost his joy. That poor student sets himself beside a king and asks this. Mencius quoted it to encourage the crown prince of a small state, who doubted that he could live up to such examples.",
+  },
+  320: {
+    ko: "흔히 「백 번 싸워 백 번 이긴다」로 알려졌지만 원문은 그렇게 말하지 않는다. 위태롭지 않다고 할 뿐이다. 뒤이어 손무는 나는 알되 적을 모르면 한 번 이기고 한 번 진다고, 둘 다 모르면 싸울 때마다 위태롭다고 한다. 이기는 법보다 먼저 지지 않는 법을 묻는 병법서다. 그리고 앎의 절반은 나 자신에 대한 것이다.",
+    en: "It is often remembered in East Asia as \"a hundred battles, a hundred victories,\" but the text says only that you will not be in peril. Know yourself but not the enemy, it goes on, and you will win one and lose one; know neither, and every battle is dangerous. This is a book of war that asks first how not to be beaten. And half of the knowing is about ourselves.",
+  },
+  321: {
+    ko: "내리던 비가 하루가 다 저물 때에야 그쳤다. 응달의 풀에도 빛이 들고, 새들은 젖었던 둥지로 가볍게 돌아간다. 이상은은 당나라 말의 당쟁에 끼여 벼슬길이 끝내 풀리지 않은 시인이다. 남들보다 늦게, 그늘에서 비를 맞던 사람의 눈에는 저녁에 갠 하늘이 더 귀하게 보였을 것이다. 늦은 볕도 볕이다.",
+    en: "The rain stops only as the day is ending. Light reaches the grass in the shade, and birds fly lightly home to nests that have dried. Li Shangyin was a poet of the late Tang whose career, caught between rival factions, never opened out. To someone who had stood in the rain so long, a sky that clears at evening may have looked all the more precious. Late sunlight is still sunlight.",
+  },
+  322: {
+    ko: "당나라의 선승 황벽의 말을 모은 책 끝에 실린 네 줄 게송의 뒷부분이다. 앞의 두 줄은 티끌 같은 괴로움을 벗어나는 것은 예삿일이 아니니 밧줄 끝을 단단히 잡고 한바탕 해 보라고 한다. 매화는 겨울 끝에 핀다. 향기가 추위 덕분이라는 말이 아니라, 추위를 건너온 향기라서 이토록 짙다는 말로 읽고 싶다.",
+    en: "It closes a four-line verse at the end of the book that gathers the sayings of the Tang Chan master Huangbo. The first two lines say that shaking off the troubles of this dusty world is no ordinary matter, so grip the end of the rope and go at it with all you have. The plum blooms at the tail of winter. Its scent is so strong because it has come through the cold.",
+  },
+  323: {
+    ko: "뒤의 두 줄은 이렇다. 「오늘 이 칼을 그대에게 보이니, 누구에게 억울한 일이 있는가?」 가도는 시구의 한 글자를 「민다(推)」로 할지 「두드린다(敲)」로 할지 고민하다 고관의 행차에 부딪혔다는 사람이다. 글을 다듬는다는 「퇴고」가 거기서 나왔다. 십 년 동안 간 칼은 그에게 시였는지도 모른다.",
+    en: "The last two lines go: \"Today I hold it out to you: who has suffered an injustice?\" Jia Dao is the poet who, it is said, walked straight into an official's procession while wondering whether a monk in his poem should \"push\" or \"knock\" at a gate. The East Asian word for polishing one's writing, \"push-knock,\" comes from that story. Perhaps the sword he ground for ten years was poetry.",
+  },
+  324: {
+    ko: "일흔이 된 임금이 배우고 싶지만 이미 저문 것 같다고 하자, 눈먼 악사 사광이 대답한다. 「어찌 촛불을 켜지 않으십니까?」 임금이 놀리느냐고 묻자 그가 이 말을 한다. 그리고 덧붙인다. 촛불을 켜고 가는 것과 어둠 속을 가는 것 가운데 어느 쪽이 낫겠습니까? 평생 빛을 보지 못한 사람의 대답이라 더 환하다.",
+    en: "A duke of seventy says he would like to study but fears it is already dusk. \"Why not light a candle?\" answers Shi Kuang, his blind musician. Are you making fun of me, asks the duke, and Shi Kuang replies with these words. Then he adds: which is better, to walk by candlelight or to walk in the dark? The answer shines the more for coming from a man who could not see.",
+  },
+  325: {
+    ko: "왕위에 오르고 세 해 동안 명령 한 번 내리지 않고 놀기만 하는 왕에게, 신하가 수수께끼를 낸다. 언덕에 앉아 세 해를 날지도 울지도 않는 새는 무슨 새입니까? 왕의 대답이 이것이다. 뒷날 그는 정말로 나랏일을 바로잡고 춘추 시대의 패자가 되었다. 조용한 시간이 모두 헛된 시간은 아니다. 다만 언젠가는 날아야 한다.",
+    en: "For three years after taking the throne the king gave no orders and only amused himself. A minister brought him a riddle: what bird sits on a hill for three years and neither flies nor sings? This was the king's reply. In time he did put his state in order and became the leading lord of his age. Quiet years are not always wasted years. But one day the bird does have to fly.",
+  },
+  326: {
+    ko: "비유로만 한 말이 아니다. 철학자 왕양명은 이때 정말로 군대를 이끌고 산속의 도적을 치러 가는 길이었다. 내일이면 적의 소굴로 들어간다고 제자들에게 알리는 편지에서, 그는 예전에 한 이 말을 다시 꺼낸다. 좀도둑을 쓸어 내는 일이 무슨 대단한 일이겠느냐, 너희가 마음의 도적을 쓸어 낸다면 그것이야말로 위업이라고.",
+    en: "This was not only a figure of speech. The philosopher Wang Yangming really was leading troops against bandits in the mountains. In a letter telling his students that he would enter the enemy's lair the next day, he brings back this saying of his. What is so remarkable about sweeping away petty robbers? If you can clear out the bandits of the mind, he writes, that will be a truly great achievement.",
+  },
 };

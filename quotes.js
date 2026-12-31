@@ -11,7 +11,7 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 317
+// 다음 id: 327
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (45개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (49개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -73,8 +73,12 @@
 //       id 283 프리드리히 니체 Thomas Common
 //       id 286 표도르 도스토옙스키 Constance Garnett
 //       id 307 프리드리히 니체 Thomas Common
+//       id 317 공자 James Legge
+//       id 318 공자 James Legge
+//       id 319 안연 James Legge
+//       id 320 손무 Lionel Giles
 //
-//  3) 자체 번역 (112개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (118개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -88,7 +92,8 @@
 //     284,285,
 //     287,288,291,292,294,295,
 //     301,302,303,304,305,
-//     308,314,315,316.
+//     308,314,315,316,
+//     321,322,323,324,325,326.
 //     (59·114·115·129·197·221·237·272 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -99,7 +104,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -164,7 +169,9 @@
 //      297 디킨슨·299 윌콕스는 시행을 이어 적었다(86 과 같은 방식). 299 의 「them」 은 앞줄의 배들이라 text.ko 에 드러냈다.
 //      301 볼테르·302 레싱은 작품 속 인물의 말이라 작가를 저자로 적는다. 305 페소아는 다른 이름 히카르두 헤이스로 쓴 시다.
 //      307 니체·310 와일드는 문장 중간이라 첫 글자를 대문자로 올렸다(310 은 뒤 두 절의 발췌). 309 멜빌·310 와일드·316 실러는 작품 속
-//      인물의 말이라 작가를 저자로 적는다. 311 홈스는 쌍점 앞까지 발췌하고 마침표를 찍었다. 314 는 아우구스티누스가 들은 목소리를 적은 것이다.)
+//      인물의 말이라 작가를 저자로 적는다. 311 홈스는 쌍점 앞까지 발췌하고 마침표를 찍었다. 314 는 아우구스티누스가 들은 목소리를 적은 것이다.
+//      319 안연은 『맹자』, 324 사광은 『설원』, 325 초장왕은 『사기』가 전하는 말로, 말한 사람을 저자로 적는다(187 과 같은 방식).
+//      322 황벽은 『완릉록』 끝의 게송으로, 널리 도는 「一番」 이 아니라 위키문헌 본문의 「一翻」 을 따랐다. 326 왕양명은 앞서 보낸 편지의 말을 스스로 다시 인용한 것이다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -6151,5 +6158,231 @@ const QUOTES = [
     sourceUrl: "https://de.wikiquote.org/wiki/Friedrich_Schiller",
     cited: true,
     tags: ["challenge", "fear"],
+  },
+  {
+    id: 317,
+    text: {
+      ko: "아는 사람은 좋아하는 사람만 못하고, 좋아하는 사람은 즐기는 사람만 못하다.",
+      en: "They who know the truth are not equal to those who love it, and they who love it are not equal to those who delight in it.",
+    },
+    author: {
+      ko: "공자",
+      en: "Confucius",
+    },
+    translator: {
+      en: "James Legge",
+      enUrl: "https://www.gutenberg.org/cache/epub/4094/pg4094.txt",
+    },
+    original: "知之者，不如好之者，好之者，不如樂之者。",
+    lang: "lzh",
+    source: {
+      ko: "『논어』 옹야편 18",
+      en: "*Analects* 6.18 (Yong Ye)",
+    },
+    year: -450,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E9%9B%8D%E4%B9%9F%E7%AC%AC%E5%85%AD",
+    tags: ["passion", "preparation"],
+  },
+  {
+    id: 318,
+    text: {
+      ko: "날이 추워진 뒤에야, 소나무와 잣나무가 나중에 시드는 것을 안다.",
+      en: "When the year becomes cold, then we know how the pine and the cypress are the last to lose their leaves.",
+    },
+    author: {
+      ko: "공자",
+      en: "Confucius",
+    },
+    translator: {
+      en: "James Legge",
+      enUrl: "https://www.gutenberg.org/cache/epub/4094/pg4094.txt",
+    },
+    original: "歲寒，然後知松柏之後凋也。",
+    lang: "lzh",
+    source: {
+      ko: "『논어』 자한편 27 (위키문헌에서는 28)",
+      en: "*Analects* 9.27 (Zi Han; numbered 28 on Wikisource)",
+    },
+    year: -450,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%AD%90%E7%BD%95%E7%AC%AC%E4%B9%9D",
+    tags: ["perseverance", "despair"],
+  },
+  {
+    id: 319,
+    text: {
+      ko: "순임금은 어떤 사람이며, 나는 어떤 사람인가? 하려고 하는 사람은 또한 이와 같이 된다.",
+      en: "What kind of man was Shun? What kind of man am I? He who exerts himself will also become such as he was.",
+    },
+    author: {
+      ko: "안연",
+      en: "Yan Hui",
+    },
+    translator: {
+      en: "James Legge",
+      enUrl: "https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_2/The_Works_of_Mencius/chapter05",
+    },
+    original: "舜何人也？予何人也？有為者亦若是。",
+    lang: "lzh",
+    source: {
+      ko: "『맹자』 등문공 상 1, 맹자가 인용한 안연의 말",
+      en: "*Mencius* 3A.1, Yan Hui as quoted by Mencius",
+    },
+    year: -300,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E6%BB%95%E6%96%87%E5%85%AC%E4%B8%8A",
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 320,
+    text: {
+      ko: "적을 알고 나를 알면, 백 번 싸워도 위태롭지 않다.",
+      en: "If you know the enemy and know yourself, you need not fear the result of a hundred battles.",
+    },
+    author: {
+      ko: "손무",
+      en: "Sun Tzu",
+    },
+    translator: {
+      en: "Lionel Giles",
+      enUrl: "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+    },
+    original: "知彼知己，百戰不殆",
+    lang: "lzh",
+    source: {
+      ko: "『손자병법』 모공편",
+      en: "*The Art of War*, ch. 3",
+    },
+    year: -500,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%AD%AB%E5%AD%90%E5%85%B5%E6%B3%95",
+    tags: ["preparation", "fear"],
+  },
+  {
+    id: 321,
+    text: {
+      ko: "하늘의 뜻은 그늘진 풀을 가엾이 여기고, 사람들은 저물녘에 갠 하늘을 소중히 여긴다.",
+      en: "Heaven's heart pities the grass that grows in hidden places; in the human world we prize the sky that clears at evening.",
+    },
+    author: {
+      ko: "이상은",
+      en: "Li Shangyin",
+    },
+    original: "天意怜幽草，人間重晚晴",
+    lang: "lzh",
+    source: {
+      ko: "「저녁에 개다(晚晴)」",
+      en: "\"Clearing at Evening\"",
+    },
+    year: 847,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E6%99%9A%E6%99%B4_(%E6%9D%8E%E5%95%86%E9%9A%B1)",
+    tags: ["hope", "despair"],
+  },
+  {
+    id: 322,
+    text: {
+      ko: "추위가 한번 뼛속까지 사무치지 않았다면, 어찌 매화 향기가 코를 찌르랴.",
+      en: "If the cold had not once pierced to the bone, how could the plum blossom's fragrance strike us so?",
+    },
+    author: {
+      ko: "황벽 희운",
+      en: "Huangbo Xiyun",
+    },
+    original: "不是一翻寒徹骨。爭得梅花撲鼻香。",
+    lang: "lzh",
+    source: {
+      ko: "『황벽단제선사 완릉록』의 끝, 대중에게 준 게송",
+      en: "*Wanling Record* of Chan Master Huangbo, the verse at its close",
+    },
+    year: 857,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%BB%83%E6%AA%97%E6%96%B7%E9%9A%9B%E7%A6%AA%E5%B8%AB%E5%AE%9B%E9%99%B5%E9%8C%84",
+    tags: ["despair", "perseverance"],
+  },
+  {
+    id: 323,
+    text: {
+      ko: "십 년 동안 칼 한 자루를 갈았으나, 서릿발 같은 칼날을 아직 시험해 보지 못했다.",
+      en: "For ten years I have been grinding a single sword; its frosty blade has never yet been tried.",
+    },
+    author: {
+      ko: "가도",
+      en: "Jia Dao",
+    },
+    original: "十年磨一劍，霜刃未曾試。",
+    lang: "lzh",
+    source: {
+      ko: "「검객(劍客)」",
+      en: "\"The Swordsman\"",
+    },
+    year: 815,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%8A%8D%E5%AE%A2_(%E8%B3%88%E5%B3%B6)",
+    tags: ["preparation", "perseverance"],
+  },
+  {
+    id: 324,
+    text: {
+      ko: "젊어서 배우기를 좋아하면 떠오르는 해의 볕과 같고, 장년에 좋아하면 한낮의 빛과 같고, 늙어서 좋아하면 촛불을 켠 밝음과 같다.",
+      en: "To love learning in youth is like the light of the rising sun; in one's prime, like the light of midday; in old age, like the brightness of a lit candle.",
+    },
+    author: {
+      ko: "사광",
+      en: "Shi Kuang",
+    },
+    original: "少而好學，如日出之陽；壯而好學，如日中之光；老而好學，如炳燭之明。",
+    lang: "lzh",
+    source: {
+      ko: "『설원』 권3 「건본」, 진 평공에게 한 대답",
+      en: "*Shuoyuan* (Garden of Stories), ch. 3, his answer to Duke Ping of Jin",
+    },
+    year: -535,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%AA%AA%E8%8B%91/%E5%8D%B703",
+    tags: ["preparation", "hope"],
+  },
+  {
+    id: 325,
+    text: {
+      ko: "세 해를 날지 않았으나, 날면 하늘을 찌를 것이다. 세 해를 울지 않았으나, 울면 사람을 놀라게 할 것이다.",
+      en: "Three years it has not flown, but when it flies it will soar to the sky; three years it has not sung, but when it sings it will startle the world.",
+    },
+    author: {
+      ko: "초장왕",
+      en: "King Zhuang of Chu",
+    },
+    original: "三年不蜚，蜚將沖天；三年不鳴，鳴將驚人。",
+    lang: "lzh",
+    source: {
+      ko: "『사기』 권40 「초세가」, 신하 오거에게 한 대답",
+      en: "*Records of the Grand Historian* 40, House of Chu, his answer to the minister Wu Ju",
+    },
+    year: -611,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7040",
+    tags: ["preparation", "success"],
+  },
+  {
+    id: 326,
+    text: {
+      ko: "산속의 도적을 깨뜨리기는 쉬워도, 마음속의 도적을 깨뜨리기는 어렵다.",
+      en: "It is easy to defeat the bandits in the mountains, but hard to defeat the bandits in the mind.",
+    },
+    author: {
+      ko: "왕양명",
+      en: "Wang Yangming",
+    },
+    original: "破山中賊易，破心中賊難。",
+    lang: "lzh",
+    source: {
+      ko: "양사덕과 설상겸에게 보낸 편지(정축년)",
+      en: "Letter to Yang Shide and Xue Shangqian (dingchou year)",
+    },
+    kind: "letter",
+    year: 1517,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E7%8E%8B%E9%99%BD%E6%98%8E%E9%9B%86/%E5%8D%B704",
+    tags: ["challenge"],
   },
 ];
