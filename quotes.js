@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 297
+// 다음 id: 307
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (113개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (118개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -73,7 +73,7 @@
 //       id 283 프리드리히 니체 Thomas Common
 //       id 286 표도르 도스토옙스키 Constance Garnett
 //
-//  3) 자체 번역 (103개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (108개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -85,7 +85,8 @@
 //     263,264,265,267,
 //     272,273,274,275,277,
 //     284,285,
-//     287,288,291,292,294,295.
+//     287,288,291,292,294,295,
+//     301,302,303,304,305.
 //     (59·114·115·129·197·221·237·272 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -96,7 +97,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~296
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -157,7 +158,9 @@
 //      작품 속 인물의 말이라 작가를 저자로 적는다. 285 카할은 문장의 앞부분을 발췌했다.
 //      287~ 은 2026-12-31 밤에 시작한 자율 작업으로 실었다(docs/quote-review-350.md).
 //      293 앤서니는 문장의 마지막 절을 발췌해 첫 글자를 대문자로 올렸다. 295 베르길리우스·296 콘래드는 작품 속 인물의 말이라
-//      작가를 저자로 적는다. 296 은 구텐베르크 평문의 「--」 를 「—」 로 적었다.)
+//      작가를 저자로 적는다. 296 은 구텐베르크 평문의 「--」 를 「—」 로 적었다.
+//      297 디킨슨·299 윌콕스는 시행을 이어 적었다(86 과 같은 방식). 299 의 「them」 은 앞줄의 배들이라 text.ko 에 드러냈다.
+//      301 볼테르·302 레싱은 작품 속 인물의 말이라 작가를 저자로 적는다. 305 페소아는 다른 이름 히카르두 헤이스로 쓴 시다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -175,7 +178,9 @@
 //     289(『세계의 시민』 편지 7 — Quote Investigator 2014.5.27),
 //     290(「서명첩에 부쳐」 — 영어 위키인용집의 출처 있는 항목),
 //     291(쾨니히스베르크 강연 1930.9.8 — 독일어 위키인용집의 출처 있는 항목),
-//     293(1906.2.15 연설 — 영어 위키인용집의 출처 있는 항목)
+//     293(1906.2.15 연설 — 영어 위키인용집의 출처 있는 항목),
+//     305(『히카르두 헤이스 송시』 — 포르투갈어 위키인용집의 출처 있는 항목),
+//     306(일기 1922.10.14 — 영어 위키인용집의 출처 있는 항목, 『캐서린 맨스필드의 일기』(1927))
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -5577,7 +5582,7 @@ const QUOTES = [
   {
     id: 290,
     text: {
-      ko: "실패가 아니라 낮은 목표가 죄다.",
+      ko: "죄가 되는 것은 실패가 아니라 낮은 목표다.",
       en: "Not failure, but low aim, is crime.",
     },
     author: {
@@ -5719,5 +5724,211 @@ const QUOTES = [
     year: 1902,
     sourceUrl: "https://www.gutenberg.org/cache/epub/1142/pg1142.txt",
     tags: ["fear", "challenge"],
+  },
+  {
+    id: 297,
+    text: {
+      ko: "부름을 받고 일어서기 전까지, 우리는 우리가 얼마나 높은지 결코 알지 못한다. 그때 제 설계에 충실하다면, 우리의 키는 하늘에 닿는다.",
+      en: "We never know how high we are till we are called to rise; and then, if we are true to plan, our statures touch the skies.",
+    },
+    author: {
+      ko: "에밀리 디킨슨",
+      en: "Emily Dickinson",
+    },
+    original: "We never know how high we are / Till we are called to rise; / And then, if we are true to plan, / Our statures touch the skies.",
+    lang: "en",
+    source: {
+      ko: "「열망(Aspiration)」 — 『시집』 3집(1896)",
+      en: "\"Aspiration,\" in *Poems: Third Series* (1896)",
+    },
+    year: 1896,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/12242/pg12242.txt",
+    tags: ["challenge", "hope"],
+  },
+  {
+    id: 298,
+    text: {
+      ko: "공중에 성을 지었다 해도 헛일한 것이 아니다. 성은 거기 있어야 한다. 이제 그 아래에 기초를 놓아라.",
+      en: "If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them.",
+    },
+    author: {
+      ko: "헨리 데이비드 소로",
+      en: "Henry David Thoreau",
+    },
+    original: "If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them.",
+    lang: "en",
+    source: {
+      ko: "『월든』 18장 「맺음말」",
+      en: "*Walden*, ch. 18, \"Conclusion\"",
+    },
+    year: 1854,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+    tags: ["hope", "preparation"],
+  },
+  {
+    id: 299,
+    text: {
+      ko: "배에게 갈 길을 일러 주는 것은 거센 바람이 아니라 돛을 놓은 방향이다.",
+      en: "’Tis the set of the sails and not the gales that tell them the way to go.",
+    },
+    author: {
+      ko: "엘라 휠러 윌콕스",
+      en: "Ella Wheeler Wilcox",
+    },
+    original: "’Tis the set of the sails / And not the gales / That tell them the way to go.",
+    lang: "en",
+    source: {
+      ko: "「운명의 바람(The Winds of Fate)」",
+      en: "\"The Winds of Fate\"",
+    },
+    year: 1916,
+    circa: true,
+    sourceUrl: "https://en.wikisource.org/wiki/Poems_of_Optimism/The_Winds_of_Fate",
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 300,
+    text: {
+      ko: "너의 고통은 너의 깨달음을 가두고 있던 껍질이 깨지는 것이다.",
+      en: "Your pain is the breaking of the shell that encloses your understanding.",
+    },
+    author: {
+      ko: "칼릴 지브란",
+      en: "Kahlil Gibran",
+    },
+    original: "Your pain is the breaking of the shell that encloses your understanding.",
+    lang: "en",
+    source: {
+      ko: "『예언자』 「고통에 대하여」",
+      en: "*The Prophet*, \"On Pain\"",
+    },
+    year: 1923,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/58585/pg58585.txt",
+    tags: ["despair", "meaning"],
+  },
+  {
+    id: 301,
+    text: {
+      ko: "우리는 우리의 정원을 가꾸어야 한다.",
+      en: "We must cultivate our garden.",
+    },
+    author: {
+      ko: "볼테르",
+      en: "Voltaire",
+    },
+    original: "il faut cultiver notre jardin",
+    lang: "fr",
+    source: {
+      ko: "『캉디드』 30장, 소설의 마지막 말",
+      en: "*Candide*, ch. 30, the closing words of the novel",
+    },
+    year: 1759,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/4650/pg4650.txt",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 302,
+    text: {
+      ko: "어떤 사람도 「해야만 한다」에 매인 존재는 아니다.",
+      en: "No human being must \"must.\"",
+    },
+    author: {
+      ko: "고트홀트 에프라임 레싱",
+      en: "Gotthold Ephraim Lessing",
+    },
+    original: "Kein Mensch muß müssen",
+    lang: "de",
+    source: {
+      ko: "『현자 나탄』 1막 3장, 나탄의 대사",
+      en: "*Nathan the Wise*, act 1, scene 3, spoken by Nathan",
+    },
+    year: 1779,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/9186/pg9186.txt",
+    tags: ["freedom"],
+  },
+  {
+    id: 303,
+    text: {
+      ko: "뜬구름이 눈을 가릴까 두려워하지 않는 것은, 이 몸이 가장 높은 층에 있기 때문이다.",
+      en: "I do not fear that floating clouds will block my view, only because I am standing on the highest level.",
+    },
+    author: {
+      ko: "왕안석",
+      en: "Wang Anshi",
+    },
+    original: "不畏浮雲遮望眼，只緣身在最高層。",
+    lang: "lzh",
+    source: {
+      ko: "「비래봉에 올라(登飛來峰)」",
+      en: "\"Climbing Feilai Peak\"",
+    },
+    year: 1050,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E7%99%BB%E9%A3%9B%E4%BE%86%E5%B3%B0",
+    tags: ["fear", "challenge"],
+  },
+  {
+    id: 304,
+    text: {
+      ko: "이 물은 어찌 이리도 맑은가. 근원에서 살아 있는 물이 흘러오기 때문이다.",
+      en: "I ask, how can it be as clear as this? Because living water keeps coming from the source.",
+    },
+    author: {
+      ko: "주희",
+      en: "Zhu Xi",
+    },
+    original: "問渠那得清如許？為有源頭活水來。",
+    lang: "lzh",
+    source: {
+      ko: "「책을 보다가 느낀 바 있어(觀書有感)」 첫째 수",
+      en: "\"Thoughts While Reading,\" first of two poems",
+    },
+    year: 1166,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%A7%80%E6%9B%B8%E6%9C%89%E6%84%9F",
+    tags: ["preparation", "energy"],
+  },
+  {
+    id: 305,
+    text: {
+      ko: "위대해지려거든 온전하라. 네 것은 무엇도 부풀리거나 빼지 마라. 매사에 온전한 네가 되어라. 네가 하는 가장 작은 일에도 네 전부를 담아라.",
+      en: "To be great, be whole: exaggerate or exclude nothing that is yours. Be all in each thing. Put as much as you are into the least you do.",
+    },
+    author: {
+      ko: "페르난두 페소아",
+      en: "Fernando Pessoa",
+    },
+    original: "Para ser grande, sê inteiro: nada / Teu exagera ou exclui. / Sê todo em cada coisa. Põe quanto és / No mínimo que fazes.",
+    lang: "pt",
+    source: {
+      ko: "『히카르두 헤이스 송시』",
+      en: "*Odes of Ricardo Reis*",
+    },
+    year: 1933,
+    sourceUrl: "https://pt.wikiquote.org/wiki/Fernando_Pessoa",
+    cited: true,
+    tags: ["meaning", "preparation"],
+  },
+  {
+    id: 306,
+    text: {
+      ko: "위험을 무릅써라! 무엇이든 무릅써라! 남들의 의견, 그 목소리들에 더는 마음 쓰지 마라. 네게 세상에서 가장 어려운 일을 하라. 너 자신을 위해 행동하라. 진실을 마주하라.",
+      en: "Risk! Risk anything! Care no more for the opinion of others, for those voices. Do the hardest thing on earth for you. Act for yourself. Face the truth.",
+    },
+    author: {
+      ko: "캐서린 맨스필드",
+      en: "Katherine Mansfield",
+    },
+    original: "Risk! Risk anything! Care no more for the opinion of others, for those voices. Do the hardest thing on earth for you. Act for yourself. Face the truth.",
+    lang: "en",
+    source: {
+      ko: "일기, 1922년 10월 14일",
+      en: "Journal, 14 October 1922",
+    },
+    kind: "diary",
+    year: 1922,
+    sourceUrl: "https://en.wikiquote.org/wiki/Katherine_Mansfield",
+    cited: true,
+    tags: ["fear", "freedom", "challenge"],
   },
 ];

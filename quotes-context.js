@@ -1046,4 +1046,44 @@ const QUOTES_CONTEXT = {
     ko: "태풍 한가운데의 증기선, 말주변 없는 선장이 젊은 항해사에게 중얼거린다. 뱃머리를 파도 쪽으로 두라는 항해의 요령이다. 가장 무거운 파도는 바람과 함께 달려오니, 등을 보이면 뒤집힌다. 이어서 그는 말한다. 「맞서라. 그거면 누구에게나 충분하다. 머리는 차갑게 하고.」 콘래드 자신이 스무 해 가까이 배를 탄 선원이었다.",
     en: "A steamer is in the heart of a typhoon, and its tongue-tied captain mumbles to his young mate. It is plain seamanship: keep the bow to the waves, for the heaviest seas run with the wind. \"Face it,\" he goes on. \"That's enough for any man. Keep a cool head.\" Conrad knew what he was writing about. He had been a merchant seaman for close to twenty years.",
   },
+  297: {
+    ko: "디킨슨이 세상을 떠난 뒤 나온 시집에 「열망」이라는 제목으로 실렸다. 제목은 엮은이가 붙인 것이다. 앉아 있는 사람의 키는 아무도 모른다. 저 자신도 모른다. 다음 연은 이렇게 이어진다. 왕이 되기를 두려워해 우리 스스로 자를 굽히지만 않는다면, 우리가 읊는 영웅의 일은 날마다 있는 일이 되리라고.",
+    en: "It appeared after Dickinson's death under the title \"Aspiration,\" which her editors supplied. No one can tell how tall a seated person is, not even that person. The next stanza goes on: the heroism we recite would be a daily thing, if we did not ourselves warp the measure, \"for fear to be a king.\"",
+  },
+  298: {
+    ko: "「공중에 지은 성」은 흔히 헛된 꿈을 비웃는 말이다. 소로는 그 말을 뒤집는다. 성이 하늘에 있는 것은 잘못이 아니다. 잘못은 거기서 멈추는 것이다. 이 대목은 이 책에 실린 그의 다른 문장, 꿈을 향해 당당히 나아가라는 말 바로 뒤에 온다. 그도 월든 호숫가에 제 손으로 오두막을 짓는 일부터 시작했다.",
+    en: "\"Castles in the air\" is usually a phrase for laughing at idle dreams. Thoreau turns it over. There is nothing wrong with a castle being in the sky; the mistake is to stop there. The passage comes right after another line of his in this book, about advancing confidently in the direction of one's dreams. He himself had begun by building a cabin with his own hands.",
+  },
+  299: {
+    ko: "시는 이렇게 시작한다. 같은 바람을 받고도 한 배는 동쪽으로, 한 배는 서쪽으로 간다. 그 까닭이 이 문장이다. 이어서 시인은 바다의 바람을 운명의 바람에 견준다. 삶을 건너는 동안 목적지를 정하는 것은 잔잔함이나 다툼이 아니라, 우리가 마음을 놓은 방향이라고. 바람은 고를 수 없어도 돛은 고를 수 있다.",
+    en: "The poem opens with two ships: the same wind blows, and one drives east while the other drives west. This is why. Then the poet turns from the winds of the sea to the winds of fate. As we voyage through life, what decides the goal is the set of the soul, \"and not the calm or the strife.\" We cannot choose the wind, but we can choose the sail.",
+  },
+  300: {
+    ko: "한 여인이 고통에 대해 말해 달라고 청하자 예언자가 한 대답이다. 바로 다음에 그는 씨앗을 든다. 열매의 단단한 씨가 깨져야 그 속이 햇빛 아래 설 수 있듯이, 너도 고통을 알아야 한다고. 껍질은 우리를 지켜 주지만 가두기도 한다. 아플 때 무엇이 끝나는지만 보지 말고, 무엇이 나오려 하는지도 보라는 말이다.",
+    en: "A woman asks the prophet to speak of pain, and this is his answer. He goes on to the image of a seed: as the stone of the fruit must break, that its heart may stand in the sun, so must you know pain. A shell protects us, but it also shuts us in. When something hurts, look not only at what is ending but at what is trying to come out.",
+  },
+  301: {
+    ko: "캉디드는 전쟁과 지진과 난파를 겪고, 가진 것을 거의 다 잃은 채 작은 밭에 이른다. 곁에서는 스승 팡글로스가 이 모든 일이 가장 좋은 세상의 이치라며 여전히 떠든다. 캉디드의 대답은 이 한마디다. 「맞는 말씀입니다. 하지만 우리는 우리의 정원을 가꾸어야 합니다.」 세상을 설명하기를 그치고 손을 움직이자는 말이다.",
+    en: "After war, earthquake and shipwreck, with almost everything lost, Candide comes to a small plot of land. Beside him his teacher Pangloss is still explaining that all of it was for the best. Candide's answer is just this: \"That is well said, but we must cultivate our garden.\" It is time to stop explaining the world and put our hands to work.",
+  },
+  302: {
+    ko: "독일어로는 단 네 낱말이다. 「해야 한다」라는 말을 겹쳐 써서, 사람은 해야 함을 해야 하지 않는다고 한다. 상인 나탄이 오랜 벗인 탁발 수도승에게 하는 말이다. 억지로 벼슬을 맡았다고 둘러대는 벗에게 누가 너를 억지로 시킬 수 있느냐고 되묻는 것이다. 「어쩔 수 없었다」고 말하고 싶은 날, 이 네 낱말을 떠올려 보자.",
+    en: "In German it is only four words, and it doubles the verb: no human being must \"must.\" The merchant Nathan says it to an old friend, a dervish who has let himself be drawn into a post at court and pleads that he had to. Who could make you, of all people? On a day when \"I had no choice\" is on the tip of the tongue, these four words are worth recalling.",
+  },
+  303: {
+    ko: "비래봉 위의 높은 탑에 올라 지은 시다. 앞의 두 구는 닭이 울 때 여기서 해가 솟는 것을 본다더라고 말한다. 왕안석은 뒷날 거센 반대를 무릅쓰고 나라의 제도를 뜯어고친 재상이 된다. 이 책에 실린 소식의 여산 시와 견주어 읽으면 재미있다. 산속에 있어 산을 못 본다는 시와, 높이 올라 구름이 두렵지 않다는 시다.",
+    en: "He wrote it after climbing a tall pagoda on Feilai Peak; the lines before say that from here, at cockcrow, you can see the sun come up. Wang Anshi later became the chief minister who pushed through sweeping reforms against fierce resistance. Read it beside Su Shi's poem on Mount Lu in this book: one cannot see the mountain from inside it, the other has climbed above the clouds.",
+  },
+  304: {
+    ko: "앞의 두 구는 이렇다. 반 이랑 네모난 연못이 거울처럼 열리니, 하늘빛과 구름 그림자가 그 안을 함께 거닌다. 연못 이야기 같지만 제목은 「책을 보다가 느낀 바 있어」다. 맑은 연못은 마음이고, 흘러드는 물은 책이다. 고인 물은 흐려진다. 오늘 책을 한 쪽이라도 펼치면 그만큼 새 물이 들어온다.",
+    en: "The two lines before it: a small square pond opens like a mirror, and the light of the sky and the shadows of clouds stroll in it together. It sounds like a poem about a pond, but the title is \"Thoughts While Reading.\" The clear pond is the mind, and the water flowing in is books. Still water clouds over. Open even one page today and a little fresh water comes in.",
+  },
+  305: {
+    ko: "페소아는 이름과 성격과 문체가 다른 여러 시인을 지어내고, 그들의 이름으로 시를 썼다. 이 시의 시인은 차분한 의사 히카르두 헤이스다. 저를 여럿으로 나눈 사람이 온전하라고 말하는 셈이다. 시는 달의 그림으로 끝난다. 높은 데 살기에 달은 어느 호수에나 온전한 모습으로 빛난다고.",
+    en: "Pessoa invented poets with their own names, characters and styles, and wrote under all of them. This one is by the calm physician Ricardo Reis. So the man who split himself into many tells us to be whole. The poem ends with the moon: in every lake it shines entire, because it lives on high.",
+  },
+  306: {
+    ko: "뉴질랜드에서 태어난 단편 작가 맨스필드가 서른네 번째 생일에 제 일기에 쓴 말이다. 남에게 하는 충고가 아니라 저를 다그치는 소리다. 결핵이 깊어 의사들도 손을 쓰지 못하던 때였다. 며칠 뒤 그는 새로운 삶의 방식을 찾아 프랑스의 한 공동체로 들어갔고, 석 달이 못 되어 세상을 떠났다.",
+    en: "The short-story writer Katherine Mansfield, born in New Zealand, wrote this in her journal on her thirty-fourth birthday. It is not advice to anyone else; she is urging herself on. Her tuberculosis was far advanced and the doctors could do little. A few days later she entered a community in France, looking for a new way to live. She died less than three months after.",
+  },
 };
