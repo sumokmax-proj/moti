@@ -263,4 +263,13 @@ const QUOTES_VI = {
   275: { text: "Ai không yêu việc leo lên những ngọn núi sẽ mãi mãi sống giữa những hố sâu.", author: "Abu al-Qasim al-Shabbi", via: "original", reviewed: false },
   276: { text: "Không có người nào không có thời của mình, không có vật nào không có chỗ của nó.", author: "Ben Azzai", via: "original", reviewed: false },
   277: { text: "Sinh ra trong sân vịt cũng chẳng sao, miễn là đã từng nằm trong quả trứng thiên nga!", author: "Hans Christian Andersen", via: "original", reviewed: false },
+  278: { text: "Cứ khóa thư viện của các ông lại nếu muốn; nhưng không có cánh cổng nào, ổ khóa nào, then cài nào các ông có thể đặt lên tự do của tâm trí tôi.", author: "Virginia Woolf", via: "original", reviewed: false },
+  279: { text: "Ai vượt lên trên mức tầm thường đều đã nhận hai nền giáo dục: thứ nhất từ các thầy; thứ hai, riêng tư và quan trọng hơn, từ chính mình.", author: "Edward Gibbon", via: "original", reviewed: false },
+  280: { text: "Có hai cách lan tỏa ánh sáng: làm ngọn nến, hoặc làm tấm gương phản chiếu nó.", author: "Edith Wharton", via: "original", reviewed: false },
+  281: { text: "Việc gì đáng làm thì dù làm vụng cũng đáng làm.", author: "G. K. Chesterton", via: "original", reviewed: false },
+  282: { text: "Các người nhìn sự vật và nói: “Tại sao?” Còn ta mơ những điều chưa từng có, và nói: “Tại sao không?”", author: "George Bernard Shaw", via: "original", reviewed: false },
+  283: { text: "Người ta phải còn mang hỗn mang trong mình, để có thể sinh ra một ngôi sao nhảy múa.", author: "Friedrich Nietzsche", via: "original", reviewed: false },
+  284: { text: "Hỡi con người, ta đã phán: hãy tranh đấu, và tin, tin mãi!", author: "Madách Imre", via: "original", reviewed: false },
+  285: { text: "Bất cứ ai, nếu quyết tâm, đều có thể là nhà điêu khắc của chính bộ não mình.", author: "Santiago Ramón y Cajal", via: "original", reviewed: false },
+  286: { text: "Tôi nghĩ rằng trên đời này, trước hết mọi người đều phải yêu cuộc sống.", author: "Fyodor Mikhaylovich Dostoyevsky", via: "original", reviewed: false },
 };

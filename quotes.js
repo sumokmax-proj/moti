@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 278
+// 다음 id: 287
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (104개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (109개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (42개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (44개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -70,8 +70,10 @@
 //       id 226 붓다 F. Max Müller
 //       id 266 단테 알리기에리 Henry Wadsworth Longfellow
 //       id 276 벤 아자이 Joseph I. Gorfinkle
+//       id 283 프리드리히 니체 Thomas Common
+//       id 286 표도르 도스토옙스키 Constance Garnett
 //
-//  3) 자체 번역 (95개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (97개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -81,7 +83,8 @@
 //     242,243,244,245,246,247,
 //     253,254,255,256,257,
 //     263,264,265,267,
-//     272,273,274,275,277.
+//     272,273,274,275,277,
+//     284,285.
 //     (59·114·115·129·197·221·237·272 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -92,7 +95,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~277
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -148,7 +151,9 @@
 //      작가를 저자로 적는다. 261 러블레이스는 철자를 현대식으로 고친 팰그레이브 본문을 따랐다(1649년판은 「Stone Walls doe not」).
 //      263 운문의 말은 『벽암록』이 전한다. 267 하피즈는 간주르의 모음 부호를 그대로 두었다.
 //      269 디포·273 소세키·275 앗샵비·277 안데르센은 작품 속 화자의 말이라 작가를 저자로 적는다. 272 윤동주는 두 행을 한 문장으로 이었다.
-//      276 벤 아자이는 「אַל תְּהִי בָז」 뒤의 이유 절이다. Gorfinkle 영역은 쌍반점 뒤라 첫 글자를 대문자로 올렸다.)
+//      276 벤 아자이는 「אַל תְּהִי בָז」 뒤의 이유 절이다. Gorfinkle 영역은 쌍반점 뒤라 첫 글자를 대문자로 올렸다.
+//      279 기번은 첫머리 「But」 를 떼고 대문자로 올렸다. 281 체스터턴은 문장 중간이라 같다. 282 쇼·284 마다치·286 도스토옙스키는
+//      작품 속 인물의 말이라 작가를 저자로 적는다. 285 카할은 문장의 앞부분을 발췌했다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -159,7 +164,8 @@
 //     228(로버트 훅에게 보낸 편지 1676.2.5 — 영어 위키인용집의 출처 있는 항목),
 //     230(「파트모스」 3~4행 — 독일어 위키인용집의 출처 있는 항목, 1873년 레클람판 시집 133쪽),
 //     265(카푸스에게 보낸 편지 1903.7.16 — 독일어 위키인용집의 출처 있는 항목),
-//     274(취라우 잠언 5 — 독일어 위키인용집의 출처 있는 항목)
+//     274(취라우 잠언 5 — 독일어 위키인용집의 출처 있는 항목),
+//     285(『과학 연구를 위한 규칙과 조언』 2판 머리말 — 스페인어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -5303,5 +5309,195 @@ const QUOTES = [
     year: 1843,
     sourceUrl: "https://da.wikisource.org/wiki/Den_grimme_%C3%86lling",
     tags: ["hope", "meaning"],
+  },
+  {
+    id: 278,
+    text: {
+      ko: "도서관을 잠그고 싶으면 잠가라. 그러나 내 정신의 자유에 채울 수 있는 문도, 자물쇠도, 빗장도 없다.",
+      en: "Lock up your libraries if you like; but there is no gate, no lock, no bolt, that you can set upon the freedom of my mind.",
+    },
+    author: {
+      ko: "버지니아 울프",
+      en: "Virginia Woolf",
+    },
+    original: "Lock up your libraries if you like; but there is no gate, no lock, no bolt, that you can set upon the freedom of my mind.",
+    lang: "en",
+    source: {
+      ko: "『자기만의 방』 4장",
+      en: "*A Room of One's Own*, ch. 4",
+    },
+    year: 1929,
+    sourceUrl: "https://gutenberg.net.au/ebooks02/0200791h.html",
+    tags: ["freedom"],
+  },
+  {
+    id: 279,
+    text: {
+      ko: "평범한 수준을 넘어선 사람은 누구나 두 번의 교육을 받았다. 첫째는 스승에게서, 더 개인적이고 중요한 둘째는 자기 자신에게서.",
+      en: "Every man who rises above the common level has received two educations: the first from his teachers; the second, more personal and important, from himself.",
+    },
+    author: {
+      ko: "에드워드 기번",
+      en: "Edward Gibbon",
+    },
+    original: "every man who rises above the common level has received two educations: the first from his teachers; the second, more personal and important, from himself.",
+    lang: "en",
+    source: {
+      ko: "『회고록』, 로잔 시절",
+      en: "*Memoirs of My Life and Writings*, on his years at Lausanne",
+    },
+    year: 1796,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/6031/pg6031.txt",
+    tags: ["preparation", "success"],
+  },
+  {
+    id: 280,
+    text: {
+      ko: "빛을 퍼뜨리는 길은 두 가지다. 촛불이 되거나, 그것을 비추는 거울이 되거나.",
+      en: "There are two ways of spreading light: to be the candle or the mirror that reflects it.",
+    },
+    author: {
+      ko: "이디스 워튼",
+      en: "Edith Wharton",
+    },
+    original: "There are two ways of spreading light: to be / The candle or the mirror that reflects it.",
+    lang: "en",
+    source: {
+      ko: "『아르테미스가 악타이온에게』 「잔테의 베살리우스」",
+      en: "*Artemis to Actæon*, \"Vesalius in Zante\"",
+    },
+    year: 1909,
+    sourceUrl: "https://en.wikisource.org/wiki/Artemis_to_Act%C3%A6on_(1909)/Vesalius_in_Zante",
+    tags: ["meaning", "success"],
+  },
+  {
+    id: 281,
+    text: {
+      ko: "할 만한 가치가 있는 일이라면, 서툴게라도 할 가치가 있다.",
+      en: "If a thing is worth doing, it is worth doing badly.",
+    },
+    author: {
+      ko: "G. K. 체스터턴",
+      en: "G. K. Chesterton",
+    },
+    original: "if a thing is worth doing, it is worth doing badly.",
+    lang: "en",
+    source: {
+      ko: "『무엇이 잘못되었나』 4부 14장",
+      en: "*What's Wrong with the World*, part 4, ch. 14",
+    },
+    year: 1910,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1717/pg1717.txt",
+    tags: ["failure", "challenge"],
+  },
+  {
+    id: 282,
+    text: {
+      ko: "너희는 있는 것을 보고 「왜?」라고 말한다. 그러나 나는 한 번도 없었던 것을 꿈꾸며 「왜 안 돼?」라고 말한다.",
+      en: "You see things; and you say 'Why?' But I dream things that never were; and I say 'Why not?'",
+    },
+    author: {
+      ko: "조지 버나드 쇼",
+      en: "George Bernard Shaw",
+    },
+    original: "You see things; and you say 'Why?' But I dream things that never were; and I say 'Why not?'",
+    lang: "en",
+    source: {
+      ko: "『므두셀라로 돌아가라』 1부 1막, 뱀의 대사",
+      en: "*Back to Methuselah*, part 1, act 1, spoken by the Serpent",
+    },
+    year: 1921,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/13084/pg13084.txt",
+    tags: ["challenge", "hope"],
+  },
+  {
+    id: 283,
+    text: {
+      ko: "춤추는 별을 낳을 수 있으려면, 사람은 아직 자기 안에 혼돈을 지니고 있어야 한다.",
+      en: "One must still have chaos in one, to give birth to a dancing star.",
+    },
+    author: {
+      ko: "프리드리히 니체",
+      en: "Friedrich Nietzsche",
+    },
+    translator: {
+      en: "Thomas Common",
+      enUrl: "https://www.gutenberg.org/cache/epub/1998/pg1998.txt",
+    },
+    original: "man muss noch Chaos in sich haben, um einen tanzenden Stern gebären zu können.",
+    lang: "de",
+    source: {
+      ko: "『차라투스트라는 이렇게 말했다』 「차라투스트라의 머리말」 5",
+      en: "*Thus Spoke Zarathustra*, \"Zarathustra's Prologue,\" 5",
+    },
+    year: 1883,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/7205/pg7205.txt",
+    tags: ["passion", "meaning"],
+  },
+  {
+    id: 284,
+    text: {
+      ko: "사람아, 내가 말했다. 싸워라, 그리고 믿고 또 믿어라!",
+      en: "I have spoken, O Man: strive, and trust, and go on trusting!",
+    },
+    author: {
+      ko: "마다치 임레",
+      en: "Imre Madách",
+    },
+    original: "Mondottam, ember: küzdj és bízva bízzál!",
+    lang: "hu",
+    source: {
+      ko: "『인간의 비극』 15장, 주님의 마지막 말",
+      en: "*The Tragedy of Man*, scene 15, the Lord's closing words",
+    },
+    year: 1861,
+    sourceUrl: "https://hu.wikisource.org/wiki/Az_ember_trag%C3%A9di%C3%A1ja",
+    tags: ["perseverance", "hope"],
+  },
+  {
+    id: 285,
+    text: {
+      ko: "사람은 누구나, 스스로 마음먹기만 하면, 자기 뇌의 조각가가 될 수 있다.",
+      en: "Every man can be, if he sets his mind to it, the sculptor of his own brain.",
+    },
+    author: {
+      ko: "산티아고 라몬 이 카할",
+      en: "Santiago Ramón y Cajal",
+    },
+    original: "Todo hombre puede ser, si se lo propone, escultor de su propio cerebro",
+    lang: "es",
+    source: {
+      ko: "『과학 연구를 위한 규칙과 조언』 2판 머리말",
+      en: "*Rules and Advice on Scientific Investigation* (*Advice for a Young Investigator*), preface to the second edition",
+    },
+    year: 1899,
+    circa: true,
+    sourceUrl: "https://es.wikiquote.org/wiki/Santiago_Ram%C3%B3n_y_Cajal",
+    cited: true,
+    tags: ["preparation", "success"],
+  },
+  {
+    id: 286,
+    text: {
+      ko: "나는 누구나 세상에서 무엇보다 먼저 삶을 사랑해야 한다고 생각해.",
+      en: "I think every one should love life above everything in the world.",
+    },
+    author: {
+      ko: "표도르 도스토옙스키",
+      en: "Fyodor Dostoevsky",
+    },
+    translator: {
+      en: "Constance Garnett",
+      enUrl: "https://www.gutenberg.org/cache/epub/28054/pg28054.txt",
+    },
+    original: "Я думаю, что все должны прежде всего на свете жизнь полюбить.",
+    lang: "ru",
+    source: {
+      ko: "『카라마조프 가의 형제들』 5권 3장, 알료샤의 말",
+      en: "*The Brothers Karamazov*, book 5, ch. 3, spoken by Alyosha",
+    },
+    year: 1880,
+    sourceUrl: "https://ru.wikisource.org/wiki/%D0%91%D1%80%D0%B0%D1%82%D1%8C%D1%8F_%D0%9A%D0%B0%D1%80%D0%B0%D0%BC%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B_(%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9)/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%BF%D1%8F%D1%82%D0%B0%D1%8F/III",
+    tags: ["passion", "meaning"],
   },
 ];

@@ -970,4 +970,40 @@ const QUOTES_CONTEXT = {
     ko: "따돌림과 추위를 견딘 새끼 새가 백조들 앞에서 고개를 숙인다. 차라리 저 새들에게 죽으려던 참이다. 그런데 물에 비친 제 모습은 백조였다. 그때 이야기꾼이 끼어들어 하는 말이다. 이어서 「그는 겪은 모든 고생이 오히려 기뻤다. 이제야 제 행복을 알아볼 수 있었기 때문이다」라고 쓴다. 안데르센은 가난한 구두 수선공의 아들이었다.",
     en: "After being mocked and frozen through a winter, the young bird bows his head before the swans, expecting them to kill him, and sees his reflection: he is a swan himself. Here the storyteller breaks in with this line. He goes on to say that the bird was glad now of all the hardship he had been through, for it let him know his happiness. Andersen was the son of a poor shoemaker.",
   },
+  278: {
+    ko: "책의 첫머리에서 울프는 대학 잔디밭을 걷다가 관리인에게 쫓겨나고, 도서관에서는 여자라서 혼자 들어갈 수 없다는 말을 듣는다. 4장에서 그 일을 다시 불러내 이렇게 받아친다. 바로 앞은 이렇다. 「문학은 누구에게나 열려 있다. 당신이 관리인이라 해도, 나를 잔디밭에서 쫓아내게 두지 않겠다.」",
+    en: "At the start of the book Woolf is waved off a college lawn by a beadle and turned away from a library because she is a woman on her own. In chapter 4 she calls that day back and gives her reply. Just before this she writes, \"Literature is open to everybody. I refuse to allow you, Beadle though you are, to turn me off the grass.\"",
+  },
+  279: {
+    ko: "『로마제국 쇠망사』를 쓴 역사가의 회고다. 옥스퍼드에서 배운 것이 없다고 여긴 그는 열여섯에 스위스 로잔으로 보내졌고, 거기서 비로소 스스로 공부하는 법을 익혔다. 그는 정신이 제 모양과 크기로 자라난 그 시기를 잊을 수 없다고 쓴다. 제자가 앞서가자 물러설 줄 알았던 스승 이야기도 바로 뒤에 나온다.",
+    en: "A memory from the historian of *The Decline and Fall of the Roman Empire*. He felt he had learned nothing at Oxford; at sixteen he was sent to Lausanne in Switzerland, and there he learned to study on his own. A man cannot forget, he writes, the time when \"his mind has expanded to its proper form and dimensions.\" Right after comes his tutor, who had the good sense to step back once the pupil had passed him.",
+  },
+  280: {
+    ko: "근대 해부학을 연 베살리우스가 1564년 그리스의 섬 잔테에서 죽음을 앞두고 하는 독백 형식의 시다. 그는 자신이 하다 만 일을 뒷사람들이 이어 가리라 생각한다. 「나는 심지를 다 태웠다. 이제 남은 것은 남이 밝힌 불꽃에 비출 면을 내미는 일이다.」 앞서 빛을 낸 사람이 거울이 되는 일도 기꺼이 받아들인다.",
+    en: "The poem is a monologue by Vesalius, the founder of modern anatomy, dying on the Greek island of Zante in 1564. He thinks of those who will carry on what he left undone. \"I let my wick burn out,\" he says; what remains is \"to spread an answering surface to the flame / That others kindle.\" A man who once gave light is content now to be the mirror.",
+  },
+  281: {
+    ko: "「할 만한 일은 잘해야 한다」는 속담을 비튼 말이다. 체스터턴은 전문가에게만 맡기지 않고 그림도 노래도 서툰 대로 스스로 하는 사람들을 편든다. 이 대목에서 그가 떠올리는 것은 머리를 늘어뜨리고 수채화를 그리던 옛 아가씨다. 대충 하라는 말이 아니라, 잘하지 못한다고 손을 떼지는 말라는 말이다.",
+    en: "It twists the old saying that whatever is worth doing is worth doing well. Chesterton is taking the side of amateurs, people who paint or sing for themselves, not well, rather than leave it to experts. The figure he has in mind here is the young lady of an earlier day bent over her watercolors. He is not praising carelessness. He is saying that not being good at a thing is no reason to give it up.",
+  },
+  282: {
+    ko: "케네디 형제의 연설로 널리 퍼졌지만, 원래는 에덴동산의 뱀이 이브에게 하는 말이다. 쇼의 뱀은 허물을 벗고 새로 태어나는 비밀을 이브에게 들려주며, 아담과 네가 이야기할 때면 늘 「왜?」라는 말만 들린다고 한다. 「너희」는 바로 그 둘이다. 「죽다」와 「태어나다」라는 말도 이 장면에서 뱀이 지어낸다.",
+    en: "The Kennedy brothers made it famous in their speeches, but in Shaw's play it is the Serpent in the Garden of Eden, talking to Eve. The Serpent is telling her the secret of casting off an old skin and being made new. When you and Adam talk, it says, I hear you say \"Why?\", always \"Why?\" In the same scene the Serpent makes up the words \"dead\" and \"born.\"",
+  },
+  283: {
+    ko: "산에서 내려온 차라투스트라가 장터에 모인 사람들에게 하는 말이다. 바로 뒤에 「너희는 아직 너희 안에 혼돈을 지니고 있다」고 덧붙인다. 그가 두려워하는 것은 어수선한 마음이 아니라, 더는 아무 별도 낳지 못하는 때다. 편안함에 만족하는 「마지막 인간」 이야기가 이어지자, 군중은 오히려 그 마지막 인간을 달라고 외친다.",
+    en: "Zarathustra, come down from his mountain, says this to a crowd in the market place, and adds, \"Ye have still chaos in you.\" What he fears is not a mind in disorder but a time when people can no longer give birth to any star. He goes on to describe \"the last man,\" content with his comforts. The crowd shouts for exactly that: give us this last man.",
+  },
+  284: {
+    ko: "헝가리의 극시 『인간의 비극』에서 아담은 꿈속에서 이집트부터 먼 미래까지 역사를 두루 살아 본다. 이상은 번번이 무너진다. 꿈에서 깬 그는 「그 끝만은! 그것만 잊을 수 있다면!」 하고 탄식한다. 주님은 결말을 바꿔 주지도, 풀이해 주지도 않는다. 이 한마디로 작품이 끝난다. 헝가리 사람들이 즐겨 인용하는 구절이다.",
+    en: "In this Hungarian verse drama Adam lives through history in a dream, from Egypt to the far future, and sees each ideal collapse. Awake again, he groans: \"Only that end! If only I could forget it!\" The Lord neither changes the ending nor explains it. The work closes on this single line, one that Hungarians love to quote.",
+  },
+  285: {
+    ko: "카할은 신경세포가 저마다 떨어진 하나의 단위라는 것을 보여 1906년 노벨상을 받은 스페인의 의학자다. 뇌를 평생 들여다본 사람이 뇌를 조각에 빗댄 셈이다. 문장은 이렇게 이어진다. 「재능을 가장 적게 타고난 사람도, 메마르지만 잘 갈고 거름 준 땅처럼, 넉넉한 수확을 낼 수 있다.」",
+    en: "Cajal was the Spanish physician who showed that nerve cells are separate units, and shared the Nobel Prize for it in 1906. So the comparison with sculpture comes from a man who spent his life looking at brains. The sentence goes on to say that even the least gifted can yield an abundant harvest, \"like poor soils that are well tilled and manured.\"",
+  },
+  286: {
+    ko: "형 이반이 술집에서 동생 알료샤에게 털어놓는다. 세상의 이치를 믿지 못해도, 봄에 돋는 끈끈한 새잎과 푸른 하늘이 소중하다고. 알료샤가 기뻐하며 이렇게 답한다. 이반이 묻는다. 「삶을 삶의 의미보다 더 사랑하라고?」 「꼭 그래야 해. 논리보다 먼저 사랑해야 해. 그래야 비로소 의미도 알게 될 거야.」",
+    en: "In a tavern Ivan confesses to his younger brother Alyosha that, though he may not believe in the order of things, the sticky little leaves of spring and the blue sky are dear to him. Alyosha is delighted, and says this. \"Love life more than the meaning of it?\" asks Ivan. \"Certainly,\" says Alyosha. It must come before logic, and \"it's only then one will understand the meaning of it.\"",
+  },
 };
