@@ -63,6 +63,7 @@ module.exports = [
     id: 87,
     pillar: "A",
     when: "2026-12-31", // 한 해의 마지막 날. 1~3번은 올리지 못해 1월로 넘긴다
+    url: "https://www.instagram.com/p/DhnT5tcHRoy/",
     caption: `폭풍에 배를 잃고 낯선 해안에 닿은 날, 아이네아스가 지친 부하들에게 건넨 말이다.
 
 라틴어 원문은 여섯 단어다. forsan et haec ōlim meminisse iuvābit.
