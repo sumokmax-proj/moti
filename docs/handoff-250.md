@@ -11,7 +11,7 @@
 ## 묶음
 - [x] 묶음 1 (228~237)
 - [x] 묶음 2 (238~247)
-- [ ] 묶음 3 (248~257)
+- [x] 묶음 3 (248~257)
 - [ ] 묶음 4 (258~267)
 - [ ] 묶음 5 (268~277)
 - [ ] 묶음 6 (278~286)
@@ -19,16 +19,6 @@
 ## 고르고 원문까지 확인했지만 아직 싣지 않은 것
 | id(예정) | 저자 | 원문 | 출처 | 주소 |
 |---|---|---|---|---|
-| 248 | 토머스 페인 | We have it in our power to begin the world over again. | 『상식』 부록 | https://www.gutenberg.org/cache/epub/147/pg147.txt |
-| 249 | 윌리엄 블레이크 | No bird soars too high if he soars with his own wings. | 『천국과 지옥의 결혼』 「지옥의 격언」 | https://www.gutenberg.org/cache/epub/45315/pg45315.txt |
-| 250 | 윌리엄 제임스 | Be not afraid of life. Believe that life is worth living, and your belief will help create the fact. | 『믿으려는 의지』 「삶은 살 만한 가치가 있는가?」 | https://www.gutenberg.org/cache/epub/26659/pg26659.txt |
-| 251 | G. K. 체스터턴 | An adventure is only an inconvenience rightly considered. An inconvenience is only an adventure wrongly considered. | 『모든 것을 고려하여』 「모자를 쫓아 달리는 일에 대하여」 | https://www.gutenberg.org/cache/epub/11505/pg11505.txt |
-| 252 | 조지 버나드 쇼 | The reasonable man adapts himself to the world: the unreasonable one persists in trying to adapt the world to himself. Therefore all progress depends on the unreasonable man. | 『인간과 초인』 「혁명가를 위한 격언」 | https://www.gutenberg.org/cache/epub/26107/pg26107.txt |
-| 253 | 열자 | 子子孫孫無窮匱也，而山不加增，何苦而不平？ | 『열자』 「탕문편」, 우공의 말 | https://zh.wikisource.org/wiki/%E5%88%97%E5%AD%90/%E6%B9%AF%E5%95%8F%E7%AF%87 |
-| 254 | 임제 의현 | 隨處作主，立處皆真 | 『임제록』 대중에게 한 설법 | https://zh.wikisource.org/wiki/%E9%8E%AE%E5%B7%9E%E8%87%A8%E6%BF%9F%E6%85%A7%E7%85%A7%E7%A6%AA%E5%B8%AB%E8%AA%9E%E9%8C%84 |
-| 255 | 마르셀 프루스트 | Le seul véritable voyage, le seul bain de Jouvence, ce ne serait pas d'aller vers de nouveaux paysages, mais d'avoir d'autres yeux | 『잃어버린 시간을 찾아서』 「갇힌 여인」 | https://www.gutenberg.org/cache/epub/60720/pg60720.txt |
-| 256 | 요한 볼프강 폰 괴테 | Es ist nicht genug zu wissen, man muß auch anwenden; es ist nicht genug zu wollen, man muß auch tun. | 『빌헬름 마이스터의 편력시대』 「마카리에의 문고에서」 | http://www.zeno.org/nid/20004855604 |
-| 257 | 소포클레스 | οὔτοι συνέχθειν, ἀλλὰ συμφιλεῖν ἔφυν. | 『안티고네』 523행, 안티고네의 대사 | https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0185%3Acard%3D508 |
 | 258 | 루시 모드 몽고메리 | isn’t it nice to think that tomorrow is a new day with no mistakes in it yet? | 『빨간 머리 앤』 21장, 앤의 말 | https://www.gutenberg.org/cache/epub/45/pg45.txt |
 | 259 | 루이스 캐럴 | it’s no use going back to yesterday, because I was a different person then. | 『이상한 나라의 앨리스』 10장, 앨리스의 말 | https://www.gutenberg.org/cache/epub/11/pg11.txt |
 | 260 | 조지프 애디슨 | ’Tis not in mortals to command success, / But we’ll do more, Sempronius--we’ll deserve it. | 비극 『카토』 1막 2장, 포르키우스의 대사 | https://www.gutenberg.org/cache/epub/31592/pg31592.txt |

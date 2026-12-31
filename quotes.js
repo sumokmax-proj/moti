@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 248
+// 다음 id: 258
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (90개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (95개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -69,14 +69,15 @@
 //       id 223 미겔 데 세르반테스 John Ormsby
 //       id 226 붓다 F. Max Müller
 //
-//  3) 자체 번역 (81개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (86개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
 //     208,209,210,211,212,213,214,217,
 //     218,219,220,221,222,224,225,227,
 //     230,231,232,235,236,237,
-//     242,243,244,245,246,247.
+//     242,243,244,245,246,247,
+//     253,254,255,256,257.
 //     (59·114·115·129·197·221·237 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
@@ -87,7 +88,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~247
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~257
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -136,7 +137,9 @@
 //      229 휘트먼은 시행을 이어 적었다(86 과 같은 방식). 231 아우구스티누스·235 이사는 문장의 앞부분을 발췌했다.
 //      236 유비는 배송지 주가 인용한 『제갈량집』 속 유조로, 말한 사람을 저자로 적는다(187 과 같은 방식).
 //      238 디킨스·239 셰익스피어·247 호메로스는 작품 속 인물의 말이라 작가를 저자로 적는다. 242 여몽은 『강표전』이 전하는 말로,
-//      말한 사람을 저자로 적는다. 245 위고는 문장의 앞부분을 발췌했다. 247 은 Perseus 의 띄어 쓴 문장부호를 붙여 적었다.)
+//      말한 사람을 저자로 적는다. 245 위고는 문장의 앞부분을 발췌했다. 247 은 Perseus 의 띄어 쓴 문장부호를 붙여 적었다.
+//      250 제임스는 구텐베르크 평문의 강조 표시 「_is_」 를 빼고 적었다. 253 열자는 우화 속 우공의 말로 책의 이름난 저자를 적는다.
+//      254 임제는 「爾且」 를, 255 프루스트는 문장 뒷부분을 뺀 발췌다. 256 괴테는 위키인용집 대신 zeno.org 의 본문 표기를 따랐다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -4670,5 +4673,208 @@ const QUOTES = [
     circa: true,
     sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0135%3Abook%3D20%3Acard%3D1",
     tags: ["perseverance", "despair"],
+  },
+  {
+    id: 248,
+    text: {
+      ko: "우리에게는 세상을 처음부터 다시 시작할 힘이 있다.",
+      en: "We have it in our power to begin the world over again.",
+    },
+    author: {
+      ko: "토머스 페인",
+      en: "Thomas Paine",
+    },
+    original: "We have it in our power to begin the world over again.",
+    lang: "en",
+    source: {
+      ko: "『상식』 부록",
+      en: "*Common Sense*, Appendix",
+    },
+    year: 1776,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/147/pg147.txt",
+    tags: ["hope", "challenge"],
+  },
+  {
+    id: 249,
+    text: {
+      ko: "제 날개로 난다면, 어떤 새도 지나치게 높이 나는 것이 아니다.",
+      en: "No bird soars too high if he soars with his own wings.",
+    },
+    author: {
+      ko: "윌리엄 블레이크",
+      en: "William Blake",
+    },
+    original: "No bird soars too high if he soars with his own wings.",
+    lang: "en",
+    source: {
+      ko: "『천국과 지옥의 결혼』 「지옥의 격언」",
+      en: "*The Marriage of Heaven and Hell*, \"Proverbs of Hell\"",
+    },
+    year: 1790,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/45315/pg45315.txt",
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 250,
+    text: {
+      ko: "삶을 두려워하지 마라. 삶은 살 만한 가치가 있다고 믿어라. 그러면 네 믿음이 그 사실을 만들어 내는 것을 도울 것이다.",
+      en: "Be not afraid of life. Believe that life is worth living, and your belief will help create the fact.",
+    },
+    author: {
+      ko: "윌리엄 제임스",
+      en: "William James",
+    },
+    original: "Be not afraid of life. Believe that life is worth living, and your belief will help create the fact.",
+    lang: "en",
+    source: {
+      ko: "『믿으려는 의지』 「삶은 살 만한 가치가 있는가?」",
+      en: "*The Will to Believe*, \"Is Life Worth Living?\"",
+    },
+    year: 1895,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/26659/pg26659.txt",
+    tags: ["fear", "despair", "hope"],
+  },
+  {
+    id: 251,
+    text: {
+      ko: "모험은 제대로 바라본 불편일 뿐이다. 불편은 잘못 바라본 모험일 뿐이다.",
+      en: "An adventure is only an inconvenience rightly considered. An inconvenience is only an adventure wrongly considered.",
+    },
+    author: {
+      ko: "G. K. 체스터턴",
+      en: "G. K. Chesterton",
+    },
+    original: "An adventure is only an inconvenience rightly considered. An inconvenience is only an adventure wrongly considered.",
+    lang: "en",
+    source: {
+      ko: "『모든 것을 고려하여』 「모자를 쫓아 달리는 일에 대하여」",
+      en: "*All Things Considered*, \"On Running After One's Hat\"",
+    },
+    year: 1908,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/11505/pg11505.txt",
+    tags: ["energy", "challenge"],
+  },
+  {
+    id: 252,
+    text: {
+      ko: "합리적인 사람은 자신을 세상에 맞춘다. 비합리적인 사람은 세상을 자신에게 맞추려고 고집한다. 그러므로 모든 진보는 비합리적인 사람에게 달려 있다.",
+      en: "The reasonable man adapts himself to the world: the unreasonable one persists in trying to adapt the world to himself. Therefore all progress depends on the unreasonable man.",
+    },
+    author: {
+      ko: "조지 버나드 쇼",
+      en: "George Bernard Shaw",
+    },
+    original: "The reasonable man adapts himself to the world: the unreasonable one persists in trying to adapt the world to himself. Therefore all progress depends on the unreasonable man.",
+    lang: "en",
+    source: {
+      ko: "『인간과 초인』 「혁명가를 위한 격언」",
+      en: "*Man and Superman*, \"Maxims for Revolutionists\"",
+    },
+    year: 1903,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/26107/pg26107.txt",
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 253,
+    text: {
+      ko: "자자손손 끝이 없지만 산은 더 높아지지 않으니, 어찌 평평해지지 않을까 걱정하겠는가?",
+      en: "Sons and grandsons will follow without end, but the mountain will grow no higher. Why worry that it will not be leveled?",
+    },
+    author: {
+      ko: "열자",
+      en: "Liezi",
+    },
+    original: "子子孫孫無窮匱也，而山不加增，何苦而不平？",
+    lang: "lzh",
+    source: {
+      ko: "『열자』 「탕문편」, 우공의 말",
+      en: "*Liezi*, \"The Questions of Tang,\" spoken by the Foolish Old Man",
+    },
+    year: -300,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%88%97%E5%AD%90/%E6%B9%AF%E5%95%8F%E7%AF%87",
+    tags: ["perseverance", "challenge"],
+  },
+  {
+    id: 254,
+    text: {
+      ko: "가는 곳마다 주인이 되면, 서 있는 곳이 모두 참되다.",
+      en: "Be the master wherever you are, and where you stand is true.",
+    },
+    author: {
+      ko: "임제 의현",
+      en: "Linji Yixuan",
+    },
+    original: "隨處作主，立處皆真",
+    lang: "lzh",
+    source: {
+      ko: "『임제록』 대중에게 한 설법",
+      en: "*The Record of Linji*, address to the assembly",
+    },
+    year: 860,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%8E%AE%E5%B7%9E%E8%87%A8%E6%BF%9F%E6%85%A7%E7%85%A7%E7%A6%AA%E5%B8%AB%E8%AA%9E%E9%8C%84",
+    tags: ["freedom", "meaning"],
+  },
+  {
+    id: 255,
+    text: {
+      ko: "단 하나의 참된 여행, 단 하나의 젊음의 샘은 새로운 풍경을 찾아가는 것이 아니라 다른 눈을 갖는 것이리라.",
+      en: "The only true voyage, the only fountain of youth, would be not to go toward new landscapes, but to have other eyes.",
+    },
+    author: {
+      ko: "마르셀 프루스트",
+      en: "Marcel Proust",
+    },
+    original: "Le seul véritable voyage, le seul bain de Jouvence, ce ne serait pas d'aller vers de nouveaux paysages, mais d'avoir d'autres yeux",
+    lang: "fr",
+    source: {
+      ko: "『잃어버린 시간을 찾아서』 「갇힌 여인」",
+      en: "*In Search of Lost Time*, \"The Prisoner\"",
+    },
+    year: 1923,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/60720/pg60720.txt",
+    tags: ["meaning"],
+  },
+  {
+    id: 256,
+    text: {
+      ko: "아는 것으로는 충분하지 않다, 적용해야 한다. 바라는 것으로는 충분하지 않다, 행해야 한다.",
+      en: "It is not enough to know, one must also apply; it is not enough to will, one must also do.",
+    },
+    author: {
+      ko: "요한 볼프강 폰 괴테",
+      en: "Johann Wolfgang von Goethe",
+    },
+    original: "Es ist nicht genug zu wissen, man muß auch anwenden; es ist nicht genug zu wollen, man muß auch tun.",
+    lang: "de",
+    source: {
+      ko: "『빌헬름 마이스터의 편력시대』 「마카리에의 문고에서」",
+      en: "*Wilhelm Meister's Journeyman Years*, \"From Makarie's Archive\"",
+    },
+    year: 1829,
+    sourceUrl: "http://www.zeno.org/nid/20004855604",
+    tags: ["preparation", "energy"],
+  },
+  {
+    id: 257,
+    text: {
+      ko: "나는 함께 미워하려고가 아니라, 함께 사랑하려고 태어났다.",
+      en: "I was born to join in love, not to join in hate.",
+    },
+    author: {
+      ko: "소포클레스",
+      en: "Sophocles",
+    },
+    original: "οὔτοι συνέχθειν, ἀλλὰ συμφιλεῖν ἔφυν.",
+    lang: "grc",
+    source: {
+      ko: "『안티고네』 523행, 안티고네의 대사",
+      en: "*Antigone*, line 523, spoken by Antigone",
+    },
+    year: -441,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0185%3Acard%3D508",
+    tags: ["meaning", "passion"],
   },
 ];

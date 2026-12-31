@@ -850,4 +850,44 @@ const QUOTES_CONTEXT = {
     ko: "스무 해 만에 고향에 돌아온 오디세우스가 거지 차림으로 제 집 문간에 누워 있다. 집을 차지한 무리를 보며 심장이 개처럼 으르렁거리자, 그는 가슴을 치며 제 마음을 타이른다. 「더한 일」이란 외눈박이 거인이 동료들을 잡아먹던 날이다. 그때도 꾀가 동굴에서 꺼내 줄 때까지 견뎠다. 지금 견디는 힘을 지난날에서 빌려 온다.",
     en: "Home after twenty years, Odysseus lies in the porch of his own house dressed as a beggar. Watching those who have taken it over, his heart growls like a dog, and he strikes his chest and talks it down. The \"worse thing\" is the day the Cyclops devoured his companions, when he held out until his wits got him out of the cave. He borrows strength for now from what he has already survived.",
   },
+  248: {
+    ko: "『상식』은 아메리카 식민지가 영국에서 독립해야 한다고 주장한 얇은 책이다. 페인은 대서양을 건너온 지 두 해도 안 된 사람이었다. 뒤에 붙인 글에서 그는 새 나라의 틀을 스스로 짤 기회가 눈앞에 있다고 쓴다. 다음 문장은 이렇다. 「지금과 같은 상황은 노아의 시대 이래 한 번도 없었다. 새 세계의 생일이 가까이 와 있다.」",
+    en: "*Common Sense* is the slim pamphlet that argued the American colonies should break from Britain. Its author had crossed the Atlantic less than two years before. In the appendix he writes that the chance to frame a new nation is at hand, and goes on: \"A situation, similar to the present, hath not happened since the days of Noah until now. The birthday of a new world is at hand.\"",
+  },
+  249: {
+    ko: "블레이크는 지옥을 거닐며 격언을 모아 왔다고 너스레를 떤다. 착하고 얌전한 말만 모은 격언집을 뒤집어 본 것이다. 같은 목록에 「지금 증명된 것은 한때 상상 속에만 있었다」도 있다. 그는 글과 그림을 구리판에 직접 새기고 찍고 색칠해 책을 만들었다. 남의 날개를 빌리지 않은 사람의 격언이라 할 만하다.",
+    en: "Blake pretends to have strolled through Hell collecting its proverbs, turning the well-behaved book of sayings upside down. The same list has \"What is now proved was once only imagined.\" He made his books himself, etching words and pictures together on copper plates, printing them and coloring them by hand. It is a proverb from a man who borrowed no one else's wings.",
+  },
+  250: {
+    ko: "제임스는 젊은이들 앞에서 「삶은 살 만한 가치가 있는가?」라는 제목으로 강연했다. 그 글의 끝에서 「이것이 여러분에게 드리는 내 마지막 말」이라며 이 문장을 건넨다. 심리학자이자 철학자인 그도 젊은 날 깊은 우울을 겪었다. 옳다는 증명은 나중에야 올지 모르지만, 어떤 사실은 먼저 믿어야 생긴다는 것이 그의 생각이었다.",
+    en: "James spoke to young people under the title \"Is Life Worth Living?\" and near the end he says, \"These, then, are my last words to you.\" A psychologist and philosopher, he had been through a deep depression himself as a young man. The proof that you are right may not come until much later, he admits. But some facts, he thought, only come about because someone believed in them first.",
+  },
+  251: {
+    ko: "런던에 물난리가 났다는 소식에서 시작하는 수필이다. 체스터턴은 기차를 기다리는 일도, 바람에 날아간 모자를 쫓는 일도 놀이가 될 수 있다고 한다. 어른은 역에서 기다리며 투덜대지만, 아이에게 역은 신기한 것이 가득한 곳이다. 불편은 상황의 한 면일 뿐, 그것도 가장 상상력 없는 면이라는 것이 그의 결론이다.",
+    en: "The essay starts from news of floods in London. Chesterton argues that waiting for a train, or chasing a hat in the wind, can be a kind of sport. Grown-ups grumble in railway stations; to a child, a station is full of wonders. Inconvenience, he concludes, is only one aspect of a situation, and \"the most unimaginative and accidental aspect of a really romantic situation.\"",
+  },
+  252: {
+    ko: "희곡 『인간과 초인』에는 별난 부록이 붙어 있다. 주인공 존 태너가 썼다는 「혁명가를 위한 안내서」이고, 이 문장은 그 끝의 격언 모음에서 「이성」이라는 제목 아래 있다. 「합리적」은 여기서 칭찬이 아니다. 세상이 정해 둔 대로 자신을 깎아 맞추는 사람이라는 뜻이다. 진지함과 장난을 섞어 상식을 뒤집는 것이 쇼의 솜씨다.",
+    en: "The play *Man and Superman* comes with an odd appendix, a \"Revolutionist's Handbook\" supposedly written by its hero, John Tanner. This is from the maxims at its end, under the heading \"Reason.\" \"Reasonable\" is no compliment here: it means trimming yourself to fit the world as it is. Standing common sense on its head, half in earnest and half in play, was Shaw's specialty.",
+  },
+  253: {
+    ko: "집 앞을 막은 두 산을 옮기겠다고 나선 아흔 살 노인, 「어리석은 노인(우공)」의 이야기다. 삽으로 판 흙을 발해까지 나르는데 한 번 다녀오면 계절이 바뀐다. 「지혜로운 늙은이」가 비웃자 우공이 이렇게 대답했다. 지혜로운 늙은이는 할 말이 없었다. 이야기에서는 하늘이 그 정성에 감동해 산을 옮겨 준다. 고사성어 「우공이산」이다.",
+    en: "The Foolish Old Man, nearly ninety, sets out to move two mountains that block his door, carrying the earth to the sea; the seasons change before one trip is done. When the Wise Old Man laughs at him, this is his answer, and the Wise Old Man has nothing to say. In the tale Heaven is moved by his devotion and carries the mountains off. It is still a proverb in East Asia.",
+  },
+  254: {
+    ko: "당나라의 선승 임제가 제자들에게 한 말이다. 바로 앞에서 그는 불법은 애써 꾸밀 것이 없다며 「볼일 보고, 옷 입고, 밥 먹고, 피곤하면 눕는 것」이라고 한다. 그 평범한 자리에서 주인으로 있으라는 것이다. 이어 그러면 어떤 처지가 와도 너를 끌고 다니지 못한다고 한다. 특별한 곳을 찾아 나서라는 말이 아니다.",
+    en: "Linji, a Chan (Zen) master of Tang China, says this to his students. Just before it he tells them there is nothing to strain for: \"relieve yourself, put on your clothes, eat your food, lie down when you're tired.\" In those ordinary places, be the one in charge. Then, he goes on, whatever circumstances come cannot drag you about. He is not sending anyone off to look for a special place.",
+  },
+  255: {
+    ko: "화자가 음악을 들으며 하는 생각이다. 화성이나 금성에 간다 해도 지금과 같은 감각을 지닌 채라면 모든 것이 지구처럼 보일 것이다. 문장은 「다른 한 사람, 다른 백 사람의 눈으로 우주를 보는 것」으로 이어진다. 화가와 음악가가 그 눈을 빌려준다고 그는 말한다. 흔히 「발견의 여행」으로 바꾸어 떠돌지만 원문은 이렇다.",
+    en: "The narrator thinks this while listening to music. Even on Mars or Venus, he reflects, with the same senses we would see everything as we see things on Earth. The sentence goes on: \"to see the universe with the eyes of another, of a hundred others.\" Painters and composers lend us those eyes, he says. It often circulates reworded as \"the voyage of discovery\"; this is what Proust wrote.",
+  },
+  256: {
+    ko: "괴테가 여든을 앞두고 완성한 소설 끝에는 짧은 생각을 모은 대목이 붙어 있다. 이 문장은 거기 있다. 앞뒤로 「남을 칭찬하는 사람은 자신을 그와 나란히 놓는다」, 「애국적인 예술도 애국적인 학문도 없다」 같은 말이 줄지어 있다. 젊어서는 시로, 나이 들어서는 광학과 식물 연구로 스스로 해 본 사람의 말이다.",
+    en: "The novel Goethe finished as he neared eighty ends with a gathering of short reflections, and this is one of them. Around it stand others, such as \"There is no patriotic art and no patriotic science.\" It comes from a man who had tried things for himself, first in poetry, and then in years of work on optics and plants.",
+  },
+  257: {
+    ko: "두 오빠가 서로 싸우다 함께 죽었다. 왕 크레온은 하나는 장사 지내고, 나라를 친 다른 하나는 버려두라고 명한다. 안티고네는 명을 어기고 흙을 덮어 주었다. 「적은 죽어서도 친구가 아니다」라는 크레온에게 그가 돌려준 말이 이 한 줄이다. 크레온은 「그렇다면 저 아래로 가서 그들을 사랑하라」고 한다. 그 뒤의 일은 직접 펼쳐 보자.",
+    en: "Two brothers have killed each other in battle. King Creon grants one a burial and orders the other, who attacked the city, left where he lies. Antigone defies him and covers the body with earth. \"An enemy is never a friend, not even in death,\" says Creon, and this one line is her answer. \"Then go below,\" he replies, \"and love them there.\" The rest is worth opening the play for.",
+  },
 };
