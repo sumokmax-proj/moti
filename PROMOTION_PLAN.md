@@ -17,7 +17,8 @@ motimoti 를 바깥에 알리는 일의 기준. 인스타그램 `@motimoti_page`
 |---|---|---|
 | 기획 | 다음 달 게시물 고르기, 일정표 | — |
 | 만들기 | 카드(캐러셀), 캡션, 해시태그, 대체 텍스트 | — |
-| 넘기기 | 매달 25일 무렵 다음 달 묶음(그림 + 복사해 붙일 글) | 받은 묶음을 인스타그램 「예약」으로 걸기 |
+| 넘기기 | 매달 25일 무렵 다음 달 묶음을 보여 주기(그림·캡션) | 보고 「좋아」 — 그러면 승인 표시를 붙인다 |
+| 올리기 | **자동** — GitHub 이 그날 한국 20:30 에 공식 API 로 올린다(14장) | 없음. 처음 한 번 토큰 넣기, 두 달에 한 번 바꾸기 |
 | 댓글·DM | 답 초안(붙여 주면) | 답하기 — 인스타그램에는 Claude 가 들어갈 수 없다 |
 | 돌아보기 | 숫자를 읽고 다음 달에 반영 | 매달 초 인사이트 화면 몇 장 보내기 |
 | 실수 바로잡기 | 원문 대조, 앱 데이터 고치기 | 게시물 캡션 고치기 |
@@ -28,21 +29,26 @@ motimoti 를 바깥에 알리는 일의 기준. 인스타그램 `@motimoti_page`
 - [x] 프로필 링크를 `https://motimoti.page/ig` 로 바꾸기(2026-11-28)
 - [ ] 모든 기기·브라우저에서 `https://motimoti.page/?me` 한 번씩(내 방문은 세지 않게)
 
-**게시물을 올릴 때**
+**자동 게시 준비(한 번, 14장)**
+- [ ] Meta 개발자 앱 만들기 → `motimoti_page` 토큰 받기 → GitHub Secrets 의 `IG_TOKEN` 에 넣기
+- [ ] Actions → Instagram → Run workflow(dry_run) 가 초록불인지
+
+**손으로 올릴 때(자동 게시 전, 또는 따로 올리고 싶을 때)**
 - [ ] 그림을 1 → 5 순서로 고르기, 미리보기에서 **세로 4:5**(아래 MOTIMOTI 까지 보이게)
 - [ ] caption.txt 를 그대로 붙이기 — 캡션이 끝(해시태그)까지 들어갔는지
 - [ ] More options → Accessibility → Alt text 에 alt.txt 의 줄을 장마다(건너뛰어도 된다)
-- [ ] 음악·AI 라벨·위치·태그는 건드리지 않기, Also share on 은 Off 그대로, Boost post 누르지 않기
+- [ ] 음악·AI 라벨·위치·태그는 건드리지 않기, Also share on(PC 는 Automatically share to Facebook)은 꺼진 그대로, Boost post 누르지 않기
+- [ ] 올린 뒤 게시물 주소를 Claude 에게
 
 **매달**
-- [ ] 25일 무렵 받은 묶음을 한 번에 예약(하노이 18:30 = 한국 20:30, 화·목·토)
+- [ ] 25일 무렵 다음 달 묶음을 보고 「좋아」(또는 고칠 곳)
 - [ ] 첫 주에 인사이트 화면 보내기(10장)
 - [ ] 댓글·DM 답하기(어려우면 붙여 주기)
 
 정해 둔 것(2026-11-24, Max):
 - **목소리 — 책의 목소리.** 엮은이 개인 이야기는 쓰지 않는다
 - **언어 — 한국어 + 영어 한 줄.** 베트남어는 원어민 검수 뒤
-- **넘기는 법 — 한 달치를 한 번에.** 예약 게시로
+- **넘기는 법 — 한 달치를 한 번에.** 처음엔 예약 게시로, 2027-01 부터 자동 게시로
 - **형식 — 캐러셀로 시작, 릴스는 나중에**
 
 ---
@@ -281,13 +287,44 @@ Claude 가 보는 것:
 4. 게시물 적기 — `promo/<연-월>/posts.js`(번호·명언 id·기둥·날짜·캡션). 저장소에 남는 기록이다
 5. 그리기와 묶기 — `node tools/make-promo.js <연-월>`. 게시물마다 5장(명언 카드 · 이 문장이 나온 자리 · 원문 · 그 책으로 · 앱 화면)과 caption.txt · alt.txt 를 `dist/promo/<연-월>/` 에 만들고 zip 하나로(저장소에 넣지 않는다). **카드의 명언·해설·원문·출처는 앱의 데이터 그대로** — 새로 쓰는 글은 캡션뿐이다. 그래서 캡션은 해설을 되풀이하지 않고 첫 줄과 한두 줄로 짧게
 6. 넘기기 — 파일과 함께 「며칠 몇 시에 무엇」 표
-7. 올린 뒤 — Max 가 알려 준 게시물 주소를 posts.js 의 `url` 에 적는다 → 다음 배포 때 /ig/ 에 실린다
+7. Max 가 「좋아」 하면 그 달 게시물에 `approved: true` 를 붙여 main 에 올린다 → 자동 게시(14장)
+8. 올린 뒤 — 자동 게시가 주소를 적는다. 손으로 올린 것은 Max 가 알려 준 주소를 posts.js 의 `url` 에 적는다 → 다음 배포 때 /ig/ 에 실린다
 
 ### 올린 기록
 | 달 | 명언 id |
 |---|---|
 | 2026-11 | 37(시험 한 건, 11-25 올림) |
 | 2026-12 | 87(12-31 올림). 115·177·51 은 만들었지만 올리지 못해 1월로 |
+
+---
+
+## 14. 자동 게시
+
+Max 가 게시물을 하나하나 올리지 않게 — 인스타그램의 **공식 API**(무료)로 GitHub 이 올린다. 화면을 대신 누르는 자동화가 아니라서 계정이 막힐 걱정이 없다. 노트북도, Claude 세션도 켜 둘 필요가 없다.
+
+**흐름**
+1. Claude 가 다음 달 게시물을 `promo/<연-월>/posts.js` 에 쓰고 그림을 보여 준다(13장)
+2. Max 가 「좋아」 하면 그 게시물들에 `approved: true` 를 붙여 main 에 올린다 — **승인 없는 게시물은 절대 올라가지 않는다**
+3. 배포(pages.yml)가 승인된, 아직 안 올린 게시물의 카드를 `motimoti.page/promo/<달>/<폴더>/` 에 그려 둔다(`make-promo.js --deploy`). API 는 공개된 주소의 그림만 가져간다
+4. 매일 한국 20:30, `.github/workflows/instagram.yml` 이 `tools/post-instagram.js` 를 돌린다 — 그날 날짜이고 승인됐고 url 이 없는 게시물을 캐러셀(그림 5장 · 대체 텍스트 · 캡션)로 올린다
+5. 올라간 주소를 posts.js 에 적어 커밋하고 사이트를 다시 배포한다 → `motimoti.page/ig` 에 실린다
+
+**안전장치** — 토큰의 계정이 `motimoti_page` 가 아니면 멈춘다 · 그림이 하나라도 없으면 아무것도 만들지 않는다 · 같은 캡션이 이미 올라가 있으면 다시 올리지 않고 주소만 적는다 · 실패하면 아무것도 올리지 않은 채 멈추고 GitHub 이 메일을 보낸다 · 토큰은 저장소에도 대화에도 남기지 않는다(GitHub Secrets 에만). 가짜 API 로 시험한다: `npm run test:instagram`
+
+**처음 한 번 (Max, 브라우저에서 30분쯤)**
+1. developers.facebook.com — 개인 Facebook 으로 개발자 등록, 앱 `motimoti` 만들기(공개되지 않는다, 비용 없음)
+2. 앱에 **Instagram** 제품 추가 → 「Instagram 로그인으로 API 설정」 → `motimoti_page` 연결(인스타그램 쪽에서 앱 초대를 수락해야 할 수 있다)
+3. 그 계정의 **액세스 토큰** 만들기 — 권한 `instagram_business_basic` · `instagram_business_content_publish`
+4. GitHub 저장소 → Settings → Secrets and variables → Actions → New repository secret → 이름 `IG_TOKEN`, 값은 토큰. **대화창에는 붙이지 않는다**
+5. Actions → Instagram → Run workflow → dry_run 켠 채로, 날짜는 승인된 게시물이 있는 날 → 초록불이면 준비 끝
+
+**토큰 바꾸기** — 이 토큰은 약 60일 쓴다. 만료되면 그날 게시가 「토큰이 만료됐다」는 메시지로 멈추고 GitHub 이 메일을 보낸다(아무것도 올라가지 않는다). 3번에서 새 토큰을 만들어 4번처럼 바꿔 넣는다. 넣은 날을 아래 표에 적어 두면 미리 바꿀 수 있다
+
+| 토큰을 넣은 날 | 바꿀 날(50일 뒤 무렵) |
+|---|---|
+| | |
+
+**손으로 돌리기** — Actions → Instagram → Run workflow: `dry_run` 을 끄고 날짜를 넣으면 그날 것을 바로 올린다(이미 올린 것은 건너뛴다)
 
 ---
 
@@ -299,6 +336,8 @@ Claude 가 보는 것:
 | 2026-11-27 | 5장은 소개 문구 없이 앱 화면과 「이어서 — 프로필 링크」 한 줄만. 「무료·가입 없이·광고 없이」 같은 파는 말은 쓰지 않는다(Max) |
 | 2026-11-27 | 5장 문구는 「이어서 — **프로필 링크**」(링크만 강조). 이미 올린 게시물에는 장을 더할 수 없어 파스퇴르는 4장 그대로, 다음 게시물부터 5장. /ig/ 는 제목과 목록만 — 설명 문구 없이(Max) |
 | 2026-11-28 | 프로필 링크는 `motimoti.page/ig` — 링크가 하나면 인스타그램이 주소를 그대로 보여 주어, 꼬리표 없이 짧게 |
+| 2026-12-31 | 자동 게시 — 공식 API 를 GitHub 이 매일 한국 20:30 에 돌린다. 승인(approved)한 게시물만. Max 는 매달 「좋아」와 두 달에 한 번 토큰 바꾸기만(14장) |
+
 
 ## 참고한 자료
 - 보내기·캐러셀·독창성: [Search Engine Journal](https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/) · [Social Media Today](https://www.socialmediatoday.com/news/instagram-chief-post-share-rates-key-driver-reach/716540/) · [TechCrunch](https://techcrunch.com/2022/04/20/instagram-ranking-system-recommend-original-content/) · [Buffer](https://buffer.com/resources//instagram-algorithms/)

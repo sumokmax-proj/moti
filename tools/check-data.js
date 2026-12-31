@@ -310,6 +310,8 @@ if (goal) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(p.when || "")) pp.push(`${tag}: when 이 날짜가 아님`);
     if (p.url && !/^https:\/\/www\.instagram\.com\/p\/[\w-]+\/$/.test(p.url)) pp.push(`${tag}: url 이 인스타그램 게시물 주소가 아님`);
     if (!String(p.caption || "").trim()) pp.push(`${tag}: 캡션 없음`);
+    if ("approved" in p && typeof p.approved !== "boolean") pp.push(`${tag}: approved 는 true/false`);
+    if (p.approved && !p.url && !(p.caption || "").includes("프로필 링크")) pp.push(`${tag}: 캡션 끝에 「프로필 링크」 안내가 없음`);
     if ((String(p.caption).match(/#[^\s#]+/g) || []).length > 5) pp.push(`${tag}: 해시태그 5개 초과`);
   }
   report.check("인스타그램 게시물 기록 — 명언 id · 날짜 · 주소 · 해시태그 5개까지", pp.length === 0,

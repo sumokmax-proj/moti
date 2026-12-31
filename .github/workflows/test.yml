@@ -1,6 +1,6 @@
 # 시험 — 모든 브랜치의 push 와 pull request 에서 npm test 와 익스텐션 시험을 돌린다.
 #
-#   npm test             데이터 점검(check) + 앱 시험(test:app, Playwright)
+#   npm test             데이터 점검(check) + 인스타그램 자동 게시 시험(가짜 API) + 앱 시험(test:app, Playwright)
 #   npm run test:extension  크롬 익스텐션을 실제 Chromium 에 올려 본다
 #
 # 출처 원문 대조(verify:sources)는 바깥 사이트에 기대 흔들리므로 여기서 돌리지 않는다 —
