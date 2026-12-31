@@ -770,4 +770,240 @@ const QUOTES_CONTEXT = {
     ko: "『군주론』의 마지막 장이다. 차갑게 권력을 분석하던 글이 여기서 뜨거운 호소로 바뀐다. 마키아벨리는 외세에 짓밟힌 이탈리아를 구할 때가 무르익었다며 메디치 가문에 나서라고 권한다. 그는 이 책을 쓰기 얼마 전 메디치에 맞선 음모에 얽혔다는 누명으로 고문을 받고 풀려났다. 책은 그가 죽은 뒤인 1532년에 인쇄되었다.",
     en: "This is the last chapter of *The Prince*, where the cool analysis of power turns into a burning appeal. The time is ripe, Machiavelli says, to rescue an Italy trampled by foreign powers, and he urges the Medici to take the lead. Not long before writing the book he had been falsely implicated in a plot against that same family, tortured, and released. It was printed in 1532, after his death.",
   },
+  228: {
+    ko: "빛을 두고 의견이 부딪쳤던 로버트 훅에게 보낸 편지의 한 줄이다. 거인의 어깨라는 비유는 뉴턴이 지어낸 것이 아니라 그보다 수백 년 앞서 쓰이던 말이다. 앞선 사람에게 기대어 섰다는 말을, 앞선 사람의 말을 빌려 한 셈이다. 「ye」와 「sholders」는 당시의 철자 그대로다. ye 는 the 와 같은 말이다.",
+    en: "A line from a letter to Robert Hooke, with whom Newton had clashed over the nature of light. The image of the giants' shoulders was not his own; it had been in use for centuries. So he borrowed the words of those before him to say that he stood on those before him. \"Ye\" and \"sholders\" are the spellings of his day; \"ye\" is simply \"the.\"",
+  },
+  229: {
+    ko: "「나 자신의 노래」는 쉰두 마디로 된 긴 시다. 이 대목에서 시인은 상대를 언덕 위로 데려가 대륙의 풍경과 큰길을 손으로 가리킨다. 거기까지가 그가 해 줄 수 있는 일이다. 바로 다음 줄은 다정하다. 「그 길은 멀지 않다. 손 닿는 곳에 있다. 어쩌면 너는 태어난 뒤로 줄곧 그 길 위에 있었는데 몰랐을 뿐이다.」",
+    en: "\"Song of Myself\" is a long poem in fifty-two sections. Here the poet leads his listener up a knoll and points to the landscapes of continents and the public road. That is as much as he can do for anyone. The next lines are kind: \"It is not far, it is within reach, / Perhaps you have been on it since you were born and did not know.\"",
+  },
+  230: {
+    ko: "「파트모스」를 여는 네 줄 가운데 뒤의 두 줄이다. 파트모스는 요한이 머물며 계시를 받았다고 전하는 에게해의 섬이다. 횔덜린은 위험이 지나간 뒤에 구원이 온다고 하지 않는다. 위험이 있는 바로 그 자리에서 함께 자란다고 한다. 그는 이 시를 쓰고 몇 해 뒤 정신의 병을 얻어, 삶의 나머지 절반을 튀빙겐의 탑에서 보냈다.",
+    en: "These are the last two of the four lines that open \"Patmos,\" named for the Aegean island where John is said to have received his Revelation. Hölderlin does not say rescue comes once danger has passed. It grows in the same place, at the same time. A few years after writing this he fell ill in mind, and he spent the remaining half of his life in a tower in Tübingen.",
+  },
+  231: {
+    ko: "서른여섯 무렵의 아우구스티누스가 고향 아프리카로 돌아와 쓴 책에 나온다. 바로 앞에서는 몸의 즐거움조차 어떤 「어울림」에서 온다고 하며, 그렇다면 가장 높은 어울림이 무엇인지 알아보라고 한다. 안으로 들어가는 것이 끝은 아니다. 문장은 「네 본성이 변하는 것임을 알게 되거든, 너 자신마저 넘어서라」로 이어진다.",
+    en: "From a book Augustine wrote at about thirty-six, back home in Africa. Just before this he says that even bodily pleasure comes from a kind of harmony, and asks the reader to recognize what the highest harmony is. Going inward is not the end of the road. The sentence continues: \"and if you find that your own nature is changeable, go beyond yourself as well.\"",
+  },
+  232: {
+    ko: "보브나르그는 군인이었다. 혹독한 행군으로 건강을 잃어 군을 떠났고, 파리에서 가난하게 지내며 글을 썼다. 이 책을 낸 이듬해에 서른한 살로 세상을 떠났다. 바로 다음 잠언은 거꾸로 절망을 말한다. 「절망은 우리의 비참함뿐 아니라 나약함까지 가득 채운다.」 참는 일을 견디기만 하는 일로 보지 않은 것이다.",
+    en: "Vauvenargues was a soldier. A brutal march ruined his health, he left the army, and he wrote in poverty in Paris; he died at thirty-one, the year after this book came out. The very next maxim turns to the opposite: \"Despair fills up not only our misery but our weakness.\" Patience, for him, was more than holding on. It was something one could learn to do well.",
+  },
+  233: {
+    ko: "『월든』의 마지막 장에서 소로는 묻는다. 「왜 우리는 그토록 필사적으로 성공을 서두르고, 그토록 필사적인 일에 매달려야 하는가?」 이 문장은 그 물음의 대답이다. 그리고 덧붙인다. 「들리는 음악에 맞추어 걷게 하라. 그 박자가 어떻든, 얼마나 멀리서 들리든.」 사과나무나 떡갈나무만큼 빨리 자랄 필요는 없다는 것이다.",
+    en: "In the last chapter of *Walden* Thoreau asks, \"Why should we be in such desperate haste to succeed, and in such desperate enterprises?\" This is his answer. He goes on: \"Let him step to the music which he hears, however measured or far away.\" It is not important, he says, that a person should mature as soon as an apple-tree or an oak.",
+  },
+  234: {
+    ko: "재치 있는 희곡으로 이름난 와일드가 쓴 정치 에세이다. 그는 재산을 모으는 일이 사람을 소모시킨다고 보았다. 바로 앞에서 그는 「아무도 물건을, 물건의 상징을 쌓느라 삶을 낭비하지 않을 것이다. 사람은 살 것이다」라고 쓴다. 그러고는 정작 사는 사람이 얼마나 드문지 돌아본다. 가진 것이 아니라 됨됨이를 보라는 글이다.",
+    en: "Wilde, famous for witty plays, wrote this in a political essay. He thought the piling up of property used people up. Just before this he imagines a day when \"nobody will waste his life in accumulating things, and the symbols for things. One will live.\" Then he looks around and sees how rare that is. What a man really has, he says, is what is in him.",
+  },
+  235: {
+    ko: "진나라가 다른 나라 출신 관리를 모두 내쫓으라는 명령을 내렸다. 초나라 사람 이사도 쫓겨날 처지였고, 그때 왕에게 올린 글이 이것이다. 이어지는 말은 「왕은 뭇 백성을 물리치지 않기에 그 덕을 밝힐 수 있다」이다. 왕은 명령을 거두었다. 그 왕이 훗날의 진시황이고, 이사는 그의 승상이 되었다.",
+    en: "The state of Qin had ordered every official born elsewhere to be driven out. Li Si, a man of Chu, was among them, and this is the petition he sent the king. It goes on: \"A king turns away none of the multitude, and so he can make his virtue shine.\" The order was withdrawn. The king became the First Emperor of China, and Li Si his chancellor.",
+  },
+  236: {
+    ko: "촉한을 세운 유비가 영안궁에서 병으로 눕게 되자 아들에게 남긴 글이다. 「사람이 쉰이면 요절했다 하지 않는데 나는 예순이 넘었으니 한스러울 것도 없다. 다만 너희 형제가 마음에 걸린다」고 적은 뒤 이렇게 당부했다. 바로 뒤에는 「네 아비는 덕이 얇으니 본받지 마라」는 말이 이어진다. 임금이기 전에 아버지의 편지다.",
+    en: "Liu Bei, founder of Shu Han, left this for his son as he lay dying at Yong'an Palace. A man who reaches fifty has not died young, he writes, and he is past sixty, so he has no regrets; only the thought of his sons troubles him. Right after this line comes another: \"Your father's virtue was thin. Do not take after him.\" It reads less like an edict than a father's letter.",
+  },
+  237: {
+    ko: "「박제가 되어 버린 천재를 아시오?」로 시작하는 소설의 마지막 말이다. 아내 방 옆 어두운 방에서 하루하루를 보내던 「나」는 거리로 나와 정오 사이렌을 듣는다. 문득 겨드랑이가 가렵다. 날개가 돋았던 자국이다. 그는 걸음을 멈추고 이렇게 외쳐 보고 싶어 한다. 이상은 이듬해 도쿄에서 스물여섯 나이로 세상을 떠났다.",
+    en: "The last words of a story that begins, \"Do you know the genius who became a stuffed specimen?\" The narrator, who has been passing his days in a dark room beside his wife's, is out on the street when the noon siren sounds. His armpits itch, where wings had once grown. He stops walking and wants to cry out these words. Yi Sang died in Tokyo the following year, at twenty-six.",
+  },
+  238: {
+    ko: "소설의 마지막 장, 폐허가 된 옛 저택 터에서 핍과 에스텔라가 여러 해 만에 다시 만난다. 차가운 사람으로 길러졌던 에스텔라가 하는 말이다. 바로 앞에서 그는 「고통이 다른 어떤 가르침보다 강했고, 당신의 마음이 어땠는지 알게 해 주었다」고 한다. 고통이 좋은 것이라는 말은 아니다. 그 뒤의 모습에 거는 바람이다.",
+    en: "In the final chapter, on the site of the ruined old house, Pip and Estella meet again after many years. Estella, who was raised to be cold, says this. Just before it she tells him that \"suffering has been stronger than all other teaching, and has taught me to understand what your heart used to be.\" She does not call the suffering good. She only hopes for the shape that came after.",
+  },
+  239: {
+    ko: "맥더프는 막 끔찍한 소식을 들었다. 맥베스가 그의 성을 덮쳐 아내와 아이들을 죽였다는 것이다. 그는 모자를 눈썹까지 눌러쓰고 입을 다문다. 그때 맬컴이 하는 말이다. 맥더프는 그제야 묻기 시작한다. 「내 아이들도?」 조금 뒤 「사내답게 견디라」는 말에는 이렇게 답한다. 「그러겠소. 하지만 사내답게 느끼기도 해야겠소.」",
+    en: "Macduff has just been told that Macbeth fell on his castle and killed his wife and children. He pulls his hat down over his brows and says nothing. Malcolm speaks these words to him, and only then does Macduff begin to ask: \"My children too?\" A moment later, told to dispute it like a man, he answers that he will, but that he must also feel it as a man.",
+  },
+  240: {
+    ko: "연인에게 바친 말로 알려졌지만, 친구를 잃고 쓴 시다. 테니슨은 스물네 살에 가장 가까운 벗 아서 핼럼을 갑작스러운 병으로 잃었다. 그 뒤 열일곱 해에 걸쳐 짧은 시를 하나씩 써 모은 것이 『인 메모리엄』이다. 바로 앞줄에는 「가장 슬플 때 나는 그것을 느낀다」고 적혀 있다. 슬픔이 끝난 뒤에 한 말이 아니다.",
+    en: "It is usually quoted about lovers, but the poem mourns a friend. Tennyson was twenty-four when his closest friend, Arthur Hallam, died suddenly. Over the next seventeen years he wrote the short poems that became *In Memoriam*. The line just before this reads, \"I feel it, when I sorrow most.\" He is not speaking from the far side of grief.",
+  },
+  241: {
+    ko: "여기서 적수는 사람이 아니라 어려움이다. 버크는 바로 앞에서 「어려움은 엄한 스승」이라고 쓴다. 우리를 우리보다 잘 아는 이가 붙여 준 스승이라는 것이다. 그가 나무란 것은 어려운 문제를 피해 쉬운 지름길로 나라를 뜯어고치려는 태도였다. 어려움과 씨름해야 대상을 속속들이 알게 되고, 얄팍해지지 않는다고 그는 말한다.",
+    en: "The antagonist here is not a person but difficulty itself. \"Difficulty is a severe instructor,\" Burke writes just before, set over us by one who knows us better than we know ourselves. He was criticizing those who dodged hard problems and tried to remake a nation by short cuts. Wrestling with difficulty, he says, makes us know our object thoroughly and \"will not suffer us to be superficial.\"",
+  },
+  242: {
+    ko: "오나라 장수 여몽은 싸움은 잘했지만 책과는 멀었다. 손권이 공부를 권하자 그는 늦게 시작해 지치지 않고 읽었다. 뒷날 노숙이 이야기를 나누다 놀라 등을 두드렸다. 「무예만 있는 줄 알았더니, 이제는 오나라의 그 아몽이 아니구려.」 여몽이 웃어넘기지 않고 돌려준 대답이 이것이다. 「괄목상대」가 여기서 나왔다.",
+    en: "Lü Meng, a general of Wu, fought well but had little to do with books until his lord Sun Quan urged him to study. He started late and read without tiring. Later Lu Su, talking with him, clapped him on the back in surprise: he had taken him for a mere soldier, but this was no longer the Meng of old. This is Lü Meng's reply, and the source of a proverb still used across East Asia.",
+  },
+  243: {
+    ko: "늘그막에 종남산 기슭에 집을 둔 왕유가 산을 거니는 이야기다. 「흥이 나면 늘 혼자 나서고, 좋은 일은 그저 혼자 안다」고 한 뒤 이 두 줄이 온다. 물길이 끊기면 길이 끊긴 셈인데, 그는 돌아서지도 애태우지도 않고 앉는다. 그러자 구름이 보인다. 시는 우연히 숲의 노인을 만나 웃고 이야기하느라 돌아갈 때를 잊는 데서 끝난다.",
+    en: "In later life Wang Wei kept a house at the edge of the Zhongnan Mountains. \"When the mood comes I always go alone; its delights I keep to myself,\" he writes, and then these two lines. Where the stream gives out, the path gives out too. He neither turns back nor frets; he sits, and sees the clouds. The poem ends with him meeting an old man in the woods and talking until he forgets to go home.",
+  },
+  244: {
+    ko: "앞의 두 줄은 스산하다. 천 리에 누런 구름이 끼어 해가 어둑하고, 북풍에 기러기가 날고 눈이 어지럽게 내린다. 그 길을 떠나는 벗에게 건넨 말이다. 고적 자신의 형편도 좋지 않았다. 둘째 수에는 「오늘 만났는데 술 살 돈이 없다」고 적혀 있다. 가진 것 없는 사람이 줄 수 있는 가장 큰 것을 준 셈이다.",
+    en: "The two lines before this are bleak: yellow clouds for a thousand miles, a dim sun, wild geese in the north wind, snow coming down thick. These words go to a friend setting out into it. Gao Shi was hardly better off himself; the second poem says, \"We meet today, and I have no money for wine.\" With nothing in his purse, he gave the best thing he had.",
+  },
+  245: {
+    ko: "루이 나폴레옹의 쿠데타에 맞서다 나라를 떠난 위고가 망명지에서 펴낸 시집에 있다. 시는 곧바로 그들이 누구인지 말한다. 「굳은 뜻이 영혼과 이마를 가득 채운 이들, 드높은 운명의 험한 봉우리를 오르는 이들.」 밤낮으로 눈앞에 「거룩한 일이나 커다란 사랑」을 두고 걷는 사람들이다. 싸움은 주먹이 아니라 품은 뜻에 있다.",
+    en: "From a book of poems Hugo published in exile, having left France after resisting Louis-Napoléon's coup. The poem goes straight on to say who they are: \"those whose soul and brow are filled with a firm purpose, those who climb the rough peak of a high destiny,\" who keep before their eyes, night and day, \"some holy labor or some great love.\" The struggle he means is a matter of purpose, not of fists.",
+  },
+  246: {
+    ko: "노래와 영화에서 수없이 되풀이된 말이지만, 니체는 앞에 조건을 하나 달아 두었다. 「삶의 사관학교에서.」 저절로 그렇게 된다는 약속이 아니라, 삶을 훈련으로 삼는 사람의 다짐에 가깝다. 오랜 두통과 병을 안고 살던 그가 이 책을 쓴 것은 1888년이고, 책이 나온 1889년 초에 그는 쓰러져 다시는 책을 쓰지 못했다.",
+    en: "It has been repeated in countless songs and films, but Nietzsche put a heading in front of it: \"From life's school of war.\" It is less a promise that this happens by itself than the resolve of someone who treats life as training. He lived for years with headaches and illness. He wrote the book in 1888; early in 1889, the year it appeared, he collapsed and never wrote another book.",
+  },
+  247: {
+    ko: "스무 해 만에 고향에 돌아온 오디세우스가 거지 차림으로 제 집 문간에 누워 있다. 집을 차지한 무리를 보며 심장이 개처럼 으르렁거리자, 그는 가슴을 치며 제 마음을 타이른다. 「더한 일」이란 외눈박이 거인이 동료들을 잡아먹던 날이다. 그때도 꾀가 동굴에서 꺼내 줄 때까지 견뎠다. 지금 견디는 힘을 지난날에서 빌려 온다.",
+    en: "Home after twenty years, Odysseus lies in the porch of his own house dressed as a beggar. Watching those who have taken it over, his heart growls like a dog, and he strikes his chest and talks it down. The \"worse thing\" is the day the Cyclops devoured his companions, when he held out until his wits got him out of the cave. He borrows strength for now from what he has already survived.",
+  },
+  248: {
+    ko: "『상식』은 아메리카 식민지가 영국에서 독립해야 한다고 주장한 얇은 책이다. 페인은 대서양을 건너온 지 두 해도 안 된 사람이었다. 뒤에 붙인 글에서 그는 새 나라의 틀을 스스로 짤 기회가 눈앞에 있다고 쓴다. 다음 문장은 이렇다. 「지금과 같은 상황은 노아의 시대 이래 한 번도 없었다. 새 세계의 생일이 가까이 와 있다.」",
+    en: "*Common Sense* is the slim pamphlet that argued the American colonies should break from Britain. Its author had crossed the Atlantic less than two years before. In the appendix he writes that the chance to frame a new nation is at hand, and goes on: \"A situation, similar to the present, hath not happened since the days of Noah until now. The birthday of a new world is at hand.\"",
+  },
+  249: {
+    ko: "블레이크는 지옥을 거닐며 격언을 모아 왔다고 너스레를 떤다. 착하고 얌전한 말만 모은 격언집을 뒤집어 본 것이다. 같은 목록에 「지금 증명된 것은 한때 상상 속에만 있었다」도 있다. 그는 글과 그림을 구리판에 직접 새기고 찍고 색칠해 책을 만들었다. 남의 날개를 빌리지 않은 사람의 격언이라 할 만하다.",
+    en: "Blake pretends to have strolled through Hell collecting its proverbs, turning the well-behaved book of sayings upside down. The same list has \"What is now proved was once only imagined.\" He made his books himself, etching words and pictures together on copper plates, printing them and coloring them by hand. It is a proverb from a man who borrowed no one else's wings.",
+  },
+  250: {
+    ko: "제임스는 젊은이들 앞에서 「삶은 살 만한 가치가 있는가?」라는 제목으로 강연했다. 그 글의 끝에서 「이것이 여러분에게 드리는 내 마지막 말」이라며 이 문장을 건넨다. 심리학자이자 철학자인 그도 젊은 날 깊은 우울을 겪었다. 옳다는 증명은 나중에야 올지 모르지만, 어떤 사실은 먼저 믿어야 생긴다는 것이 그의 생각이었다.",
+    en: "James spoke to young people under the title \"Is Life Worth Living?\" and near the end he says, \"These, then, are my last words to you.\" A psychologist and philosopher, he had been through a deep depression himself as a young man. The proof that you are right may not come until much later, he admits. But some facts, he thought, only come about because someone believed in them first.",
+  },
+  251: {
+    ko: "런던에 물난리가 났다는 소식에서 시작하는 수필이다. 체스터턴은 기차를 기다리는 일도, 바람에 날아간 모자를 쫓는 일도 놀이가 될 수 있다고 한다. 어른은 역에서 기다리며 투덜대지만, 아이에게 역은 신기한 것이 가득한 곳이다. 불편은 상황의 한 면일 뿐, 그것도 가장 상상력 없는 면이라는 것이 그의 결론이다.",
+    en: "The essay starts from news of floods in London. Chesterton argues that waiting for a train, or chasing a hat in the wind, can be a kind of sport. Grown-ups grumble in railway stations; to a child, a station is full of wonders. Inconvenience, he concludes, is only one aspect of a situation, and \"the most unimaginative and accidental aspect of a really romantic situation.\"",
+  },
+  252: {
+    ko: "희곡 『인간과 초인』에는 별난 부록이 붙어 있다. 주인공 존 태너가 썼다는 「혁명가를 위한 안내서」이고, 이 문장은 그 끝의 격언 모음에서 「이성」이라는 제목 아래 있다. 「합리적」은 여기서 칭찬이 아니다. 세상이 정해 둔 대로 자신을 깎아 맞추는 사람이라는 뜻이다. 진지함과 장난을 섞어 상식을 뒤집는 것이 쇼의 솜씨다.",
+    en: "The play *Man and Superman* comes with an odd appendix, a \"Revolutionist's Handbook\" supposedly written by its hero, John Tanner. This is from the maxims at its end, under the heading \"Reason.\" \"Reasonable\" is no compliment here: it means trimming yourself to fit the world as it is. Standing common sense on its head, half in earnest and half in play, was Shaw's specialty.",
+  },
+  253: {
+    ko: "집 앞을 막은 두 산을 옮기겠다고 나선 아흔 살 노인, 「어리석은 노인(우공)」의 이야기다. 삽으로 판 흙을 발해까지 나르는데 한 번 다녀오면 계절이 바뀐다. 「지혜로운 늙은이」가 비웃자 우공이 이렇게 대답했다. 지혜로운 늙은이는 할 말이 없었다. 이야기에서는 하늘이 그 정성에 감동해 산을 옮겨 준다. 고사성어 「우공이산」이다.",
+    en: "The Foolish Old Man, nearly ninety, sets out to move two mountains that block his door, carrying the earth to the sea; the seasons change before one trip is done. When the Wise Old Man laughs at him, this is his answer, and the Wise Old Man has nothing to say. In the tale Heaven is moved by his devotion and carries the mountains off. It is still a proverb in East Asia.",
+  },
+  254: {
+    ko: "당나라의 선승 임제가 제자들에게 한 말이다. 바로 앞에서 그는 불법은 애써 꾸밀 것이 없다며 「볼일 보고, 옷 입고, 밥 먹고, 피곤하면 눕는 것」이라고 한다. 그 평범한 자리에서 주인으로 있으라는 것이다. 이어 그러면 어떤 처지가 와도 너를 끌고 다니지 못한다고 한다. 특별한 곳을 찾아 나서라는 말이 아니다.",
+    en: "Linji, a Chan (Zen) master of Tang China, says this to his students. Just before it he tells them there is nothing to strain for: \"relieve yourself, put on your clothes, eat your food, lie down when you're tired.\" In those ordinary places, be the one in charge. Then, he goes on, whatever circumstances come cannot drag you about. He is not sending anyone off to look for a special place.",
+  },
+  255: {
+    ko: "화자가 음악을 들으며 하는 생각이다. 화성이나 금성에 간다 해도 지금과 같은 감각을 지닌 채라면 모든 것이 지구처럼 보일 것이다. 문장은 「다른 한 사람, 다른 백 사람의 눈으로 우주를 보는 것」으로 이어진다. 화가와 음악가가 그 눈을 빌려준다고 그는 말한다. 흔히 「발견의 여행」으로 바꾸어 떠돌지만 원문은 이렇다.",
+    en: "The narrator thinks this while listening to music. Even on Mars or Venus, he reflects, with the same senses we would see everything as we see things on Earth. The sentence goes on: \"to see the universe with the eyes of another, of a hundred others.\" Painters and composers lend us those eyes, he says. It often circulates reworded as \"the voyage of discovery\"; this is what Proust wrote.",
+  },
+  256: {
+    ko: "괴테가 여든을 앞두고 완성한 소설 끝에는 짧은 생각을 모은 대목이 붙어 있다. 이 문장은 거기 있다. 앞뒤로 「남을 칭찬하는 사람은 자신을 그와 나란히 놓는다」, 「애국적인 예술도 애국적인 학문도 없다」 같은 말이 줄지어 있다. 젊어서는 시로, 나이 들어서는 광학과 식물 연구로 스스로 해 본 사람의 말이다.",
+    en: "The novel Goethe finished as he neared eighty ends with a gathering of short reflections, and this is one of them. Around it stand others, such as \"There is no patriotic art and no patriotic science.\" It comes from a man who had tried things for himself, first in poetry, and then in years of work on optics and plants.",
+  },
+  257: {
+    ko: "두 오빠가 서로 싸우다 함께 죽었다. 왕 크레온은 하나는 장사 지내고, 나라를 친 다른 하나는 버려두라고 명한다. 안티고네는 명을 어기고 흙을 덮어 주었다. 「적은 죽어서도 친구가 아니다」라는 크레온에게 그가 돌려준 말이 이 한 줄이다. 크레온은 「그렇다면 저 아래로 가서 그들을 사랑하라」고 한다. 그 뒤의 일은 직접 펼쳐 보자.",
+    en: "Two brothers have killed each other in battle. King Creon grants one a burial and orders the other, who attacked the city, left where he lies. Antigone defies him and covers the body with earth. \"An enemy is never a friend, not even in death,\" says Creon, and this one line is her answer. \"Then go below,\" he replies, \"and love them there.\" The rest is worth opening the play for.",
+  },
+  258: {
+    ko: "앤은 귀한 손님인 목사 부인에게 케이크를 구워 냈는데, 바닐라 대신 바르는 진통제를 넣고 말았다. 울다가 겨우 달래진 그날 밤, 마릴라에게 하는 말이다. 마릴라는 「너라면 내일도 실컷 저지를 게다」 하고 받아친다. 앤도 지지 않는다. 「그래도 하나는 기특하지 않아요? 저는 같은 실수를 두 번은 안 해요.」",
+    en: "Anne has baked a cake for the minister's wife and flavored it with liniment instead of vanilla. After tears and much comforting, she says this to Marilla that night. \"I'll warrant you'll make plenty in it,\" says Marilla. Anne is not beaten: \"But have you ever noticed one encouraging thing about me, Marilla? I never make the same mistake twice.\"",
+  },
+  259: {
+    ko: "그리펀이 앨리스에게 네 모험 이야기를 해 보라고 한다. 앨리스는 「오늘 아침부터의 모험이라면 말할 수 있어요」 하고 조심스레 이렇게 덧붙인다. 그날 하루 동안 키가 몇 번이나 커졌다 작아졌으니 우스개이면서 사실이기도 하다. 가짜 거북은 무슨 뜻인지 설명해 보라지만, 그리펀은 모험이 먼저라고 재촉한다.",
+    en: "The Gryphon asks Alice to tell some of her adventures. She can tell them \"beginning from this morning,\" she says a little timidly, and adds this. After a day of growing and shrinking over and over, it is a joke that also happens to be true. The Mock Turtle wants it explained. \"No, no! The adventures first,\" says the Gryphon. \"Explanations take such a dreadful time.\"",
+  },
+  260: {
+    ko: "카이사르의 군대가 다가오는 아프리카의 우티카, 카토의 아들 포르키우스가 병사들의 처진 기운을 북돋우러 가며 하는 말이다. 결과는 뜻대로 할 수 없어도 자격은 스스로 갖출 수 있다는 뜻이다. 정작 이 말을 들은 셈프로니우스는 혼자 남자마자 「제 아비 흉내나 내는 애송이」라고 욕한다. 그는 배신을 꾀하고 있었다.",
+    en: "At Utica in Africa, with Caesar's army closing in, Cato's son Portius says this as he goes to rouse the drooping soldiers. The outcome is out of our hands; deserving it is not. The man he says it to, Sempronius, waits until he is alone and then curses the \"stripling\" for aping his father. He is plotting to betray them.",
+  },
+  261: {
+    ko: "왕과 의회가 맞서던 때, 왕의 편에 선 젊은 시인이 감옥에 갇혀 쓴 노래다. 이어지는 줄은 「죄 없고 고요한 마음은 그곳을 은둔자의 거처로 삼는다」이다. 시는 「내 사랑에 자유가 있고 내 영혼이 자유롭다면」 하늘 높이 나는 천사들만이 그런 자유를 누린다고 맺는다. 갇힌 사람이 쓴 자유의 노래로 오래 불려 왔다.",
+    en: "As king and Parliament faced off, a young poet on the king's side was put in prison, and wrote this song there. The next lines say that \"minds innocent and quiet take / That for an hermitage.\" If he has freedom in his love, and in his soul is free, the poem ends, then only the angels soaring above enjoy such liberty.",
+  },
+  262: {
+    ko: "시는 「싸움이 헛되다고, 수고도 상처도 부질없다고 말하지 마라」로 시작한다. 이 줄 다음에는 싸움터가 나온다. 저 연기에 가려서 그렇지, 동료들이 지금 달아나는 적을 쫓고 있을지도 모른다. 해안에서 지친 물결은 한 치도 나아가지 못하는 듯하지만, 멀리 뒤쪽에서는 바다가 소리 없이 밀려들고 있다. 눈앞의 광경만 믿지 말라는 시다.",
+    en: "The poem opens, \"Say not, the struggle nought availeth, / The labour and the wounds are vain.\" After this line comes a battlefield: behind that smoke, your comrades may even now be chasing the enemy. Tired waves seem to gain no inch on the shore, yet far back, through creeks and inlets, the sea is coming in without a sound. It is a poem against trusting only what is in front of you.",
+  },
+  263: {
+    ko: "선승 운문이 제자들에게 물었다. 「보름 이전의 일은 묻지 않겠다. 보름 이후에 대해 한마디 해 보아라.」 아무도 답하지 못하자 스스로 답한 말이 이것이다. 운문은 젊은 날 스승의 집 문을 두드리다 닫히는 문에 다리를 찧었고, 아파서 소리치다 깨달았다고 전한다. 좋은 일만 있는 날이라는 뜻은 아닐 것이다.",
+    en: "The Chan (Zen) master Yunmen said to his students, \"I do not ask about the days before the fifteenth. Say something about the days after.\" No one spoke, so he answered himself with these words. As a young man, the story goes, he knocked at a master's door, had his leg caught as it slammed shut, and awoke as he cried out in pain. He can hardly have meant a day when only good things happen.",
+  },
+  264: {
+    ko: "시인은 한낮의 바닷가 묘지에 앉아 고요한 바다를 내려다보며 죽음과 영원을 오래 생각한다. 그러다 마지막 연에서 바람이 불어온다. 바람이 책장을 넘기고 파도가 바위에서 부서진다. 생각에 잠겨 있던 몸이 깨어나 외치는 말이 이것이다. 묘지는 그가 태어난 남프랑스 항구 도시 세트에 있고, 그도 지금 그곳에 묻혀 있다.",
+    en: "The poet sits at noon in a graveyard above a still sea, thinking long about death and eternity. In the last stanza the wind comes up. It turns the pages of his book, and waves burst from the rocks. This is the cry of a body waking out of its thoughts. The graveyard is in Sète, the southern French port where Valéry was born, and he is buried there now.",
+  },
+  265: {
+    ko: "시를 써야 할지 묻는 젊은이에게 릴케가 보낸 편지다. 그는 마음속에 풀리지 않은 것들을 「잠긴 방처럼, 아주 낯선 말로 쓰인 책처럼」 사랑해 보라고 한다. 지금 답을 찾지 말라고도 한다. 아직 살아 낼 수 없는 답은 주어지지도 않기 때문이다. 「그러다 보면 어느 먼 날, 자기도 모르게 답 속으로 걸어 들어가 살게 될지 모릅니다.」",
+    en: "From a letter to a young man who had written to Rilke about his poems. Love what is unsolved in your heart, Rilke tells him, \"like locked rooms, and like books written in a very foreign tongue.\" Do not search for the answers yet; they cannot be given to you, because you could not live them. Then: \"Perhaps you will gradually, without noticing it, live your way some distant day into the answer.\"",
+  },
+  266: {
+    ko: "지옥의 가장 깊은 바닥까지 내려간 단테와 베르길리우스가 숨은 길을 따라 쉬지 않고 위로 오른다. 둥근 구멍으로 하늘이 조금 보이고, 마침내 밖이다. 지옥편은 이 한 줄로 끝난다. 이어지는 연옥편과 천국편도 모두 「별」이라는 낱말로 끝난다. 가장 어두운 곳을 지나온 사람에게 별이 다시 보이는 장면이다.",
+    en: "Dante and Virgil have gone down to the very bottom of Hell. They climb a hidden path without stopping to rest, see a little of the sky through a round opening, and then they are out. The *Inferno* ends on this line. The *Purgatorio* and the *Paradiso* end on the same word: stars.",
+  },
+  267: {
+    ko: "하피즈는 14세기 페르시아 시라즈의 시인이다. 이 시는 줄마다 끝이 「슬퍼하지 마라(감 마호르)」로 맺힌다. 첫 줄은 「잃어버린 요셉은 가나안으로 돌아오리니 슬퍼하지 마라」이고, 다음은 「슬픔의 오두막도 언젠가 꽃밭이 되리니 슬퍼하지 마라」이다. 같은 말을 되풀이해 달래는 노래처럼 들린다.",
+    en: "Hafez was a poet of Shiraz in fourteenth-century Persia. In this poem every couplet ends with the same words, *gham makhor*: do not grieve. It begins, \"Lost Joseph will come back to Canaan, do not grieve; the hut of sorrows will one day be a rose garden, do not grieve.\" The words come round again and again, like someone soothing a friend.",
+  },
+  268: {
+    ko: "트롤럽은 우체국에서 일하며 소설을 마흔 편 넘게 썼다. 그는 글쓰기 일지에 날마다 쓴 쪽수를 적어 두고 스스로를 감시했다. 천재는 그런 방법을 우습게 안다는 말을 듣고는, 자기가 천재였더라도 이 굴레를 썼을 것이라고 대꾸한다. 바로 다음은 이렇다. 「언제나 토끼를 따라잡는 것은 거북이다. 토끼에게는 가망이 없다.」",
+    en: "Trollope wrote more than forty novels while working for the Post Office. He kept a diary of the pages written each day, to keep watch on himself. Told that a man of genius would scorn such devices, he answers that even had he been one he might well have submitted to them. Next comes this: \"It is the tortoise which always catches the hare. The hare has no chance.\"",
+  },
+  269: {
+    ko: "무인도에 홀로 남은 크루소가 시간이 흐른 뒤 자기 처지를 돌아보며 하는 말이다. 바로 앞에서 그는 「어두운 쪽보다 밝은 쪽을 보고, 모자란 것보다 누리는 것을 헤아리는 법」을 배웠다고 적는다. 그 버릇이 말로 다 할 수 없는 은밀한 위로를 주었다고 한다. 배도 이웃도 없는 사람의 말이라 가볍지 않다.",
+    en: "Crusoe, alone on his island, says this as he looks back on his condition after years there. Just before it he writes that he had learned \"to look more upon the bright side of my condition, and less upon the dark side, and to consider what I enjoyed rather than what I wanted.\" It gave him secret comforts he could not express. It carries some weight, coming from a man with no ship and no neighbors.",
+  },
+  270: {
+    ko: "뜻밖에도 예절을 다룬 글에 나온다. 베이컨은 지나치게 격식을 차리고 때와 기회를 재느라 일을 그르치는 사람을 나무란다. 바로 앞에 성서의 말을 끌어온다. 「바람을 살피는 이는 씨를 뿌리지 못하고, 구름을 쳐다보는 이는 거두지 못한다.」 알맞은 때를 기다리다 보면 아무것도 시작하지 못한다는 것이다.",
+    en: "It turns up, unexpectedly, in an essay on manners. Bacon is scolding people who lose business by being too ceremonious, too careful \"in observing times and opportunities.\" Just before this he quotes Solomon: \"He that considereth the wind, shall not sow, and he that looketh to the clouds, shall not reap.\" Wait for the perfect moment and nothing gets started.",
+  },
+  271: {
+    ko: "소설 『얼간이 윌슨』은 장마다 주인공 윌슨이 지었다는 달력의 격언으로 문을 연다. 이것은 6장의 것이다. 장의사는 사람이 죽어야 돈을 버는 직업이니, 그마저 섭섭해할 정도라면 꽤 잘 산 셈이다. 같은 자리에 나란히 놓인 격언도 재미있다. 「습관은 창밖으로 내던지는 것이 아니라, 한 계단씩 살살 달래 내려보내는 것이다.」",
+    en: "Each chapter of *Pudd'nhead Wilson* opens with maxims from a calendar its hero is supposed to have written; this one heads chapter 6. An undertaker makes his living when people die, so to be missed even by him is to have lived rather well. Beside it stands another: \"Habit is habit, and not to be flung out of the window by any man, but coaxed down-stairs a step at a time.\"",
+  },
+  272: {
+    ko: "일본에서 공부하던 스물네 살 윤동주가 밤비 내리는 하숙방에서 쓴 시다. 「육첩방은 남의 나라」, 다다미 여섯 장짜리 방도 제 나라가 아니다. 시가 쉽게 써지는 것이 부끄럽다던 그는 끝에 가서 등불을 켠다. 어둠을 다 몰아내지는 못하고 「조금」이다. 마지막 연에서 그는 스스로에게 손을 내밀어 「최초의 악수」를 한다.",
+    en: "Yun Dong-ju was twenty-four and studying in Japan when he wrote this in a rented room, with rain falling in the night. \"This six-mat room is another's country.\" Ashamed that poems come to him so easily, he at last lights a lamp. It does not drive off the dark, only \"a little\" of it. In the final stanza he holds out a hand to himself for \"the first handshake.\"",
+  },
+  273: {
+    ko: "구마모토에서 도쿄의 대학으로 가는 산시로가 기차에서 수염 난 남자를 만난다. 남자가 말한다. 「구마모토보다 도쿄가 넓고, 도쿄보다 일본이 넓고, 일본보다…」 잠깐 끊었다가 이 말을 한다. 그러고는 「얽매이면 안 돼」라고 덧붙인다. 산시로는 그제야 정말로 구마모토를 떠난 기분이 들었다.",
+    en: "Sanshirō is on the train from Kumamoto to university in Tokyo when he meets a man with a mustache. \"Tokyo is bigger than Kumamoto,\" the man says. \"Japan is bigger than Tokyo. And bigger than Japan…\" He pauses, and then says this, adding, \"Don't let yourself be tied down.\" Only then does Sanshirō feel that he has truly left Kumamoto.",
+  },
+  274: {
+    ko: "1917년 폐결핵 진단을 받은 카프카는 누이 오틀라가 농사를 짓던 보헤미아의 시골 마을 취라우로 갔다. 거기서 여덟 달을 지내며 짧은 생각들을 적고, 뒤에 번호를 매겨 종이에 옮겼다. 이것은 그 다섯째다. 돌아갈 수 없는 지점은 보통 피하라고들 하는 곳인데, 카프카는 거기까지 가야 한다고 적었다.",
+    en: "Diagnosed with tuberculosis in 1917, Kafka went to stay in Zürau, a Bohemian village where his sister Ottla was running a farm. He spent eight months there, writing down short thoughts that he later numbered and copied onto slips of paper. This is the fifth. A point of no return is usually a place to avoid. Kafka writes that it is the place to get to.",
+  },
+  275: {
+    ko: "튀니지가 프랑스의 보호령이던 1933년, 스물네 살의 앗샵비가 쓴 시다. 산골짜기와 나무 아래로 부는 바람이 시인에게 이렇게 말한다. 「나는 어떤 목표를 바라면 소망에 올라타고 조심은 잊는다.」 시의 첫 줄 「민중이 어느 날 삶을 원하면 운명은 응답할 수밖에 없다」는 더 널리 알려졌다. 시인은 이듬해 세상을 떠났다.",
+    en: "Al-Shabbi was twenty-four when he wrote this poem in 1933, with Tunisia under French rule. It is the wind that speaks here, blowing between the ravines and under the trees: \"When I long for a goal, I ride upon my wish and forget caution.\" The poem's opening is better known still: \"If one day the people will to live, then fate must answer.\" He died the following year.",
+  },
+  276: {
+    ko: "벤 아자이는 2세기의 유대 현자로, 공부에 유난히 부지런했다고 전한다. 이 문장은 앞말의 이유로 나온다. 「어떤 사람도 업신여기지 말고, 어떤 것도 하찮게 여기지 마라.」 누구에게나 때가 있고 무엇에나 자리가 있기 때문이다. 남을 함부로 보지 말라는 말이면서, 아직 때를 만나지 못한 사람에게는 위로가 되는 말이다.",
+    en: "Ben Azzai was a Jewish sage of the second century, remembered as an unusually diligent student. The line gives the reason for what comes just before it: \"Despise not any man, and carp not at any thing.\" Everyone has an hour, and everything has a place. It is a warning against looking down on others, and a comfort to anyone whose hour has not yet come.",
+  },
+  277: {
+    ko: "따돌림과 추위를 견딘 새끼 새가 백조들 앞에서 고개를 숙인다. 차라리 저 새들에게 죽으려던 참이다. 그런데 물에 비친 제 모습은 백조였다. 그때 이야기꾼이 끼어들어 하는 말이다. 이어서 「그는 겪은 모든 고생이 오히려 기뻤다. 이제야 제 행복을 알아볼 수 있었기 때문이다」라고 쓴다. 안데르센은 가난한 구두 수선공의 아들이었다.",
+    en: "After being mocked and frozen through a winter, the young bird bows his head before the swans, expecting them to kill him, and sees his reflection: he is a swan himself. Here the storyteller breaks in with this line. He goes on to say that the bird was glad now of all the hardship he had been through, for it let him know his happiness. Andersen was the son of a poor shoemaker.",
+  },
+  278: {
+    ko: "책의 첫머리에서 울프는 대학 잔디밭을 걷다가 관리인에게 쫓겨나고, 도서관에서는 여자라서 혼자 들어갈 수 없다는 말을 듣는다. 4장에서 그 일을 다시 불러내 이렇게 받아친다. 바로 앞은 이렇다. 「문학은 누구에게나 열려 있다. 당신이 관리인이라 해도, 나를 잔디밭에서 쫓아내게 두지 않겠다.」",
+    en: "At the start of the book Woolf is waved off a college lawn by a beadle and turned away from a library because she is a woman on her own. In chapter 4 she calls that day back and gives her reply. Just before this she writes, \"Literature is open to everybody. I refuse to allow you, Beadle though you are, to turn me off the grass.\"",
+  },
+  279: {
+    ko: "『로마제국 쇠망사』를 쓴 역사가의 회고다. 옥스퍼드에서 배운 것이 없다고 여긴 그는 열여섯에 스위스 로잔으로 보내졌고, 거기서 비로소 스스로 공부하는 법을 익혔다. 그는 정신이 제 모양과 크기로 자라난 그 시기를 잊을 수 없다고 쓴다. 제자가 앞서가자 물러설 줄 알았던 스승 이야기도 바로 뒤에 나온다.",
+    en: "A memory from the historian of *The Decline and Fall of the Roman Empire*. He felt he had learned nothing at Oxford; at sixteen he was sent to Lausanne in Switzerland, and there he learned to study on his own. A man cannot forget, he writes, the time when \"his mind has expanded to its proper form and dimensions.\" Right after comes his tutor, who had the good sense to step back once the pupil had passed him.",
+  },
+  280: {
+    ko: "근대 해부학을 연 베살리우스가 1564년 그리스의 섬 잔테에서 죽음을 앞두고 하는 독백 형식의 시다. 그는 자신이 하다 만 일을 뒷사람들이 이어 가리라 생각한다. 「나는 심지를 다 태웠다. 이제 남은 것은 남이 밝힌 불꽃에 비출 면을 내미는 일이다.」 앞서 빛을 낸 사람이 거울이 되는 일도 기꺼이 받아들인다.",
+    en: "The poem is a monologue by Vesalius, the founder of modern anatomy, dying on the Greek island of Zante in 1564. He thinks of those who will carry on what he left undone. \"I let my wick burn out,\" he says; what remains is \"to spread an answering surface to the flame / That others kindle.\" A man who once gave light is content now to be the mirror.",
+  },
+  281: {
+    ko: "「할 만한 일은 잘해야 한다」는 속담을 비튼 말이다. 체스터턴은 전문가에게만 맡기지 않고 그림도 노래도 서툰 대로 스스로 하는 사람들을 편든다. 이 대목에서 그가 떠올리는 것은 머리를 늘어뜨리고 수채화를 그리던 옛 아가씨다. 대충 하라는 말이 아니라, 잘하지 못한다고 손을 떼지는 말라는 말이다.",
+    en: "It twists the old saying that whatever is worth doing is worth doing well. Chesterton is taking the side of amateurs, people who paint or sing for themselves, not well, rather than leave it to experts. The figure he has in mind here is the young lady of an earlier day bent over her watercolors. He is not praising carelessness. He is saying that not being good at a thing is no reason to give it up.",
+  },
+  282: {
+    ko: "케네디 형제의 연설로 널리 퍼졌지만, 원래는 에덴동산의 뱀이 이브에게 하는 말이다. 쇼의 뱀은 허물을 벗고 새로 태어나는 비밀을 이브에게 들려주며, 아담과 네가 이야기할 때면 늘 「왜?」라는 말만 들린다고 한다. 「너희」는 바로 그 둘이다. 「죽다」와 「태어나다」라는 말도 이 장면에서 뱀이 지어낸다.",
+    en: "The Kennedy brothers made it famous in their speeches, but in Shaw's play it is the Serpent in the Garden of Eden, talking to Eve. The Serpent is telling her the secret of casting off an old skin and being made new. When you and Adam talk, it says, I hear you say \"Why?\", always \"Why?\" In the same scene the Serpent makes up the words \"dead\" and \"born.\"",
+  },
+  283: {
+    ko: "산에서 내려온 차라투스트라가 장터에 모인 사람들에게 하는 말이다. 바로 뒤에 「너희는 아직 너희 안에 혼돈을 지니고 있다」고 덧붙인다. 그가 두려워하는 것은 어수선한 마음이 아니라, 더는 아무 별도 낳지 못하는 때다. 편안함에 만족하는 「마지막 인간」 이야기가 이어지자, 군중은 오히려 그 마지막 인간을 달라고 외친다.",
+    en: "Zarathustra, come down from his mountain, says this to a crowd in the market place, and adds, \"Ye have still chaos in you.\" What he fears is not a mind in disorder but a time when people can no longer give birth to any star. He goes on to describe \"the last man,\" content with his comforts. The crowd shouts for exactly that: give us this last man.",
+  },
+  284: {
+    ko: "헝가리의 극시 『인간의 비극』에서 아담은 꿈속에서 이집트부터 먼 미래까지 역사를 두루 살아 본다. 이상은 번번이 무너진다. 꿈에서 깬 그는 「그 끝만은! 그것만 잊을 수 있다면!」 하고 탄식한다. 주님은 결말을 바꿔 주지도, 풀이해 주지도 않는다. 이 한마디로 작품이 끝난다. 헝가리 사람들이 즐겨 인용하는 구절이다.",
+    en: "In this Hungarian verse drama Adam lives through history in a dream, from Egypt to the far future, and sees each ideal collapse. Awake again, he groans: \"Only that end! If only I could forget it!\" The Lord neither changes the ending nor explains it. The work closes on this single line, one that Hungarians love to quote.",
+  },
+  285: {
+    ko: "카할은 신경세포가 저마다 떨어진 하나의 단위라는 것을 보여 1906년 노벨상을 받은 스페인의 의학자다. 뇌를 평생 들여다본 사람이 뇌를 조각에 빗댄 셈이다. 문장은 이렇게 이어진다. 「재능을 가장 적게 타고난 사람도, 메마르지만 잘 갈고 거름 준 땅처럼, 넉넉한 수확을 낼 수 있다.」",
+    en: "Cajal was the Spanish physician who showed that nerve cells are separate units, and shared the Nobel Prize for it in 1906. So the comparison with sculpture comes from a man who spent his life looking at brains. The sentence goes on to say that even the least gifted can yield an abundant harvest, \"like poor soils that are well tilled and manured.\"",
+  },
+  286: {
+    ko: "형 이반이 술집에서 동생 알료샤에게 털어놓는다. 세상의 이치를 믿지 못해도, 봄에 돋는 끈끈한 새잎과 푸른 하늘이 소중하다고. 알료샤가 기뻐하며 이렇게 답한다. 이반이 묻는다. 「삶을 삶의 의미보다 더 사랑하라고?」 「꼭 그래야 해. 논리보다 먼저 사랑해야 해. 그래야 비로소 의미도 알게 될 거야.」",
+    en: "In a tavern Ivan confesses to his younger brother Alyosha that, though he may not believe in the order of things, the sticky little leaves of spring and the blue sky are dear to him. Alyosha is delighted, and says this. \"Love life more than the meaning of it?\" asks Ivan. \"Certainly,\" says Alyosha. It must come before logic, and \"it's only then one will understand the meaning of it.\"",
+  },
 };

@@ -108,6 +108,15 @@ jobs:
             if [ -f "$b-src/tools/render-cards.js" ]; then node "$b-src/tools/render-cards.js" --cache card-cache; fi
           done
 
+      # 인스타그램 자동 게시(instagram.yml)가 가져갈 그림 — 승인됐고 아직 올리지 않은 게시물만
+      # motimoti.page/promo/<달>/<폴더>/ 에 그린다. 실패해도 배포는 계속된다(게시가 그림이 없으면 멈춘다).
+      - name: 인스타그램 카드 그리기
+        if: steps.cards.outputs.needed == 'true'
+        continue-on-error: true
+        run: |
+          export NODE_PATH="$PWD/card-tools/node_modules"
+          if [ -f main-src/tools/make-promo.js ]; then node main-src/tools/make-promo.js --deploy _site/promo; fi
+
       - name: 명언별 페이지 만들기
         run: |
           CARDS=""

@@ -1,0 +1,81 @@
+# 인스타그램 자동 게시 — 매일 한국 20:30 에 그날 올릴 게시물을 공식 API 로 올린다(PROMOTION_PLAN.md).
+#
+#   올리는 것: promo/<연-월>/posts.js 에서 오늘(한국 날짜)이고, approved: true 이고, 아직 url 이 없는 것.
+#   그림은 배포(pages.yml)가 motimoti.page/promo/ 에 그려 둔다. 올린 뒤 url 을 커밋하고 사이트를
+#   다시 배포한다 → motimoti.page/ig 에 실린다.
+#
+#   필요한 것: 저장소 Settings → Secrets and variables → Actions → IG_TOKEN — 처음 한 번만.
+#              (Meta 개발자 앱의 Instagram 로그인 토큰, instagram_business_content_publish 권한)
+#              60일 토큰이지만 instagram-token.yml 이 매주 갱신해 암호화해 둔다 — 다시 넣을 일이 없다.
+#   손으로 돌리기: Actions → Instagram → Run workflow. 처음에는 dry_run 으로(올리기 직전까지만).
+#   실패하면(토큰 만료 등) GitHub 이 메일을 보낸다 — 아무것도 올라가지 않은 채로 멈춘다.
+
+name: Instagram
+
+on:
+  schedule:
+    - cron: "30 11 * * *" # 매일 11:30 UTC = 한국 20:30 · 하노이 18:30 (GitHub 사정으로 몇십 분 늦을 수 있다)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "올리기 직전까지만 (토큰·계정·그림 확인)"
+        type: boolean
+        default: true
+      date:
+        description: "날짜(YYYY-MM-DD, 한국) — 비우면 오늘"
+        type: string
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 매주 갱신해 둔 토큰(암호화, ig-token 브랜치) — 없으면 IG_TOKEN 을 그대로 쓴다
+      - name: 갱신해 둔 토큰 가져오기
+        run: |
+          git fetch -q origin ig-token 2>/dev/null && git show FETCH_HEAD:token.enc > "$RUNNER_TEMP/token.enc" || echo "저장된 토큰 없음 — IG_TOKEN 을 쓴다"
+
+      - name: 오늘 올릴 게시물 올리기
+        id: post
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN_STORE: ${{ runner.temp }}/token.enc
+          IG_DATE: ${{ inputs.date }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node tools/post-instagram.js --dry-run; else node tools/post-instagram.js; fi
+
+      - name: 올린 주소를 기록하고 사이트 다시 배포
+        if: steps.post.outputs.posted == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.post.outputs.summary }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add promo
+          git commit -m "Promotion: posted to Instagram — $SUMMARY"
+          pushed=no
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then pushed=yes; break; fi
+            sleep $((i * 5))
+          done
+          if [ "$pushed" != yes ]; then echo "✗ 올린 주소를 저장소에 기록하지 못했다 — posts.js 에 손으로 적어 주세요: $SUMMARY"; exit 1; fi
+          # 워크플로가 올린 커밋은 배포를 저절로 부르지 않는다 — 직접 부른다.
+          gh workflow run pages.yml --ref main

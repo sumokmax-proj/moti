@@ -4,7 +4,9 @@
  * 카드의 명언·해설·원문·출처는 앱의 데이터 그대로 — 여기에는 캡션만 쓴다.
  * 캡션은 2장(이 문장이 나온 자리)을 되풀이하지 않는다. 장면이나 사실 하나만.
  * 쓴 뒤 PROMOTION_PLAN 4장의 AI 티 점검표를 하나씩 본다.
- * 올린 뒤에는 url 을 적는다 → 다음 배포 때 motimoti.page/ig 에 실린다. */
+ * 올린 뒤에는 url 을 적는다 → 다음 배포 때 motimoti.page/ig 에 실린다.
+ *
+ * 1·2·3번은 올리지 못했다 — 1·2번은 2027-01(2·4번)로 옮겼고, 3번(반 고흐)은 2월에. 4번만 올렸다. */
 
 module.exports = [
   {
@@ -57,5 +59,23 @@ module.exports = [
 이 명언은 프로필 링크 → 맨 위
 
 #명언 #오늘의문장 #반고흐 #편지 #그림`,
+  },
+  {
+    no: 4,
+    id: 87,
+    pillar: "A",
+    when: "2026-12-31", // 한 해의 마지막 날. 1~3번은 올리지 못해 1월로 넘긴다
+    url: "https://www.instagram.com/p/DhnT5tcHRoy/",
+    caption: `폭풍에 배를 잃고 낯선 해안에 닿은 날, 아이네아스가 지친 부하들에게 건넨 말이다.
+
+라틴어 원문은 여섯 단어다. forsan et haec ōlim meminisse iuvābit.
+
+어쩌면 언젠가는 이 일마저 기쁘게 떠올릴 날이 오리라.
+"Perhaps one day it will be a pleasure to remember even these things." — Virgil
+
+『아이네이스』 1권 203행 · 원문 대조
+이 명언은 프로필 링크 → 맨 위
+
+#명언 #오늘의문장 #베르길리우스 #아이네이스 #고전`,
   },
 ];

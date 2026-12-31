@@ -3,6 +3,7 @@
  *
  *   node tools/make-promo.js 2026-11          promo/2026-11/posts.js 의 게시물을 모두
  *   node tools/make-promo.js 2026-11 --only 1 그중 한 건
+ *   node tools/make-promo.js --deploy _site/promo  배포 때 — 승인된, 아직 안 올린 게시물을 사이트에(자동 게시용)
  *
  * 게시물마다 1080×1350 그림 4장과 캡션·대체 텍스트를 dist/promo/<달>/ 에 만들고 zip 으로 묶는다.
  *   1. 명언 카드      — 링크 미리보기와 같은 모양(tools/cards.js 의 instagram)
@@ -188,16 +189,39 @@ async function shootApp(browser, app, id, file) {
   await ctx.close();
 }
 
-async function makePromo(month, { only } = {}) {
-  const file = path.join(ROOT, "promo", month, "posts.js");
-  if (!fs.existsSync(file)) throw new Error(`${path.relative(ROOT, file)} 가 없다`);
-  delete require.cache[require.resolve(file)];
-  let posts = require(file);
+// 게시물 폴더 이름 — 사이트의 그림 주소(/promo/<달>/<폴더>/1.png)도 이것을 쓴다.
+const postDir = (post) => `${String(post.no).padStart(2, "0")}-${post.id}`;
+
+// promo/<연-월>/posts.js 의 게시물을 모두. 각 게시물에 month 를 붙인다.
+function listPosts(root = ROOT) {
+  const dir = path.join(root, "promo");
+  if (!fs.existsSync(dir)) return [];
+  const all = [];
+  for (const month of fs.readdirSync(dir).filter((m) => /^\d{4}-\d{2}$/.test(m)).sort()) {
+    const file = path.join(dir, month, "posts.js");
+    if (!fs.existsSync(file)) continue;
+    delete require.cache[require.resolve(file)];
+    for (const p of require(file)) all.push({ ...p, month });
+  }
+  return all;
+}
+
+// 한국 날짜(YYYY-MM-DD) — 게시 일정은 한국 시간으로 적는다.
+const todayKST = (now = Date.now()) => new Date(now + 9 * 3600e3).toISOString().slice(0, 10);
+
+async function makePromo(month, { only, posts: given, out: outDir, zip: makeZip = true } = {}) {
+  let posts = given;
+  if (!posts) {
+    const file = path.join(ROOT, "promo", month, "posts.js");
+    if (!fs.existsSync(file)) throw new Error(`${path.relative(ROOT, file)} 가 없다`);
+    delete require.cache[require.resolve(file)];
+    posts = require(file);
+  }
   if (only) posts = posts.filter((p) => String(p.no) === String(only));
   const quotes = (() => { const q = loadQuotes(); return Array.isArray(q) ? q : q.quotes; })();
   const context = loadContext();
 
-  const out = path.join(ROOT, "dist", "promo", month);
+  const out = outDir || path.join(ROOT, "dist", "promo", month);
   fs.mkdirSync(out, { recursive: true });
   const shell = path.join(out, ".shell.html");
   fs.writeFileSync(shell, `<!doctype html><html><head><meta charset="UTF-8" /><style>${FONT}${STYLE}${SLIDE_STYLE}</style></head><body><div id="slot"></div></body></html>`);
@@ -212,7 +236,7 @@ async function makePromo(month, { only } = {}) {
     for (const post of posts) {
       const q = quotes.find((x) => x.id === post.id);
       if (!q) throw new Error(`명언 ${post.id} 가 quotes.js 에 없다`);
-      const dir = path.join(out, `${String(post.no).padStart(2, "0")}-${post.id}`);
+      const dir = path.join(out, postDir(post));
       fs.rmSync(dir, { recursive: true, force: true });
       fs.mkdirSync(dir, { recursive: true });
       const shot = path.join(out, `.app-${q.id}.png`);
@@ -246,6 +270,13 @@ async function makePromo(month, { only } = {}) {
       fs.rmSync(shot, { force: true });
       fs.writeFileSync(path.join(dir, "caption.txt"), `${post.caption.trim()}\n`);
       fs.writeFileSync(path.join(dir, "alt.txt"), `${alts.join("\n")}\n`);
+      // 자동 게시(tools/post-instagram.js)가 읽는 것 — 그린 그대로의 장 수·대체 텍스트·캡션.
+      fs.writeFileSync(path.join(dir, "post.json"), `${JSON.stringify({
+        month: post.month || month, no: post.no, id: post.id, when: post.when,
+        slides: slides.length,
+        alt: slides.map((s) => clip(s.alt, ALT_MAX)),
+        caption: post.caption.trim(),
+      }, null, 2)}\n`);
       made.push({ post, dir, slides: slides.length });
     }
   } finally {
@@ -253,16 +284,43 @@ async function makePromo(month, { only } = {}) {
     app.close();
     fs.rmSync(shell, { force: true });
   }
-  const zip = path.join(path.dirname(out), `motimoti-promo-${month}.zip`);
-  fs.rmSync(zip, { force: true });
-  execFileSync("zip", ["-qr", "-X", zip, "."], { cwd: out });
+  let zip = null;
+  if (makeZip) {
+    zip = path.join(path.dirname(out), `motimoti-promo-${month}.zip`);
+    fs.rmSync(zip, { force: true });
+    execFileSync("zip", ["-qr", "-X", zip, "."], { cwd: out });
+  }
   return { out, zip, made };
 }
 
-module.exports = { makePromo, slidesFor };
+/* 배포 때(.github/workflows/pages.yml): 승인됐고(approved) 아직 올리지 않은(url 없음) 게시물 중
+   이틀 전부터 앞으로의 것을 사이트에 그려 둔다 → https://motimoti.page/promo/<달>/<폴더>/1.png …
+   인스타그램 API 는 공개된 주소의 그림만 가져간다. 그린 날 이후에 데이터가 바뀌면 다음 배포가 다시 그린다. */
+async function renderForSite(outRoot, { today = todayKST() } = {}) {
+  const from = todayKST(Date.parse(`${today}T00:00:00+09:00`) - 2 * 86400e3);
+  const due = listPosts().filter((p) => p.approved === true && !p.url && p.when >= from);
+  const made = [];
+  for (const month of [...new Set(due.map((p) => p.month))]) {
+    const r = await makePromo(month, { posts: due.filter((p) => p.month === month), out: path.join(outRoot, month), zip: false });
+    made.push(...r.made);
+  }
+  return made;
+}
+
+module.exports = { makePromo, renderForSite, slidesFor, listPosts, postDir, todayKST };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
+  const d = args.indexOf("--deploy");
+  if (d >= 0) {
+    renderForSite(path.resolve(args[d + 1] || "promo-out"))
+      .then((made) => console.log(`인스타그램 카드 — 승인된 게시물 ${made.length}건을 사이트에 그림`))
+      .catch((err) => {
+        console.error(`\n✗ ${err.message}\n`);
+        process.exit(1);
+      });
+    return;
+  }
   const month = args[0];
   const i = args.indexOf("--only");
   if (!/^\d{4}-\d{2}$/.test(month || "")) {
