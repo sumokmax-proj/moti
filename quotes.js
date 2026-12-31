@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 228
+// 다음 id: 238
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (82개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (86개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -69,13 +69,14 @@
 //       id 223 미겔 데 세르반테스 John Ormsby
 //       id 226 붓다 F. Max Müller
 //
-//  3) 자체 번역 (69개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (75개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
 //     208,209,210,211,212,213,214,217,
-//     218,219,220,221,222,224,225,227.
-//     (59·114·115·129·197·221 은 한국어 원문이라 text.en 만 자체 번역이다.)
+//     218,219,220,221,222,224,225,227,
+//     230,231,232,235,236,237.
+//     (59·114·115·129·197·221·237 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
 // translator 가 없다는 것은 자체 번역이라는 뜻이다. 이 규칙을 바꾸지 말 것.
@@ -85,7 +86,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~237
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -129,14 +130,19 @@
 //      218 진승은 『사기』가 전하는 말이다. 219 묵자는 짝을 이룬 문장의 앞 절, 220 홍자성은 뒷짝을 발췌했다.
 //      221 양사언은 『가곡원류』의 표기를 original 에 두고 text.ko 는 표준 표기로 적었다(115 와 같다). 『청구영언』에는 무명씨로 실려 있다.
 //      223 세르반테스는 문장의 앞부분(원문·영역 모두 쌍반점 앞)을 발췌하고 마침표를 찍었다. 225 룩셈부르크의 손글씨 원고에는
-//      「der Andersdenkenden」 으로 적혀 있다고 한다(독일어 위키인용집) — sourceUrl 의 인쇄본 문구를 따랐다. 226 은 『법구경』으로 붓다의 말로 전한다.)
+//      「der Andersdenkenden」 으로 적혀 있다고 한다(독일어 위키인용집) — sourceUrl 의 인쇄본 문구를 따랐다. 226 은 『법구경』으로 붓다의 말로 전한다.
+//      228~286 은 2026-12-31 에 시작한 자율 작업으로 실었다(docs/quote-review-250.md).
+//      229 휘트먼은 시행을 이어 적었다(86 과 같은 방식). 231 아우구스티누스·235 이사는 문장의 앞부분을 발췌했다.
+//      236 유비는 배송지 주가 인용한 『제갈량집』 속 유조로, 말한 사람을 저자로 적는다(187 과 같은 방식).)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
 //     42(유묵, 보물 제569-2호), 50(Cook 1913 1권 506쪽),
 //     52(베겔러에게 보낸 편지 1801.11.16), 55(Harper's Monthly 1932, 165권 987호 406쪽),
 //     188(키르케고르 일기 1843, 『유고』 IV A 164 — 위키인용집 Sourced 칸. 덴마크어 원본 SKS 는 이 환경에서 열지 못했다),
-//     222(『잡기장』 K 293 — 독일어 위키인용집의 출처 있는 항목)
+//     222(『잡기장』 K 293 — 독일어 위키인용집의 출처 있는 항목),
+//     228(로버트 훅에게 보낸 편지 1676.2.5 — 영어 위키인용집의 출처 있는 항목),
+//     230(「파트모스」 3~4행 — 독일어 위키인용집의 출처 있는 항목, 1873년 레클람판 시집 133쪽)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -169,7 +175,7 @@
 // 즐겨찾기 화면 맨 아래 「이 책에 대하여」(판권면)에 보인다. 편수·저자·언어·
 // 번역 경로는 앱이 QUOTES 에서 세고, 여기서는 사람이 정하는 두 가지만 둔다.
 // date 는 펴낸 날 — 수집기에서 명언을 승인하면 그날로 바뀐다(collector/server.js).
-const EDITION = { date: "2026-12-23", editor: "Max K." };
+const EDITION = { date: "2026-12-31", editor: "Max K." };
 
 const QUOTES = [
   {
@@ -4252,5 +4258,209 @@ const QUOTES = [
     year: 1532,
     sourceUrl: "https://it.wikisource.org/wiki/Il_Principe/Capitolo_XXVI",
     tags: ["success", "challenge"],
+  },
+  {
+    id: 228,
+    text: {
+      ko: "내가 더 멀리 보았다면, 그것은 거인들의 어깨 위에 서 있었기 때문이다.",
+      en: "If I have seen further it is by standing on ye sholders of Giants.",
+    },
+    author: {
+      ko: "아이작 뉴턴",
+      en: "Isaac Newton",
+    },
+    original: "If I have seen further it is by standing on ye sholders of Giants.",
+    lang: "en",
+    source: {
+      ko: "로버트 훅에게 보낸 편지, 1676년 2월 5일(율리우스력)",
+      en: "Letter to Robert Hooke, 5 February 1676 (Old Style)",
+    },
+    kind: "letter",
+    year: 1676,
+    sourceUrl: "https://en.wikiquote.org/wiki/Isaac_Newton",
+    cited: true,
+    tags: ["success", "preparation"],
+  },
+  {
+    id: 229,
+    text: {
+      ko: "나도, 다른 누구도 너를 대신해 그 길을 갈 수 없다. 너 스스로 가야 한다.",
+      en: "Not I, not any one else can travel that road for you, you must travel it for yourself.",
+    },
+    author: {
+      ko: "월트 휘트먼",
+      en: "Walt Whitman",
+    },
+    original: "Not I, not any one else can travel that road for you, / You must travel it for yourself.",
+    lang: "en",
+    source: {
+      ko: "『풀잎』 「나 자신의 노래」 46",
+      en: "*Leaves of Grass*, \"Song of Myself,\" 46",
+    },
+    year: 1855,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1322/pg1322.txt",
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 230,
+    text: {
+      ko: "위험이 있는 곳에는, 구원하는 것도 자란다.",
+      en: "Where there is danger, what saves also grows.",
+    },
+    author: {
+      ko: "프리드리히 횔덜린",
+      en: "Friedrich Hölderlin",
+    },
+    original: "Wo aber Gefahr ist, wächst / das Rettende auch.",
+    lang: "de",
+    source: {
+      ko: "「파트모스」 3~4행",
+      en: "\"Patmos,\" lines 3–4",
+    },
+    year: 1803,
+    sourceUrl: "https://de.wikiquote.org/wiki/Friedrich_H%C3%B6lderlin",
+    cited: true,
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 231,
+    text: {
+      ko: "밖으로 나가지 말고 너 자신에게로 돌아가라. 진리는 사람의 내면에 산다.",
+      en: "Do not go outside; return into yourself. Truth dwells in the inner person.",
+    },
+    author: {
+      ko: "아우구스티누스",
+      en: "Augustine of Hippo",
+    },
+    original: "Noli foras ire, in teipsum redi; in interiore homine habitat veritas",
+    lang: "la",
+    source: {
+      ko: "『참된 종교』 39장 72절",
+      en: "*Of True Religion*, 39.72",
+    },
+    year: 390,
+    circa: true,
+    sourceUrl: "https://www.augustinus.it/latino/vera_religione/vera_religione_libro.htm",
+    tags: ["meaning"],
+  },
+  {
+    id: 232,
+    text: {
+      ko: "인내는 희망하는 기술이다.",
+      en: "Patience is the art of hoping.",
+    },
+    author: {
+      ko: "보브나르그",
+      en: "Vauvenargues",
+    },
+    original: "La patience est l’art d’espérer.",
+    lang: "fr",
+    source: {
+      ko: "『성찰과 잠언』 251",
+      en: "*Reflections and Maxims*, 251",
+    },
+    year: 1746,
+    sourceUrl: "https://fr.wikisource.org/wiki/R%C3%A9flexions_et_Maximes_(Vauvenargues)/1-330",
+    tags: ["perseverance", "hope"],
+  },
+  {
+    id: 233,
+    text: {
+      ko: "어떤 사람이 동료들과 발을 맞추지 않는다면, 아마 다른 북소리를 듣고 있기 때문일 것이다.",
+      en: "If a man does not keep pace with his companions, perhaps it is because he hears a different drummer.",
+    },
+    author: {
+      ko: "헨리 데이비드 소로",
+      en: "Henry David Thoreau",
+    },
+    original: "If a man does not keep pace with his companions, perhaps it is because he hears a different drummer.",
+    lang: "en",
+    source: {
+      ko: "『월든』 「맺음말」",
+      en: "*Walden*, \"Conclusion\"",
+    },
+    year: 1854,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+    tags: ["freedom"],
+  },
+  {
+    id: 234,
+    text: {
+      ko: "산다는 것은 세상에서 가장 드문 일이다. 대부분의 사람은 존재할 뿐이다.",
+      en: "To live is the rarest thing in the world. Most people exist, that is all.",
+    },
+    author: {
+      ko: "오스카 와일드",
+      en: "Oscar Wilde",
+    },
+    original: "To live is the rarest thing in the world. Most people exist, that is all.",
+    lang: "en",
+    source: {
+      ko: "에세이 「사회주의에서의 인간의 영혼」",
+      en: "\"The Soul of Man under Socialism\"",
+    },
+    year: 1891,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1017/pg1017.txt",
+    tags: ["meaning", "energy"],
+  },
+  {
+    id: 235,
+    text: {
+      ko: "태산은 흙덩이 하나도 사양하지 않기에 그토록 커질 수 있고, 강과 바다는 가는 물줄기도 가리지 않기에 그토록 깊어질 수 있다.",
+      en: "Mount Tai refuses no clod of earth, and so it can grow so great; the rivers and seas turn away no small stream, and so they can grow so deep.",
+    },
+    author: {
+      ko: "이사",
+      en: "Li Si",
+    },
+    original: "泰山不讓土壤，故能成其大；河海不擇細流，故能就其深",
+    lang: "lzh",
+    source: {
+      ko: "「간축객서(諫逐客書)」, 『사기』 권87에도 실림",
+      en: "\"Petition against Expelling Foreigners,\" also in *Records of the Grand Historian*, ch. 87",
+    },
+    year: -237,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%AB%AB%E9%80%90%E5%AE%A2%E6%9B%B8",
+    tags: ["success", "preparation"],
+  },
+  {
+    id: 236,
+    text: {
+      ko: "악이 작다고 해서 행하지 말고, 선이 작다고 해서 그만두지 마라.",
+      en: "Do not do evil because it is small; do not leave good undone because it is small.",
+    },
+    author: {
+      ko: "유비",
+      en: "Liu Bei",
+    },
+    original: "勿以惡小而為之，勿以善小而不為。",
+    lang: "lzh",
+    source: {
+      ko: "아들 유선에게 남긴 유조, 『삼국지』 「선주전」 배송지 주",
+      en: "Last edict to his son Liu Shan, in Pei Songzhi's notes to *Records of the Three Kingdoms*, ch. 32",
+    },
+    year: 223,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B732",
+    tags: ["meaning", "preparation"],
+  },
+  {
+    id: 237,
+    text: {
+      ko: "날개야 다시 돋아라. 날자. 날자. 한 번만 더 날자꾸나. 한 번만 더 날아 보자꾸나.",
+      en: "Wings, sprout again. Let us fly. Let us fly. Let us fly just once more. Let us try to fly just once more.",
+    },
+    author: {
+      ko: "이상",
+      en: "Yi Sang",
+    },
+    original: "날개야 다시 돋아라. 날자. 날자. 한 번만 더 날자꾸나. 한 번만 더 날아 보자꾸나.",
+    lang: "ko",
+    source: {
+      ko: "단편 「날개」의 마지막 대목, 『조광』 1936년 9월",
+      en: "Closing lines of the short story \"Wings,\" *Jogwang*, September 1936",
+    },
+    year: 1936,
+    sourceUrl: "https://ko.wikisource.org/wiki/%EB%82%A0%EA%B0%9C",
+    tags: ["despair", "hope", "freedom"],
   },
 ];

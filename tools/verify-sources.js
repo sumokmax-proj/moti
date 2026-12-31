@@ -63,17 +63,19 @@ async function fetchViaNode(url) {
 
 // --fail: 오류 응답(503 점검 안내 등)의 몸통을 원문으로 착각하지 않게 한다 —
 // 그런 페이지는 MISSING 이 아니라 FETCH-FAILED 여야 한다(2026-11 재감사에서 겪었다).
-// 구텐베르크의 「-8.txt」 는 Latin-1 이다(옛 책은 미러에 이것만 있다). 나머지는 UTF-8.
+// 구텐베르크의 「-8.txt」 는 Latin-1 이다(옛 책은 미러에 이것만 있다). zeno.org 도 Latin-1,
+// 아오조라 문고의 HTML 은 Shift_JIS 다. 나머지는 UTF-8.
 function encodingOf(url) {
-  return /-8.txt$/.test(url) ? "latin1" : "utf8";
+  if (/^https?:\/\/www\.aozora\.gr\.jp\//.test(url)) return "shift_jis";
+  return /-8.txt$|^https?:\/\/www\.zeno\.org\//.test(url) ? "latin1" : "utf8";
 }
 
 function fetchViaCurl(url) {
-  return execFileSync("curl", ["-sSL", "--fail", "--max-time", "180", "-A", "motimoti-verify/1.0", url], {
-    encoding: encodingOf(url),
+  const bytes = execFileSync("curl", ["-sSL", "--fail", "--max-time", "180", "-A", "motimoti-verify/1.0", url], {
     maxBuffer: 64 * 1024 * 1024,
     stdio: ["ignore", "pipe", "ignore"],
   });
+  return new TextDecoder(encodingOf(url)).decode(bytes);
 }
 
 /* 구텐베르크가 점검 중이면(503) 공식 미러에서 같은 책을 받는다. 데이터의 sourceUrl 은

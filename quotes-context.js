@@ -770,4 +770,44 @@ const QUOTES_CONTEXT = {
     ko: "『군주론』의 마지막 장이다. 차갑게 권력을 분석하던 글이 여기서 뜨거운 호소로 바뀐다. 마키아벨리는 외세에 짓밟힌 이탈리아를 구할 때가 무르익었다며 메디치 가문에 나서라고 권한다. 그는 이 책을 쓰기 얼마 전 메디치에 맞선 음모에 얽혔다는 누명으로 고문을 받고 풀려났다. 책은 그가 죽은 뒤인 1532년에 인쇄되었다.",
     en: "This is the last chapter of *The Prince*, where the cool analysis of power turns into a burning appeal. The time is ripe, Machiavelli says, to rescue an Italy trampled by foreign powers, and he urges the Medici to take the lead. Not long before writing the book he had been falsely implicated in a plot against that same family, tortured, and released. It was printed in 1532, after his death.",
   },
+  228: {
+    ko: "빛을 두고 의견이 부딪쳤던 로버트 훅에게 보낸 편지의 한 줄이다. 거인의 어깨라는 비유는 뉴턴이 지어낸 것이 아니라 그보다 수백 년 앞서 쓰이던 말이다. 앞선 사람에게 기대어 섰다는 말을, 앞선 사람의 말을 빌려 한 셈이다. 「ye」와 「sholders」는 당시의 철자 그대로다. ye 는 the 와 같은 말이다.",
+    en: "A line from a letter to Robert Hooke, with whom Newton had clashed over the nature of light. The image of the giants' shoulders was not his own; it had been in use for centuries. So he borrowed the words of those before him to say that he stood on those before him. \"Ye\" and \"sholders\" are the spellings of his day; \"ye\" is simply \"the.\"",
+  },
+  229: {
+    ko: "「나 자신의 노래」는 쉰두 마디로 된 긴 시다. 이 대목에서 시인은 상대를 언덕 위로 데려가 대륙의 풍경과 큰길을 손으로 가리킨다. 거기까지가 그가 해 줄 수 있는 일이다. 바로 다음 줄은 다정하다. 「그 길은 멀지 않다. 손 닿는 곳에 있다. 어쩌면 너는 태어난 뒤로 줄곧 그 길 위에 있었는데 몰랐을 뿐이다.」",
+    en: "\"Song of Myself\" is a long poem in fifty-two sections. Here the poet leads his listener up a knoll and points to the landscapes of continents and the public road. That is as much as he can do for anyone. The next lines are kind: \"It is not far, it is within reach, / Perhaps you have been on it since you were born and did not know.\"",
+  },
+  230: {
+    ko: "「파트모스」를 여는 네 줄 가운데 뒤의 두 줄이다. 파트모스는 요한이 머물며 계시를 받았다고 전하는 에게해의 섬이다. 횔덜린은 위험이 지나간 뒤에 구원이 온다고 하지 않는다. 위험이 있는 바로 그 자리에서 함께 자란다고 한다. 그는 이 시를 쓰고 몇 해 뒤 정신의 병을 얻어, 삶의 나머지 절반을 튀빙겐의 탑에서 보냈다.",
+    en: "These are the last two of the four lines that open \"Patmos,\" named for the Aegean island where John is said to have received his Revelation. Hölderlin does not say rescue comes once danger has passed. It grows in the same place, at the same time. A few years after writing this he fell ill in mind, and he spent the remaining half of his life in a tower in Tübingen.",
+  },
+  231: {
+    ko: "서른여섯 무렵의 아우구스티누스가 고향 아프리카로 돌아와 쓴 책에 나온다. 바로 앞에서는 몸의 즐거움조차 어떤 「어울림」에서 온다고 하며, 그렇다면 가장 높은 어울림이 무엇인지 알아보라고 한다. 안으로 들어가는 것이 끝은 아니다. 문장은 「네 본성이 변하는 것임을 알게 되거든, 너 자신마저 넘어서라」로 이어진다.",
+    en: "From a book Augustine wrote at about thirty-six, back home in Africa. Just before this he says that even bodily pleasure comes from a kind of harmony, and asks the reader to recognize what the highest harmony is. Going inward is not the end of the road. The sentence continues: \"and if you find that your own nature is changeable, go beyond yourself as well.\"",
+  },
+  232: {
+    ko: "보브나르그는 군인이었다. 혹독한 행군으로 건강을 잃어 군을 떠났고, 파리에서 가난하게 지내며 글을 썼다. 이 책을 낸 이듬해에 서른한 살로 세상을 떠났다. 바로 다음 잠언은 거꾸로 절망을 말한다. 「절망은 우리의 비참함뿐 아니라 나약함까지 가득 채운다.」 참는 일을 견디기만 하는 일로 보지 않은 것이다.",
+    en: "Vauvenargues was a soldier. A brutal march ruined his health, he left the army, and he wrote in poverty in Paris; he died at thirty-one, the year after this book came out. The very next maxim turns to the opposite: \"Despair fills up not only our misery but our weakness.\" Patience, for him, was more than holding on. It was something one could learn to do well.",
+  },
+  233: {
+    ko: "『월든』의 마지막 장에서 소로는 묻는다. 「왜 우리는 그토록 필사적으로 성공을 서두르고, 그토록 필사적인 일에 매달려야 하는가?」 이 문장은 그 물음의 대답이다. 그리고 덧붙인다. 「들리는 음악에 맞추어 걷게 하라. 그 박자가 어떻든, 얼마나 멀리서 들리든.」 사과나무나 떡갈나무만큼 빨리 자랄 필요는 없다는 것이다.",
+    en: "In the last chapter of *Walden* Thoreau asks, \"Why should we be in such desperate haste to succeed, and in such desperate enterprises?\" This is his answer. He goes on: \"Let him step to the music which he hears, however measured or far away.\" It is not important, he says, that a person should mature as soon as an apple-tree or an oak.",
+  },
+  234: {
+    ko: "재치 있는 희곡으로 이름난 와일드가 쓴 정치 에세이다. 그는 재산을 모으는 일이 사람을 소모시킨다고 보았다. 바로 앞에서 그는 「아무도 물건을, 물건의 상징을 쌓느라 삶을 낭비하지 않을 것이다. 사람은 살 것이다」라고 쓴다. 그러고는 정작 사는 사람이 얼마나 드문지 돌아본다. 가진 것이 아니라 됨됨이를 보라는 글이다.",
+    en: "Wilde, famous for witty plays, wrote this in a political essay. He thought the piling up of property used people up. Just before this he imagines a day when \"nobody will waste his life in accumulating things, and the symbols for things. One will live.\" Then he looks around and sees how rare that is. What a man really has, he says, is what is in him.",
+  },
+  235: {
+    ko: "진나라가 다른 나라 출신 관리를 모두 내쫓으라는 명령을 내렸다. 초나라 사람 이사도 쫓겨날 처지였고, 그때 왕에게 올린 글이 이것이다. 이어지는 말은 「왕은 뭇 백성을 물리치지 않기에 그 덕을 밝힐 수 있다」이다. 왕은 명령을 거두었다. 그 왕이 훗날의 진시황이고, 이사는 그의 승상이 되었다.",
+    en: "The state of Qin had ordered every official born elsewhere to be driven out. Li Si, a man of Chu, was among them, and this is the petition he sent the king. It goes on: \"A king turns away none of the multitude, and so he can make his virtue shine.\" The order was withdrawn. The king became the First Emperor of China, and Li Si his chancellor.",
+  },
+  236: {
+    ko: "촉한을 세운 유비가 영안궁에서 병으로 눕게 되자 아들에게 남긴 글이다. 「사람이 쉰이면 요절했다 하지 않는데 나는 예순이 넘었으니 한스러울 것도 없다. 다만 너희 형제가 마음에 걸린다」고 적은 뒤 이렇게 당부했다. 바로 뒤에는 「네 아비는 덕이 얇으니 본받지 마라」는 말이 이어진다. 임금이기 전에 아버지의 편지다.",
+    en: "Liu Bei, founder of Shu Han, left this for his son as he lay dying at Yong'an Palace. A man who reaches fifty has not died young, he writes, and he is past sixty, so he has no regrets; only the thought of his sons troubles him. Right after this line comes another: \"Your father's virtue was thin. Do not take after him.\" It reads less like an edict than a father's letter.",
+  },
+  237: {
+    ko: "「박제가 되어 버린 천재를 아시오?」로 시작하는 소설의 마지막 말이다. 아내 방 옆 어두운 방에서 하루하루를 보내던 「나」는 거리로 나와 정오 사이렌을 듣는다. 문득 겨드랑이가 가렵다. 날개가 돋았던 자국이다. 그는 걸음을 멈추고 이렇게 외쳐 보고 싶어 한다. 이상은 이듬해 도쿄에서 스물여섯 나이로 세상을 떠났다.",
+    en: "The last words of a story that begins, \"Do you know the genius who became a stuffed specimen?\" The narrator, who has been passing his days in a dark room beside his wife's, is out on the street when the noon siren sounds. His armpits itch, where wings had once grown. He stops walking and wants to cry out these words. Yi Sang died in Tokyo the following year, at twenty-six.",
+  },
 };
