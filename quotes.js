@@ -11,14 +11,14 @@
 // id 규칙: app.js의 즐겨찾기가 id로만 매칭하므로 id는 절대 재사용하지 않는다.
 // 삭제된 id: 1,2,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,
 //            27,28,29,31,32,33,34,35,36,38,39,40,49,62
-// 다음 id: 287
+// 다음 id: 387
 //
 // ── 이중 언어 ────────────────────────────────────────────────────────────
 // text 와 author 는 { ko, en } 이다. 화면은 q.text[lang] 으로 읽는다.
 //
 // text.en 은 세 가지 경로로 만들어졌다.
 //
-//  1) original 그대로 (109개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
+//  1) original 그대로 (144개) — lang 이 "en" 인 항목. 이미 1차 출처와 문자
 //     그대로 대조를 마친 문장이라 번역을 거치지 않는 것이 가장 정확하다.
 //     예외는 id 54 처칠과 id 4 노자 — 각각 연설과 문장의 중간을 잘라온 것이라
 //     소문자로 시작해서, 화면에 단독으로 놓이는 만큼 첫 글자만 대문자로 올렸다.
@@ -26,7 +26,7 @@
 //      93 아우렐리우스도 같다. 134 엘리엇은 첫머리 접속사 「But」 를 떼고
 //      대문자로 올렸다. 191 터브먼도 브래드퍼드가 옮긴 말의 중간이라 같다.)
 //
-//  2) 공개된 정본 영역 (44개) — translator 필드가 있는 항목. 번역자와 그
+//  2) 공개된 정본 영역 (60개) — translator 필드가 있는 항목. 번역자와 그
 //     번역문을 직접 열어 대조한 URL을 함께 기록한다.
 //       id 4  노자      James Legge
 //       id 30 괴테      Bayard Taylor
@@ -72,8 +72,24 @@
 //       id 276 벤 아자이 Joseph I. Gorfinkle
 //       id 283 프리드리히 니체 Thomas Common
 //       id 286 표도르 도스토옙스키 Constance Garnett
+//       id 307 프리드리히 니체 Thomas Common
+//       id 317 공자 James Legge
+//       id 318 공자 James Legge
+//       id 319 안연 James Legge
+//       id 320 손무 Lionel Giles
+//       id 339 세네카 John W. Basore
+//       id 340 페리클레스 Richard Crawley
+//       id 342 에픽테토스 Thomas Wentworth Higginson
+//       id 343 마르쿠스 아우렐리우스 George Long
+//       id 349 단테 알리기에리 Henry Wadsworth Longfellow
+//       id 350 레오나르도 다 빈치 Jean Paul Richter
+//       id 351 미겔 데 세르반테스 John Ormsby
+//       id 354 미셸 드 몽테뉴 Charles Cotton
+//       id 355 블레즈 파스칼 William Finlayson Trotter
+//       id 358 임마누엘 칸트 Thomas Kingsmill Abbott
+//       id 370 아이스킬로스 Gilbert Murray
 //
-//  3) 자체 번역 (97개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
+//  3) 자체 번역 (146개) — translator 가 없는 항목. 공개된 정본 영역을 찾지
 //     못해 original 에서 직접 옮겼다. id 41,42,45,56,59,60,63,64,71,79,87,88,91,106,107,114,115,124,125,126,128,
 //     129,130,146,147,149,151,163,165,166,167,169,172,182,183,184,185,186,188,192,193,194,196,197,
 //     198,199,200,201,202,203,204,206,207,
@@ -84,8 +100,18 @@
 //     253,254,255,256,257,
 //     263,264,265,267,
 //     272,273,274,275,277,
-//     284,285.
-//     (59·114·115·129·197·221·237·272 는 한국어 원문이라 text.en 만 자체 번역이다.)
+//     284,285,
+//     287,288,291,292,294,295,
+//     301,302,303,304,305,
+//     308,314,315,316,
+//     321,322,323,324,325,326,
+//     327,328,329,330,331,332,333,334,335,336,
+//     337,338,341,344,345,346,
+//     347,348,352,353,356,
+//     360,361,363,366,
+//     368,373,375,
+//     .
+//     (59·114·115·129·197·221·237·272·335 는 한국어 원문이라 text.en 만 자체 번역이다.)
 //     정본을 찾으면 여기서 2)로 승급시킨다.
 //
 // translator 가 없다는 것은 자체 번역이라는 뜻이다. 이 규칙을 바꾸지 말 것.
@@ -95,7 +121,7 @@
 //
 // ── 검증 상태 ────────────────────────────────────────────────────────
 // [A] sourceUrl을 직접 열어 original이 문자 그대로 있음을 대조 완료:
-//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286
+//     3, 4, 30, 37, 43, 44, 45, 46, 47, 48, 51, 53, 54, 56~61, 63~71, 82~187, 189~221, 223~227, 229, 231~264, 266~273, 275~284, 286, 292, 294~304, 307, 309~311, 314, 317~326, 329~332, 334~344, 347~349, 351, 353~354, 357, 359, 361~362, 364~366, 369~373, 376~378, 380~383, 385
 //     (82~91 은 sourceUrl 을 받아 original 이 페이지에 있는지 기계로 대조했다.
 //      90 의 Legge 영역은 구텐베르크 평문의 "--" 를 "—" 로, 91 은 위키문헌이
 //      본문 사이에 끼운 이문 주석 「己 一作已」을 빼고 저본 己 로 대조했다.
@@ -141,6 +167,7 @@
 //      223 세르반테스는 문장의 앞부분(원문·영역 모두 쌍반점 앞)을 발췌하고 마침표를 찍었다. 225 룩셈부르크의 손글씨 원고에는
 //      「der Andersdenkenden」 으로 적혀 있다고 한다(독일어 위키인용집) — sourceUrl 의 인쇄본 문구를 따랐다. 226 은 『법구경』으로 붓다의 말로 전한다.
 //      228~286 은 2026-12-31 에 시작한 자율 작업으로 실었다(docs/quote-review-250.md).
+//      287~386 은 2026-12-31 밤에 시작한 자율 작업으로 실었다(docs/quote-review-350.md).
 //      229 휘트먼은 시행을 이어 적었다(86 과 같은 방식). 231 아우구스티누스·235 이사는 문장의 앞부분을 발췌했다.
 //      236 유비는 배송지 주가 인용한 『제갈량집』 속 유조로, 말한 사람을 저자로 적는다(187 과 같은 방식).
 //      238 디킨스·239 셰익스피어·247 호메로스는 작품 속 인물의 말이라 작가를 저자로 적는다. 242 여몽은 『강표전』이 전하는 말로,
@@ -153,7 +180,27 @@
 //      269 디포·273 소세키·275 앗샵비·277 안데르센은 작품 속 화자의 말이라 작가를 저자로 적는다. 272 윤동주는 두 행을 한 문장으로 이었다.
 //      276 벤 아자이는 「אַל תְּהִי בָז」 뒤의 이유 절이다. Gorfinkle 영역은 쌍반점 뒤라 첫 글자를 대문자로 올렸다.
 //      279 기번은 첫머리 「But」 를 떼고 대문자로 올렸다. 281 체스터턴은 문장 중간이라 같다. 282 쇼·284 마다치·286 도스토옙스키는
-//      작품 속 인물의 말이라 작가를 저자로 적는다. 285 카할은 문장의 앞부분을 발췌했다.)
+//      작품 속 인물의 말이라 작가를 저자로 적는다. 285 카할은 문장의 앞부분을 발췌했다.
+//      287~ 은 2026-12-31 밤에 시작한 자율 작업으로 실었다(docs/quote-review-350.md).
+//      293 앤서니는 문장의 마지막 절을 발췌해 첫 글자를 대문자로 올렸다. 295 베르길리우스·296 콘래드는 작품 속 인물의 말이라
+//      작가를 저자로 적는다. 296 은 구텐베르크 평문의 「--」 를 「—」 로 적었다.
+//      297 디킨슨·299 윌콕스는 시행을 이어 적었다(86 과 같은 방식). 299 의 「them」 은 앞줄의 배들이라 text.ko 에 드러냈다.
+//      301 볼테르·302 레싱은 작품 속 인물의 말이라 작가를 저자로 적는다. 305 페소아는 다른 이름 히카르두 헤이스로 쓴 시다.
+//      307 니체·310 와일드는 문장 중간이라 첫 글자를 대문자로 올렸다(310 은 뒤 두 절의 발췌). 309 멜빌·310 와일드·316 실러는 작품 속
+//      인물의 말이라 작가를 저자로 적는다. 311 홈스는 쌍점 앞까지 발췌하고 마침표를 찍었다. 314 는 아우구스티누스가 들은 목소리를 적은 것이다.
+//      319 안연은 『맹자』, 324 사광은 『설원』, 325 초장왕은 『사기』가 전하는 말로, 말한 사람을 저자로 적는다(187 과 같은 방식).
+//      322 황벽은 『완릉록』 끝의 게송으로, 널리 도는 「一番」 이 아니라 위키문헌 본문의 「一翻」 을 따랐다. 326 왕양명은 앞서 보낸 편지의 말을 스스로 다시 인용한 것이다.
+//      330 체호프는 작품 속 인물의 말이라 작가를 저자로 적는다. 332 샤우키는 『아르리살라』 691호가 인용한 시구로 대조했다. 334 응우옌꽁쯔는 베트남어 원문이라 vi 도 원문 그대로다.
+//      335 김천택은 위키문헌의 옛 표기를 original 에 두고 띄어 적었으며, text.ko 는 표준 표기와 요즘 말로 적었다(221 과 같다). 336 후쿠자와는 「と言えり(라고 한다)」 앞까지 발췌했다.
+//      339 세네카는 앞부분을 발췌했다. 340 페리클레스는 투키디데스가 기록한 추도 연설로, 말한 사람을 저자로 적는다(187 과 같은 방식). 문장의 가운데를 발췌했고
+//      Crawley 영역도 같은 구간이라 첫 글자를 대문자로 올렸다. 343 은 「τὸ」 로 묶인 명사구 전체다. 344 테오크리토스는 목자의 말이라 작가를 저자로 적는다.
+//      349 단테는 비유의 첫 행만 발췌했다. 351 세르반테스는 돈키호테의 말이라 작가를 저자로 적는다.
+//      354 몽테뉴는 옛 철자(mestier) 그대로다.
+//      358 칸트는 위키인용집의 문구로 대조하고 영역은 Abbott 을 썼다.
+//      362 는 제인의 말이라 작가를 저자로 적는다.
+//      368 괴테는 희곡 속 인물의 말, 371 디킨스는 소설 속 서술자의 말이라 작가를 저자로 적는다. 370 아이스킬로스는 두 낱말만 발췌했고, Murray 영역도
+//      그 자리의 한 행이다. 376 오스틴도 소설 속 인물의 말이다.
+//      378 셰익스피어·381 몽고메리는 작품 속 인물의 말이라 작가를 저자로 적는다.)
 // [B] 인용 확인(QUOTE_STANDARDS.md v1.6 ②) — 원문이 온라인에 없거나 이 환경에서
 //     열리지 않아, 원문 위치를 짚어 인용한 2차 자료로 문구를 대조한 항목:
 //     6(스탠퍼드 연설 2005.6.12), 21(LIFE 1955.5.2), 41(『난중일기』 1597.9.15),
@@ -165,7 +212,39 @@
 //     230(「파트모스」 3~4행 — 독일어 위키인용집의 출처 있는 항목, 1873년 레클람판 시집 133쪽),
 //     265(카푸스에게 보낸 편지 1903.7.16 — 독일어 위키인용집의 출처 있는 항목),
 //     274(취라우 잠언 5 — 독일어 위키인용집의 출처 있는 항목),
-//     285(『과학 연구를 위한 규칙과 조언』 2판 머리말 — 스페인어 위키인용집의 출처 있는 항목)
+//     285(『과학 연구를 위한 규칙과 조언』 2판 머리말 — 스페인어 위키인용집의 출처 있는 항목),
+//     287(오스카 폴라크에게 보낸 편지 1904.1.27 — 독일어 위키인용집의 출처 있는 항목, 『편지 1902-1924』 28쪽),
+//     288(『미켈란젤로의 생애』 1908년 아셰트판 11쪽 — 프랑스어 위키인용집의 출처 있는 항목),
+//     289(『세계의 시민』 편지 7 — Quote Investigator 2014.5.27),
+//     290(「서명첩에 부쳐」 — 영어 위키인용집의 출처 있는 항목),
+//     291(쾨니히스베르크 강연 1930.9.8 — 독일어 위키인용집의 출처 있는 항목),
+//     293(1906.2.15 연설 — 영어 위키인용집의 출처 있는 항목),
+//     305(『히카르두 헤이스 송시』 — 포르투갈어 위키인용집의 출처 있는 항목),
+//     306(일기 1922.10.14 — 영어 위키인용집의 출처 있는 항목, 『캐서린 맨스필드의 일기』(1927)),
+//     308(「볼프 폰 칼크로이트 백작을 위한 진혼곡」 마지막 행 — 독일어 위키인용집의 출처 있는 항목, 1931년 인젤판 33쪽),
+//     312(「교회법과 봉건법에 관한 논문」 1765 — 영어 위키인용집의 출처 있는 항목),
+//     313(존 애덤스에게 보낸 편지 1815.6.10 — 영어 위키인용집의 출처 있는 항목),
+//     315(『나의 생각』, 플레이아드판 975쪽 — 프랑스어 위키인용집의 출처 있는 항목),
+//     316(『발렌슈타인의 진영』 11장 — 독일어 위키인용집의 출처 있는 항목),
+//     327(「캅카스」 1845.11.18 — 우크라이나어 위키인용집의 출처 있는 항목),
+//     328(「Contra spem spero!」 — 우크라이나어 위키인용집의 출처 있는 항목),
+//     333(『리쿠테이 모하란』 2부 48 — 히브리어 위키인용집의 출처 있는 항목),
+//     345(파포스 『수학 집성』 8권이 전하는 말 — 영어 위키인용집의 출처 있는 항목),
+//     346(단편 B18 — 영어 위키인용집의 출처 있는 항목, 칸(Kahn) 『헤라클레이토스의 기예와 사상』 105쪽),
+//     350(수기, 포스터 코덱스 III — 이탈리아어 위키인용집의 출처 있는 항목),
+//     352(『새로운 노래』 CLXI — 스페인어 위키인용집의 출처 있는 항목),
+//     355(『팡세』 — 프랑스어 위키인용집의 출처 있는 항목(갈리마르판 397)),
+//     356(『우리는 길을 찾았다』 40쪽 — 독일어 위키인용집의 출처 있는 항목),
+//     358(『실천이성비판』 맺음말 — 독일어 위키인용집의 출처 있는 항목),
+//     360(『아포리즘』 — 독일어 위키인용집의 출처 있는 항목(레클람판 10쪽)),
+//     363(『환상의 미래』 10장(1927) 87쪽 — 독일어 위키인용집의 출처 있는 항목),
+//     367(실험 일지 10040번(1849.3.19) — 영어 위키인용집의 출처 있는 항목, 벤스 존스 『패러데이의 생애와 편지』 2권 248쪽),
+//     368(『토르콰토 타소』 — 독일어 위키인용집의 출처 있는 항목),
+//     374(연설 「미국의 사명」(1899.2.22) — 영어 위키인용집의 출처 있는 항목),
+//     375(『음악의 집과 삶의 규칙』 4쪽 — 독일어 위키인용집의 출처 있는 항목),
+//     379(1928년 무렵의 시 — 영어 위키인용집의 출처 있는 항목, 동생이 쓴 전기에 실림),
+//     384(의회에 보낸 연례 교서(1862.12.1) — 영어 위키인용집의 출처 있는 항목),
+//     386(『자기만의 방』 1장 17쪽 — 영어 위키인용집의 출처 있는 항목)
 //     원문을 열 기회가 생기면 [A] 로 올린다. 일부러 찾아다니지는 않는다.
 //     이 목록의 항목에는 cited: true 를 붙인다(check-data 가 둘이 같은지 본다).
 // [C] (v1.6 에서 [B] 로 합쳤다 — 예전 「대체 페이지로 대조」 4건)
@@ -198,7 +277,7 @@
 // 즐겨찾기 화면 맨 아래 「이 책에 대하여」(판권면)에 보인다. 편수·저자·언어·
 // 번역 경로는 앱이 QUOTES 에서 세고, 여기서는 사람이 정하는 두 가지만 둔다.
 // date 는 펴낸 날 — 수집기에서 명언을 승인하면 그날로 바뀐다(collector/server.js).
-const EDITION = { date: "2026-12-31", editor: "Max K." };
+const EDITION = { date: "2027-01-01", editor: "Max K." };
 
 const QUOTES = [
   {
@@ -5499,5 +5578,2149 @@ const QUOTES = [
     year: 1880,
     sourceUrl: "https://ru.wikisource.org/wiki/%D0%91%D1%80%D0%B0%D1%82%D1%8C%D1%8F_%D0%9A%D0%B0%D1%80%D0%B0%D0%BC%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B_(%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9)/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%BF%D1%8F%D1%82%D0%B0%D1%8F/III",
     tags: ["passion", "meaning"],
+  },
+  {
+    id: 287,
+    text: {
+      ko: "책은 우리 안의 얼어붙은 바다를 깨는 도끼여야 한다.",
+      en: "A book must be the axe for the frozen sea within us.",
+    },
+    author: {
+      ko: "프란츠 카프카",
+      en: "Franz Kafka",
+    },
+    original: "ein Buch muß die Axt sein für das gefrorene Meer in uns.",
+    lang: "de",
+    source: {
+      ko: "오스카 폴라크에게 보낸 편지, 1904년 1월 27일",
+      en: "Letter to Oskar Pollak, 27 January 1904",
+    },
+    kind: "letter",
+    year: 1904,
+    sourceUrl: "https://de.wikiquote.org/wiki/Franz_Kafka",
+    cited: true,
+    tags: ["passion", "meaning"],
+  },
+  {
+    id: 288,
+    text: {
+      ko: "세상에 영웅주의는 하나뿐이다. 세상을 있는 그대로 보고, 그 세상을 사랑하는 것이다.",
+      en: "There is only one heroism in the world: to see the world as it is, and to love it.",
+    },
+    author: {
+      ko: "로맹 롤랑",
+      en: "Romain Rolland",
+    },
+    original: "Il n'y a qu'un héroïsme au monde : c'est de voir le monde tel qu'il est, — et de l'aimer.",
+    lang: "fr",
+    source: {
+      ko: "『미켈란젤로의 생애』, 1908년 아셰트판 11쪽",
+      en: "*Vie de Michel-Ange* (Life of Michelangelo), Hachette edition of 1908, p. 11",
+    },
+    year: 1907,
+    sourceUrl: "https://fr.wikiquote.org/wiki/Romain_Rolland",
+    cited: true,
+    tags: ["meaning", "passion"],
+  },
+  {
+    id: 289,
+    text: {
+      ko: "우리의 가장 큰 영광은 결코 넘어지지 않는 데 있지 않고, 넘어질 때마다 일어서는 데 있다.",
+      en: "Our greatest glory is, not in never falling, but in rising every time we fall.",
+    },
+    author: {
+      ko: "올리버 골드스미스",
+      en: "Oliver Goldsmith",
+    },
+    original: "Our greatest glory is, not in never falling, but in rising every time we fall.",
+    lang: "en",
+    source: {
+      ko: "『세계의 시민』(1762) 편지 7",
+      en: "*The Citizen of the World* (1762), letter 7",
+    },
+    year: 1760,
+    sourceUrl: "https://quoteinvestigator.com/2014/05/27/rising/",
+    cited: true,
+    tags: ["failure", "perseverance"],
+  },
+  {
+    id: 290,
+    text: {
+      ko: "죄가 되는 것은 실패가 아니라 낮은 목표다.",
+      en: "Not failure, but low aim, is crime.",
+    },
+    author: {
+      ko: "제임스 러셀 로웰",
+      en: "James Russell Lowell",
+    },
+    original: "Not failure, but low aim, is crime.",
+    lang: "en",
+    source: {
+      ko: "「서명첩에 부쳐(For an Autograph)」",
+      en: "\"For an Autograph\"",
+    },
+    year: 1868,
+    sourceUrl: "https://en.wikiquote.org/wiki/James_Russell_Lowell",
+    cited: true,
+    tags: ["failure", "challenge"],
+  },
+  {
+    id: 291,
+    text: {
+      ko: "우리는 알아야 한다. 우리는 알게 될 것이다.",
+      en: "We must know. We will know.",
+    },
+    author: {
+      ko: "다비트 힐베르트",
+      en: "David Hilbert",
+    },
+    original: "Wir müssen wissen. Wir werden wissen.",
+    lang: "de",
+    source: {
+      ko: "쾨니히스베르크 강연 「자연 인식과 논리」의 끝, 1930년 9월 8일",
+      en: "Closing words of the address \"Naturerkennen und Logik,\" Königsberg, 8 September 1930",
+    },
+    kind: "speech",
+    year: 1930,
+    sourceUrl: "https://de.wikiquote.org/wiki/David_Hilbert",
+    cited: true,
+    tags: ["challenge", "passion"],
+  },
+  {
+    id: 292,
+    text: {
+      ko: "여산의 참모습을 알지 못하는 것은, 다만 이 몸이 산속에 있기 때문이다.",
+      en: "I do not know the true face of Mount Lu, only because I myself am in the midst of the mountain.",
+    },
+    author: {
+      ko: "소식",
+      en: "Su Shi",
+    },
+    original: "不識廬山真面目，祇緣身在此山中。",
+    lang: "lzh",
+    source: {
+      ko: "「서림사 벽에 쓰다(題西林壁)」",
+      en: "\"Written on the Wall of Xilin Temple\"",
+    },
+    year: 1084,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%A1%8C%E8%A5%BF%E6%9E%97%E5%A3%81",
+    tags: ["meaning", "despair"],
+  },
+  {
+    id: 293,
+    text: {
+      ko: "실패란 있을 수 없다!",
+      en: "Failure is impossible!",
+    },
+    author: {
+      ko: "수전 B. 앤서니",
+      en: "Susan B. Anthony",
+    },
+    original: "failure is impossible!",
+    lang: "en",
+    source: {
+      ko: "전미여성참정권협회 제38차 대회 때의 연설, 1906년 2월 15일",
+      en: "Speech at the time of the 38th annual convention of the National American Woman Suffrage Association, 15 February 1906",
+    },
+    kind: "speech",
+    year: 1906,
+    sourceUrl: "https://en.wikiquote.org/wiki/Susan_B._Anthony",
+    cited: true,
+    tags: ["hope", "perseverance"],
+  },
+  {
+    id: 294,
+    text: {
+      ko: "물을 덜 찾고 목마름을 얻어라. 그러면 위에서도 아래에서도 물이 솟구치리라.",
+      en: "Seek water less, and gain thirst, so that water may gush from above and below.",
+    },
+    author: {
+      ko: "루미",
+      en: "Rumi",
+    },
+    original: "آب کم جو، تشنگی آور به‌دست / تا بجوشد آب از بالا و پست",
+    lang: "fa",
+    source: {
+      ko: "『마스나비』 3권",
+      en: "*Masnavi*, book 3",
+    },
+    year: 1265,
+    circa: true,
+    sourceUrl: "https://ganjoor.net/moulavi/masnavi/daftar3/sh151",
+    tags: ["passion", "meaning"],
+  },
+  {
+    id: 295,
+    text: {
+      ko: "불행에 굴복하지 말고, 더욱 대담하게 맞서 나아가라.",
+      en: "Do not yield to misfortunes, but go forward to meet them more boldly.",
+    },
+    author: {
+      ko: "베르길리우스",
+      en: "Virgil",
+    },
+    original: "tu ne cede malis, sed contra audentior ito",
+    lang: "la",
+    source: {
+      ko: "『아이네이스』 6권 95행, 쿠마이의 무녀가 아이네이아스에게 하는 말",
+      en: "*Aeneid* 6.95, spoken by the Sibyl of Cumae to Aeneas",
+    },
+    year: -19,
+    sourceUrl: "https://www.thelatinlibrary.com/vergil/aen6.shtml",
+    tags: ["despair", "challenge"],
+  },
+  {
+    id: 296,
+    text: {
+      ko: "맞서는 것, 언제나 맞서는 것, 그것이 뚫고 나가는 길이다.",
+      en: "Facing it—always facing it—that's the way to get through.",
+    },
+    author: {
+      ko: "조지프 콘래드",
+      en: "Joseph Conrad",
+    },
+    original: "Facing it—always facing it—that's the way to get through.",
+    lang: "en",
+    source: {
+      ko: "『태풍』, 맥휘어 선장이 항해사 주크스에게 하는 말",
+      en: "*Typhoon*, spoken by Captain MacWhirr to the mate, Jukes",
+    },
+    year: 1902,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1142/pg1142.txt",
+    tags: ["fear", "challenge"],
+  },
+  {
+    id: 297,
+    text: {
+      ko: "부름을 받고 일어서기 전까지, 우리는 우리가 얼마나 높은지 결코 알지 못한다. 그때 제 설계에 충실하다면, 우리의 키는 하늘에 닿는다.",
+      en: "We never know how high we are till we are called to rise; and then, if we are true to plan, our statures touch the skies.",
+    },
+    author: {
+      ko: "에밀리 디킨슨",
+      en: "Emily Dickinson",
+    },
+    original: "We never know how high we are / Till we are called to rise; / And then, if we are true to plan, / Our statures touch the skies.",
+    lang: "en",
+    source: {
+      ko: "「열망(Aspiration)」 — 『시집』 3집(1896)",
+      en: "\"Aspiration,\" in *Poems: Third Series* (1896)",
+    },
+    year: 1896,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/12242/pg12242.txt",
+    tags: ["challenge", "hope"],
+  },
+  {
+    id: 298,
+    text: {
+      ko: "공중에 성을 지었다 해도 헛일한 것이 아니다. 성은 거기 있어야 한다. 이제 그 아래에 기초를 놓아라.",
+      en: "If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them.",
+    },
+    author: {
+      ko: "헨리 데이비드 소로",
+      en: "Henry David Thoreau",
+    },
+    original: "If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them.",
+    lang: "en",
+    source: {
+      ko: "『월든』 18장 「맺음말」",
+      en: "*Walden*, ch. 18, \"Conclusion\"",
+    },
+    year: 1854,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+    tags: ["hope", "preparation"],
+  },
+  {
+    id: 299,
+    text: {
+      ko: "배에게 갈 길을 일러 주는 것은 거센 바람이 아니라 돛을 놓은 방향이다.",
+      en: "’Tis the set of the sails and not the gales that tell them the way to go.",
+    },
+    author: {
+      ko: "엘라 휠러 윌콕스",
+      en: "Ella Wheeler Wilcox",
+    },
+    original: "’Tis the set of the sails / And not the gales / That tell them the way to go.",
+    lang: "en",
+    source: {
+      ko: "「운명의 바람(The Winds of Fate)」",
+      en: "\"The Winds of Fate\"",
+    },
+    year: 1916,
+    circa: true,
+    sourceUrl: "https://en.wikisource.org/wiki/Poems_of_Optimism/The_Winds_of_Fate",
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 300,
+    text: {
+      ko: "너의 고통은 너의 깨달음을 가두고 있던 껍질이 깨지는 것이다.",
+      en: "Your pain is the breaking of the shell that encloses your understanding.",
+    },
+    author: {
+      ko: "칼릴 지브란",
+      en: "Kahlil Gibran",
+    },
+    original: "Your pain is the breaking of the shell that encloses your understanding.",
+    lang: "en",
+    source: {
+      ko: "『예언자』 「고통에 대하여」",
+      en: "*The Prophet*, \"On Pain\"",
+    },
+    year: 1923,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/58585/pg58585.txt",
+    tags: ["despair", "meaning"],
+  },
+  {
+    id: 301,
+    text: {
+      ko: "우리는 우리의 정원을 가꾸어야 한다.",
+      en: "We must cultivate our garden.",
+    },
+    author: {
+      ko: "볼테르",
+      en: "Voltaire",
+    },
+    original: "il faut cultiver notre jardin",
+    lang: "fr",
+    source: {
+      ko: "『캉디드』 30장, 소설의 마지막 말",
+      en: "*Candide*, ch. 30, the closing words of the novel",
+    },
+    year: 1759,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/4650/pg4650.txt",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 302,
+    text: {
+      ko: "어떤 사람도 「해야만 한다」에 매인 존재는 아니다.",
+      en: "No human being must \"must.\"",
+    },
+    author: {
+      ko: "고트홀트 에프라임 레싱",
+      en: "Gotthold Ephraim Lessing",
+    },
+    original: "Kein Mensch muß müssen",
+    lang: "de",
+    source: {
+      ko: "『현자 나탄』 1막 3장, 나탄의 대사",
+      en: "*Nathan the Wise*, act 1, scene 3, spoken by Nathan",
+    },
+    year: 1779,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/9186/pg9186.txt",
+    tags: ["freedom"],
+  },
+  {
+    id: 303,
+    text: {
+      ko: "뜬구름이 눈을 가릴까 두려워하지 않는 것은, 이 몸이 가장 높은 층에 있기 때문이다.",
+      en: "I do not fear that floating clouds will block my view, only because I am standing on the highest level.",
+    },
+    author: {
+      ko: "왕안석",
+      en: "Wang Anshi",
+    },
+    original: "不畏浮雲遮望眼，只緣身在最高層。",
+    lang: "lzh",
+    source: {
+      ko: "「비래봉에 올라(登飛來峰)」",
+      en: "\"Climbing Feilai Peak\"",
+    },
+    year: 1050,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E7%99%BB%E9%A3%9B%E4%BE%86%E5%B3%B0",
+    tags: ["fear", "challenge"],
+  },
+  {
+    id: 304,
+    text: {
+      ko: "이 물은 어찌 이리도 맑은가. 근원에서 살아 있는 물이 흘러오기 때문이다.",
+      en: "I ask, how can it be as clear as this? Because living water keeps coming from the source.",
+    },
+    author: {
+      ko: "주희",
+      en: "Zhu Xi",
+    },
+    original: "問渠那得清如許？為有源頭活水來。",
+    lang: "lzh",
+    source: {
+      ko: "「책을 보다가 느낀 바 있어(觀書有感)」 첫째 수",
+      en: "\"Thoughts While Reading,\" first of two poems",
+    },
+    year: 1166,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%A7%80%E6%9B%B8%E6%9C%89%E6%84%9F",
+    tags: ["preparation", "energy"],
+  },
+  {
+    id: 305,
+    text: {
+      ko: "위대해지려거든 온전하라. 네 것은 무엇도 부풀리거나 빼지 마라. 매사에 온전한 네가 되어라. 네가 하는 가장 작은 일에도 네 전부를 담아라.",
+      en: "To be great, be whole: exaggerate or exclude nothing that is yours. Be all in each thing. Put as much as you are into the least you do.",
+    },
+    author: {
+      ko: "페르난두 페소아",
+      en: "Fernando Pessoa",
+    },
+    original: "Para ser grande, sê inteiro: nada / Teu exagera ou exclui. / Sê todo em cada coisa. Põe quanto és / No mínimo que fazes.",
+    lang: "pt",
+    source: {
+      ko: "『히카르두 헤이스 송시』",
+      en: "*Odes of Ricardo Reis*",
+    },
+    year: 1933,
+    sourceUrl: "https://pt.wikiquote.org/wiki/Fernando_Pessoa",
+    cited: true,
+    tags: ["meaning", "preparation"],
+  },
+  {
+    id: 306,
+    text: {
+      ko: "위험을 무릅써라! 무엇이든 무릅써라! 남들의 의견, 그 목소리들에 더는 마음 쓰지 마라. 네게 세상에서 가장 어려운 일을 하라. 너 자신을 위해 행동하라. 진실을 마주하라.",
+      en: "Risk! Risk anything! Care no more for the opinion of others, for those voices. Do the hardest thing on earth for you. Act for yourself. Face the truth.",
+    },
+    author: {
+      ko: "캐서린 맨스필드",
+      en: "Katherine Mansfield",
+    },
+    original: "Risk! Risk anything! Care no more for the opinion of others, for those voices. Do the hardest thing on earth for you. Act for yourself. Face the truth.",
+    lang: "en",
+    source: {
+      ko: "일기, 1922년 10월 14일",
+      en: "Journal, 14 October 1922",
+    },
+    kind: "diary",
+    year: 1922,
+    sourceUrl: "https://en.wikiquote.org/wiki/Katherine_Mansfield",
+    cited: true,
+    tags: ["fear", "freedom", "challenge"],
+  },
+  {
+    id: 307,
+    text: {
+      ko: "언젠가 날기를 배우려는 사람은 먼저 서고 걷고 달리고 기어오르고 춤추는 법을 배워야 한다. 나는 법은 날아서 배워지지 않는다!",
+      en: "He who wisheth one day to fly, must first learn standing and walking and running and climbing and dancing:—one doth not fly into flying!",
+    },
+    author: {
+      ko: "프리드리히 니체",
+      en: "Friedrich Nietzsche",
+    },
+    translator: {
+      en: "Thomas Common",
+      enUrl: "https://www.gutenberg.org/cache/epub/1998/pg1998.txt",
+    },
+    original: "wer einst fliegen lernen will, der muss erst stehn und gehn und laufen und klettern und tanzen lernen:—man erfliegt das Fliegen nicht!",
+    lang: "de",
+    source: {
+      ko: "『차라투스트라는 이렇게 말했다』 3부 「중력의 영에 대하여」 2",
+      en: "*Thus Spoke Zarathustra*, part 3, \"The Spirit of Gravity,\" 2",
+    },
+    year: 1884,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/7205/pg7205.txt",
+    tags: ["preparation", "challenge"],
+  },
+  {
+    id: 308,
+    text: {
+      ko: "누가 승리를 말하는가? 견뎌 내는 것이 전부다.",
+      en: "Who speaks of victory? To endure is everything.",
+    },
+    author: {
+      ko: "라이너 마리아 릴케",
+      en: "Rainer Maria Rilke",
+    },
+    original: "Wer spricht von Siegen? Überstehn ist alles.",
+    lang: "de",
+    source: {
+      ko: "「볼프 폰 칼크로이트 백작을 위한 진혼곡」의 마지막 행",
+      en: "\"Requiem for Wolf Graf von Kalckreuth,\" last line",
+    },
+    year: 1908,
+    sourceUrl: "https://de.wikiquote.org/wiki/Rainer_Maria_Rilke",
+    cited: true,
+    tags: ["despair", "perseverance"],
+  },
+  {
+    id: 309,
+    text: {
+      ko: "무엇이 닥쳐올지 다는 알지 못한다. 그러나 무엇이 오든, 나는 웃으며 맞으러 가겠다.",
+      en: "I know not all that may be coming, but be it what it will, I’ll go to it laughing.",
+    },
+    author: {
+      ko: "허먼 멜빌",
+      en: "Herman Melville",
+    },
+    original: "I know not all that may be coming, but be it what it will, I’ll go to it laughing.",
+    lang: "en",
+    source: {
+      ko: "『모비 딕』 39장, 이등 항해사 스터브의 독백",
+      en: "*Moby-Dick*, ch. 39, soliloquy of Stubb, the second mate",
+    },
+    year: 1851,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2701/pg2701.txt",
+    tags: ["fear", "energy"],
+  },
+  {
+    id: 310,
+    text: {
+      ko: "모든 성인에게는 과거가 있고, 모든 죄인에게는 미래가 있다.",
+      en: "Every saint has a past, and every sinner has a future.",
+    },
+    author: {
+      ko: "오스카 와일드",
+      en: "Oscar Wilde",
+    },
+    original: "every saint has a past, and every sinner has a future.",
+    lang: "en",
+    source: {
+      ko: "『하찮은 여인』 3막, 일링워스 경의 대사",
+      en: "*A Woman of No Importance*, act 3, spoken by Lord Illingworth",
+    },
+    year: 1893,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/854/pg854.txt",
+    tags: ["failure", "hope"],
+  },
+  {
+    id: 311,
+    text: {
+      ko: "세상에서 중요한 것은 우리가 어디에 서 있느냐보다, 어느 방향으로 움직이고 있느냐다.",
+      en: "I find the great thing in this world is not so much where we stand, as in what direction we are moving.",
+    },
+    author: {
+      ko: "올리버 웬들 홈스",
+      en: "Oliver Wendell Holmes Sr.",
+    },
+    original: "I find the great thing in this world is not so much where we stand, as in what direction we are moving",
+    lang: "en",
+    source: {
+      ko: "『아침 식탁의 독재자』 4장",
+      en: "*The Autocrat of the Breakfast-Table*, ch. 4",
+    },
+    year: 1858,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/751/pg751.txt",
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 312,
+    text: {
+      ko: "과감히 읽고, 생각하고, 말하고, 쓰자.",
+      en: "Let us dare to read, think, speak, and write.",
+    },
+    author: {
+      ko: "존 애덤스",
+      en: "John Adams",
+    },
+    original: "Let us dare to read, think, speak, and write.",
+    lang: "en",
+    source: {
+      ko: "「교회법과 봉건법에 관한 논문」",
+      en: "\"A Dissertation on the Canon and Feudal Law\"",
+    },
+    year: 1765,
+    sourceUrl: "https://en.wikiquote.org/wiki/John_Adams",
+    cited: true,
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 313,
+    text: {
+      ko: "나는 책 없이는 살 수 없다.",
+      en: "I cannot live without books.",
+    },
+    author: {
+      ko: "토머스 제퍼슨",
+      en: "Thomas Jefferson",
+    },
+    original: "I cannot live without books.",
+    lang: "en",
+    source: {
+      ko: "존 애덤스에게 보낸 편지, 1815년 6월 10일",
+      en: "Letter to John Adams, 10 June 1815",
+    },
+    kind: "letter",
+    year: 1815,
+    sourceUrl: "https://en.wikiquote.org/wiki/Thomas_Jefferson",
+    cited: true,
+    tags: ["passion"],
+  },
+  {
+    id: 314,
+    text: {
+      ko: "집어 들어 읽어라, 집어 들어 읽어라.",
+      en: "Take it up and read, take it up and read.",
+    },
+    author: {
+      ko: "아우구스티누스",
+      en: "Augustine of Hippo",
+    },
+    original: "tolle lege, tolle lege",
+    lang: "la",
+    source: {
+      ko: "『고백록』 8권 12장 29절, 정원에서 들은 목소리",
+      en: "*Confessions* 8.12.29, the voice heard in the garden",
+    },
+    year: 398,
+    circa: true,
+    sourceUrl: "https://www.thelatinlibrary.com/augustine/conf8.shtml",
+    tags: ["despair", "energy"],
+  },
+  {
+    id: 315,
+    text: {
+      ko: "공부는 내게 삶의 염증을 다스리는 으뜸가는 약이었다. 한 시간의 독서로 가시지 않는 슬픔을 나는 겪어 본 적이 없다.",
+      en: "Study has been for me the sovereign remedy against the disgusts of life; I have never had a sorrow that an hour of reading did not take away.",
+    },
+    author: {
+      ko: "몽테스키외",
+      en: "Montesquieu",
+    },
+    original: "L'étude a été pour moi le souverain remède contre les dégoûts, n'ayant jamais eu de chagrin qu'une heure de lecture ne m'ait ôté.",
+    lang: "fr",
+    source: {
+      ko: "『나의 생각(Mes pensées)』",
+      en: "*Mes pensées* (My Thoughts), published posthumously",
+    },
+    year: 1750,
+    circa: true,
+    sourceUrl: "https://fr.wikiquote.org/wiki/Montesquieu",
+    cited: true,
+    tags: ["despair", "passion"],
+  },
+  {
+    id: 316,
+    text: {
+      ko: "너희가 목숨을 걸지 않으면, 삶은 결코 너희의 것이 되지 않으리라.",
+      en: "And if you do not stake your life, never will life be won by you.",
+    },
+    author: {
+      ko: "프리드리히 실러",
+      en: "Friedrich Schiller",
+    },
+    original: "Und setzet ihr nicht das Leben ein, / nie wird euch das Leben gewonnen sein.",
+    lang: "de",
+    source: {
+      ko: "『발렌슈타인의 진영』 11장, 병사들의 합창",
+      en: "*Wallenstein's Camp*, scene 11, the soldiers' chorus",
+    },
+    year: 1798,
+    sourceUrl: "https://de.wikiquote.org/wiki/Friedrich_Schiller",
+    cited: true,
+    tags: ["challenge", "fear"],
+  },
+  {
+    id: 317,
+    text: {
+      ko: "아는 사람은 좋아하는 사람만 못하고, 좋아하는 사람은 즐기는 사람만 못하다.",
+      en: "They who know the truth are not equal to those who love it, and they who love it are not equal to those who delight in it.",
+    },
+    author: {
+      ko: "공자",
+      en: "Confucius",
+    },
+    translator: {
+      en: "James Legge",
+      enUrl: "https://www.gutenberg.org/cache/epub/4094/pg4094.txt",
+    },
+    original: "知之者，不如好之者，好之者，不如樂之者。",
+    lang: "lzh",
+    source: {
+      ko: "『논어』 옹야편 18",
+      en: "*Analects* 6.18 (Yong Ye)",
+    },
+    year: -450,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E9%9B%8D%E4%B9%9F%E7%AC%AC%E5%85%AD",
+    tags: ["passion", "preparation"],
+  },
+  {
+    id: 318,
+    text: {
+      ko: "날이 추워진 뒤에야, 소나무와 잣나무가 나중에 시드는 것을 안다.",
+      en: "When the year becomes cold, then we know how the pine and the cypress are the last to lose their leaves.",
+    },
+    author: {
+      ko: "공자",
+      en: "Confucius",
+    },
+    translator: {
+      en: "James Legge",
+      enUrl: "https://www.gutenberg.org/cache/epub/4094/pg4094.txt",
+    },
+    original: "歲寒，然後知松柏之後凋也。",
+    lang: "lzh",
+    source: {
+      ko: "『논어』 자한편 27 (위키문헌에서는 28)",
+      en: "*Analects* 9.27 (Zi Han; numbered 28 on Wikisource)",
+    },
+    year: -450,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%AD%90%E7%BD%95%E7%AC%AC%E4%B9%9D",
+    tags: ["perseverance", "despair"],
+  },
+  {
+    id: 319,
+    text: {
+      ko: "순임금은 어떤 사람이며, 나는 어떤 사람인가? 하려고 하는 사람은 또한 이와 같이 된다.",
+      en: "What kind of man was Shun? What kind of man am I? He who exerts himself will also become such as he was.",
+    },
+    author: {
+      ko: "안연",
+      en: "Yan Hui",
+    },
+    translator: {
+      en: "James Legge",
+      enUrl: "https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_2/The_Works_of_Mencius/chapter05",
+    },
+    original: "舜何人也？予何人也？有為者亦若是。",
+    lang: "lzh",
+    source: {
+      ko: "『맹자』 등문공 상 1, 맹자가 인용한 안연의 말",
+      en: "*Mencius* 3A.1, Yan Hui as quoted by Mencius",
+    },
+    year: -300,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E6%BB%95%E6%96%87%E5%85%AC%E4%B8%8A",
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 320,
+    text: {
+      ko: "적을 알고 나를 알면, 백 번 싸워도 위태롭지 않다.",
+      en: "If you know the enemy and know yourself, you need not fear the result of a hundred battles.",
+    },
+    author: {
+      ko: "손무",
+      en: "Sun Tzu",
+    },
+    translator: {
+      en: "Lionel Giles",
+      enUrl: "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+    },
+    original: "知彼知己，百戰不殆",
+    lang: "lzh",
+    source: {
+      ko: "『손자병법』 모공편",
+      en: "*The Art of War*, ch. 3",
+    },
+    year: -500,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%AD%AB%E5%AD%90%E5%85%B5%E6%B3%95",
+    tags: ["preparation", "fear"],
+  },
+  {
+    id: 321,
+    text: {
+      ko: "하늘의 뜻은 그늘진 풀을 가엾이 여기고, 사람들은 저물녘에 갠 하늘을 소중히 여긴다.",
+      en: "Heaven's heart pities the grass that grows in hidden places; in the human world we prize the sky that clears at evening.",
+    },
+    author: {
+      ko: "이상은",
+      en: "Li Shangyin",
+    },
+    original: "天意怜幽草，人間重晚晴",
+    lang: "lzh",
+    source: {
+      ko: "「저녁에 개다(晚晴)」",
+      en: "\"Clearing at Evening\"",
+    },
+    year: 847,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E6%99%9A%E6%99%B4_(%E6%9D%8E%E5%95%86%E9%9A%B1)",
+    tags: ["hope", "despair"],
+  },
+  {
+    id: 322,
+    text: {
+      ko: "추위가 한번 뼛속까지 사무치지 않았다면, 어찌 매화 향기가 코를 찌르랴.",
+      en: "If the cold had not once pierced to the bone, how could the plum blossom's fragrance strike us so?",
+    },
+    author: {
+      ko: "황벽 희운",
+      en: "Huangbo Xiyun",
+    },
+    original: "不是一翻寒徹骨。爭得梅花撲鼻香。",
+    lang: "lzh",
+    source: {
+      ko: "『황벽단제선사 완릉록』의 끝, 대중에게 준 게송",
+      en: "*Wanling Record* of Chan Master Huangbo, the verse at its close",
+    },
+    year: 857,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%BB%83%E6%AA%97%E6%96%B7%E9%9A%9B%E7%A6%AA%E5%B8%AB%E5%AE%9B%E9%99%B5%E9%8C%84",
+    tags: ["despair", "perseverance"],
+  },
+  {
+    id: 323,
+    text: {
+      ko: "십 년 동안 칼 한 자루를 갈았으나, 서릿발 같은 칼날을 아직 시험해 보지 못했다.",
+      en: "For ten years I have been grinding a single sword; its frosty blade has never yet been tried.",
+    },
+    author: {
+      ko: "가도",
+      en: "Jia Dao",
+    },
+    original: "十年磨一劍，霜刃未曾試。",
+    lang: "lzh",
+    source: {
+      ko: "「검객(劍客)」",
+      en: "\"The Swordsman\"",
+    },
+    year: 815,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%8A%8D%E5%AE%A2_(%E8%B3%88%E5%B3%B6)",
+    tags: ["preparation", "perseverance"],
+  },
+  {
+    id: 324,
+    text: {
+      ko: "젊어서 배우기를 좋아하면 떠오르는 해의 볕과 같고, 장년에 좋아하면 한낮의 빛과 같고, 늙어서 좋아하면 촛불을 켠 밝음과 같다.",
+      en: "To love learning in youth is like the light of the rising sun; in one's prime, like the light of midday; in old age, like the brightness of a lit candle.",
+    },
+    author: {
+      ko: "사광",
+      en: "Shi Kuang",
+    },
+    original: "少而好學，如日出之陽；壯而好學，如日中之光；老而好學，如炳燭之明。",
+    lang: "lzh",
+    source: {
+      ko: "『설원』 권3 「건본」, 진 평공에게 한 대답",
+      en: "*Shuoyuan* (Garden of Stories), ch. 3, his answer to Duke Ping of Jin",
+    },
+    year: -535,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E8%AA%AA%E8%8B%91/%E5%8D%B703",
+    tags: ["preparation", "hope"],
+  },
+  {
+    id: 325,
+    text: {
+      ko: "세 해를 날지 않았으나, 날면 하늘을 찌를 것이다. 세 해를 울지 않았으나, 울면 사람을 놀라게 할 것이다.",
+      en: "Three years it has not flown, but when it flies it will soar to the sky; three years it has not sung, but when it sings it will startle the world.",
+    },
+    author: {
+      ko: "초장왕",
+      en: "King Zhuang of Chu",
+    },
+    original: "三年不蜚，蜚將沖天；三年不鳴，鳴將驚人。",
+    lang: "lzh",
+    source: {
+      ko: "『사기』 권40 「초세가」, 신하 오거에게 한 대답",
+      en: "*Records of the Grand Historian* 40, House of Chu, his answer to the minister Wu Ju",
+    },
+    year: -611,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7040",
+    tags: ["preparation", "success"],
+  },
+  {
+    id: 326,
+    text: {
+      ko: "산속의 도적을 깨뜨리기는 쉬워도, 마음속의 도적을 깨뜨리기는 어렵다.",
+      en: "It is easy to defeat the bandits in the mountains, but hard to defeat the bandits in the mind.",
+    },
+    author: {
+      ko: "왕양명",
+      en: "Wang Yangming",
+    },
+    original: "破山中賊易，破心中賊難。",
+    lang: "lzh",
+    source: {
+      ko: "양사덕과 설상겸에게 보낸 편지(정축년)",
+      en: "Letter to Yang Shide and Xue Shangqian (dingchou year)",
+    },
+    kind: "letter",
+    year: 1517,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E7%8E%8B%E9%99%BD%E6%98%8E%E9%9B%86/%E5%8D%B704",
+    tags: ["challenge"],
+  },
+  {
+    id: 327,
+    text: {
+      ko: "싸워라, 그러면 이길 것이다!",
+      en: "Keep fighting, and you will prevail!",
+    },
+    author: {
+      ko: "타라스 셰우첸코",
+      en: "Taras Shevchenko",
+    },
+    original: "Борітеся — поборете",
+    lang: "uk",
+    source: {
+      ko: "「캅카스(Кавказ)」, 1845년 11월 18일",
+      en: "\"The Caucasus\" (Kavkaz), 18 November 1845",
+    },
+    year: 1845,
+    sourceUrl: "https://uk.wikiquote.org/wiki/%D0%A2%D0%B0%D1%80%D0%B0%D1%81_%D0%A8%D0%B5%D0%B2%D1%87%D0%B5%D0%BD%D0%BA%D0%BE",
+    cited: true,
+    tags: ["challenge", "hope"],
+  },
+  {
+    id: 328,
+    text: {
+      ko: "아니, 나는 눈물 사이로 웃고 싶다. 불행 한가운데서 노래 부르고 싶다. 희망이 없어도 희망하고 싶다. 나는 살고 싶다!",
+      en: "No, I want to laugh through my tears, to sing songs in the midst of misfortune, to hope even without hope. I want to live!",
+    },
+    author: {
+      ko: "레샤 우크라인카",
+      en: "Lesya Ukrainka",
+    },
+    original: "Ні, я хочу крізь сльози сміятись, / Серед лиха співати пісні, / Без надії таки сподіватись, / Жити хочу!",
+    lang: "uk",
+    source: {
+      ko: "「희망 없이 희망하노라(Contra spem spero!)」",
+      en: "\"Contra spem spero!\" (Against Hope, I Hope)",
+    },
+    year: 1890,
+    sourceUrl: "https://uk.wikiquote.org/wiki/%D0%9B%D0%B5%D1%81%D1%8F_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%BA%D0%B0",
+    cited: true,
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 329,
+    text: {
+      ko: "별들이 켜진다면, 그것은 누군가에게 필요하기 때문이 아닌가?",
+      en: "If the stars are being lit, then doesn't that mean someone needs it?",
+    },
+    author: {
+      ko: "블라디미르 마야콥스키",
+      en: "Vladimir Mayakovsky",
+    },
+    original: "Ведь, если звезды зажигают — / значит — это кому-нибудь нужно?",
+    lang: "ru",
+    source: {
+      ko: "「들어 보세요!(Послушайте!)」",
+      en: "\"Listen!\" (Poslushayte!)",
+    },
+    year: 1914,
+    sourceUrl: "https://ru.wikisource.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D1%83%D1%88%D0%B0%D0%B9%D1%82%D0%B5!_(%D0%9C%D0%B0%D1%8F%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9)",
+    tags: ["meaning", "hope"],
+  },
+  {
+    id: 330,
+    text: {
+      ko: "사람은 모든 것이 아름다워야 한다. 얼굴도, 옷도, 영혼도, 생각도.",
+      en: "In a human being everything should be beautiful: the face, the clothes, the soul and the thoughts.",
+    },
+    author: {
+      ko: "안톤 체호프",
+      en: "Anton Chekhov",
+    },
+    original: "В человеке должно быть все прекрасно: и лицо, и одежда, и душа, и мысли.",
+    lang: "ru",
+    source: {
+      ko: "희곡 『바냐 아저씨』 2막, 의사 아스트로프의 대사",
+      en: "*Uncle Vanya*, act 2, spoken by the doctor Astrov",
+    },
+    year: 1897,
+    sourceUrl: "https://ru.wikisource.org/wiki/%D0%94%D1%8F%D0%B4%D1%8F_%D0%92%D0%B0%D0%BD%D1%8F_(%D0%A7%D0%B5%D1%85%D0%BE%D0%B2)/%D0%94%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B5_%D0%B2%D1%82%D0%BE%D1%80%D0%BE%D0%B5",
+    tags: ["meaning"],
+  },
+  {
+    id: 331,
+    text: {
+      ko: "아는 이는 힘이 있다. 앎으로 늙은 마음도 젊어진다.",
+      en: "Whoever has knowledge has power; through knowledge an old heart grows young.",
+    },
+    author: {
+      ko: "피르다우시",
+      en: "Ferdowsi",
+    },
+    original: "توانا بُوَد هر که دانا بُوَد / ز دانش، دل پیر، بُرنا بود",
+    lang: "fa",
+    source: {
+      ko: "『샤나메(왕들의 책)』 첫머리",
+      en: "*Shahnameh* (Book of Kings), opening section",
+    },
+    year: 1010,
+    circa: true,
+    sourceUrl: "https://ganjoor.net/ferdousi/shahname/aghaz/sh1",
+    tags: ["preparation", "energy"],
+  },
+  {
+    id: 332,
+    text: {
+      ko: "바라는 것은 소망만으로 얻어지지 않는다. 세상은 싸워서 얻는 것이다.",
+      en: "What we seek is not attained by wishing; the world is taken by striving.",
+    },
+    author: {
+      ko: "아흐마드 샤우키",
+      en: "Ahmed Shawqi",
+    },
+    original: "وما نيل المطالب بالتمني ... ولكن تؤخذ الدنيا غِلابا",
+    lang: "ar",
+    source: {
+      ko: "「내 마음에 물어보라(سلوا قلبي)」",
+      en: "\"Ask My Heart\" (Salu Qalbi)",
+    },
+    year: 1914,
+    circa: true,
+    sourceUrl: "https://ar.wikisource.org/wiki/%D9%85%D8%AC%D9%84%D8%A9_%D8%A7%D9%84%D8%B1%D8%B3%D8%A7%D9%84%D8%A9/%D8%A7%D9%84%D8%B9%D8%AF%D8%AF_691/%D9%87%D8%B2%D9%84._._.!",
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 333,
+    text: {
+      ko: "사람은 아주아주 좁은 다리를 건너야 한다. 무엇보다 중요한 것은 조금도 겁먹지 않는 것이다.",
+      en: "A person must cross a very, very narrow bridge, and the main thing of all is not to give way to fear at all.",
+    },
+    author: {
+      ko: "브레슬로프의 나흐만",
+      en: "Nachman of Breslov",
+    },
+    original: "האדם צריך לעבור על גשר צר מאד מאד, והכלל והעיקר שלא יתפחד כלל.",
+    lang: "he",
+    source: {
+      ko: "『리쿠테이 모하란』 2부 48",
+      en: "*Likutei Moharan*, part 2, 48",
+    },
+    year: 1808,
+    circa: true,
+    sourceUrl: "https://he.wikiquote.org/wiki/%D7%A0%D7%97%D7%9E%D7%9F_%D7%9E%D7%91%D7%A8%D7%A1%D7%9C%D7%91",
+    cited: true,
+    tags: ["fear"],
+  },
+  {
+    id: 334,
+    text: {
+      ko: "하늘과 땅 사이에 났다는 이름을 얻었으니, 산과 강 앞에 무언가 이름을 남겨야 한다.",
+      en: "Having gained the name of one who lives between heaven and earth, I must leave some name before the mountains and rivers.",
+    },
+    author: {
+      ko: "응우옌꽁쯔",
+      en: "Nguyễn Công Trứ",
+    },
+    original: "Đã mang tiếng ở trong trời đất, / Phải có danh gì với núi sông.",
+    lang: "vi",
+    source: {
+      ko: "「과거 길에 스스로 읊다(Đi thi tự vịnh)」",
+      en: "\"On My Way to the Examinations\" (Đi thi tự vịnh)",
+    },
+    year: 1815,
+    circa: true,
+    sourceUrl: "https://vi.wikisource.org/wiki/%C4%90i_thi_t%E1%BB%B1_v%E1%BB%8Bnh",
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 335,
+    text: {
+      ko: "잘 간다고 달리지 말고, 못 간다고 쉬지 마라. 부디 그치지 말고 짧은 시간도 아껴 써라. 가다가 그만두면 아니 간 것만 못하다.",
+      en: "Do not race because you are going well; do not rest because you are going badly. Never stop, and treasure each brief moment. To quit midway is worse than not to go.",
+    },
+    author: {
+      ko: "김천택",
+      en: "Kim Cheon-taek",
+    },
+    original: "잘 가노라 닷지 말며 못 가노라 쉬지 말라 / 브ᄃᆡ 긋지 말고 寸陰을 앗겻슬아 / 가다가 中止곳 ᄒᆞ면 안이 갈만 못ᄒᆞᆫ이라",
+    lang: "ko",
+    source: {
+      ko: "시조 「잘 가노라 닷지 말며」",
+      en: "Sijo, \"Do Not Race Because You Are Going Well\"",
+    },
+    year: 1728,
+    circa: true,
+    sourceUrl: "https://ko.wikisource.org/wiki/%EC%9E%98_%EA%B0%80%EB%85%B8%EB%9D%BC_%EB%8B%B7%EC%A7%80_%EB%A7%90%EB%A9%B0",
+    tags: ["perseverance", "energy"],
+  },
+  {
+    id: 336,
+    text: {
+      ko: "하늘은 사람 위에 사람을 만들지 않고, 사람 아래에 사람을 만들지 않는다.",
+      en: "Heaven creates no person above another person, and no person below another person.",
+    },
+    author: {
+      ko: "후쿠자와 유키치",
+      en: "Fukuzawa Yukichi",
+    },
+    original: "天は人の上に人を造らず人の下に人を造らず",
+    lang: "ja",
+    source: {
+      ko: "『학문의 권장』 초편, 첫 문장",
+      en: "*An Encouragement of Learning* (Gakumon no susume), section 1, first sentence",
+    },
+    year: 1872,
+    sourceUrl: "https://www.aozora.gr.jp/cards/000296/files/47061_29420.html",
+    tags: ["freedom", "preparation"],
+  },
+  {
+    id: 337,
+    text: {
+      ko: "산이 움직이는 날이 온다.",
+      en: "The day when mountains move is coming.",
+    },
+    author: {
+      ko: "요사노 아키코",
+      en: "Yosano Akiko",
+    },
+    original: "山の動く日きたる",
+    lang: "ja",
+    source: {
+      ko: "「산이 움직이는 날」(『세이토』 창간호, 1911)",
+      en: "\"The Day the Mountains Move\" (first issue of *Seitō*, 1911)",
+    },
+    year: 1911,
+    sourceUrl: "https://www.aozora.gr.jp/cards/000885/files/2557_15784.html",
+    tags: ["hope", "challenge"],
+  },
+  {
+    id: 338,
+    text: {
+      ko: "한창때는 거듭 오지 않고, 하루에 새벽은 두 번 있기 어렵다. 때를 놓치지 말고 힘써라. 세월은 사람을 기다리지 않는다.",
+      en: "The prime of life does not come twice, and one day can hardly have two dawns. While there is time, strive on; the months and years wait for no one.",
+    },
+    author: {
+      ko: "도연명",
+      en: "Tao Yuanming",
+    },
+    original: "盛年不重來，一日難再晨。 及時當勉勵，歲月不待人。",
+    lang: "lzh",
+    source: {
+      ko: "「잡시(雜詩)」 첫째 수",
+      en: "\"Miscellaneous Poems,\" no. 1",
+    },
+    year: 414,
+    circa: true,
+    sourceUrl: "https://zh.wikisource.org/wiki/%E9%9B%9C%E8%A9%A9_(%E9%99%B6%E6%B7%B5%E6%98%8E)",
+    tags: ["energy", "preparation"],
+  },
+  {
+    id: 339,
+    text: {
+      ko: "우리에게 시간이 모자란 것이 아니라, 우리가 많은 시간을 잃어버린 것이다.",
+      en: "It is not that we have a short space of time, but that we waste much of it.",
+    },
+    author: {
+      ko: "세네카",
+      en: "Seneca",
+    },
+    translator: {
+      en: "John W. Basore",
+      enUrl: "https://en.wikisource.org/wiki/On_the_shortness_of_life/Chapter_I",
+    },
+    original: "Non exiguum temporis habemus, sed multum perdidimus.",
+    lang: "la",
+    source: {
+      ko: "『인생의 짧음에 대하여』 1장 3절",
+      en: "*On the Shortness of Life* 1.3",
+    },
+    year: 49,
+    circa: true,
+    sourceUrl: "https://www.thelatinlibrary.com/sen/sen.brevita.shtml",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 340,
+    text: {
+      ko: "행복은 자유에 있고, 자유는 용기에 있다고 여겨라.",
+      en: "Judging happiness to be the fruit of freedom and freedom of valour.",
+    },
+    author: {
+      ko: "페리클레스",
+      en: "Pericles",
+    },
+    translator: {
+      en: "Richard Crawley",
+      enUrl: "https://www.gutenberg.org/cache/epub/7142/pg7142.txt",
+    },
+    original: "τὸ εὔδαιμον τὸ ἐλεύθερον, τὸ δ᾽ ἐλεύθερον τὸ εὔψυχον κρίναντες",
+    lang: "grc",
+    source: {
+      ko: "투키디데스 『펠로폰네소스 전쟁사』 2권 43장, 전사자 추도 연설",
+      en: "Thucydides, *The Peloponnesian War* 2.43, the Funeral Oration",
+    },
+    kind: "speech",
+    year: -431,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0199%3Abook%3D2%3Achapter%3D43",
+    tags: ["freedom", "fear"],
+  },
+  {
+    id: 341,
+    text: {
+      ko: "모든 사람은 본디 알기를 바란다.",
+      en: "All human beings by nature desire to know.",
+    },
+    author: {
+      ko: "아리스토텔레스",
+      en: "Aristotle",
+    },
+    original: "πάντες ἄνθρωποι τοῦ εἰδέναι ὀρέγονται φύσει.",
+    lang: "grc",
+    source: {
+      ko: "『형이상학』 1권 1장, 첫 문장 (980a)",
+      en: "*Metaphysics* 1.1, first sentence (980a)",
+    },
+    year: -340,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0051%3Abook%3D1%3Asection%3D980a",
+    tags: ["passion", "meaning"],
+  },
+  {
+    id: 342,
+    text: {
+      ko: "어떤 사람이 되고 싶은지 먼저 너 자신에게 말하라. 그런 다음 그에 맞게 할 일을 하라.",
+      en: "First, say to yourself what you would be; and then do what you have to do.",
+    },
+    author: {
+      ko: "에픽테토스",
+      en: "Epictetus",
+    },
+    translator: {
+      en: "Thomas Wentworth Higginson",
+      enUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0237%3Atext%3Ddisc%3Abook%3D3%3Achapter%3D23",
+    },
+    original: "τίς εἶναι θέλεις, σαυτῷ πρῶτον εἰπέ: εἶθ᾽ οὕτως ποίει ἃ ποιεῖς.",
+    lang: "grc",
+    source: {
+      ko: "『담화록』 3권 23장",
+      en: "*Discourses* 3.23",
+    },
+    year: 108,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0235%3Atext%3Ddisc%3Abook%3D3%3Achapter%3D23",
+    tags: ["preparation", "meaning"],
+  },
+  {
+    id: 343,
+    text: {
+      ko: "가장 좋은 복수는 그와 같은 사람이 되지 않는 것이다.",
+      en: "The best way of avenging thyself is not to become like the wrong-doer.",
+    },
+    author: {
+      ko: "마르쿠스 아우렐리우스",
+      en: "Marcus Aurelius",
+    },
+    translator: {
+      en: "George Long",
+      enUrl: "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+    },
+    original: "Ἄριστος τρόπος τοῦ ἀμύνεσθαι τὸ μὴ ἐξομοιοῦσθαι.",
+    lang: "grc",
+    source: {
+      ko: "『명상록』 6권 6",
+      en: "*Meditations* 6.6",
+    },
+    year: 175,
+    circa: true,
+    sourceUrl: "https://el.wikisource.org/wiki/%CE%A4%CE%B1_%CE%B5%CE%B9%CF%82_%CE%B5%CE%B1%CF%85%CF%84%CF%8C%CE%BD/6",
+    tags: ["freedom", "meaning"],
+  },
+  {
+    id: 344,
+    text: {
+      ko: "힘을 내야 하네. 내일은 더 나을지도 모르네. 희망은 살아 있는 이들에게 있네.",
+      en: "Take heart; perhaps tomorrow will be better. There is hope among the living.",
+    },
+    author: {
+      ko: "테오크리토스",
+      en: "Theocritus",
+    },
+    original: "θαρσεῖν χρὴ φίλε Βάττε: τάχ᾽ αὔριον ἔσσετ᾽ ἄμεινον. ἐλπίδες ἐν ζωοῖσιν",
+    lang: "grc",
+    source: {
+      ko: "『목가』 4편 41~42행, 코리돈의 말",
+      en: "*Idylls* 4.41–42, spoken by Corydon",
+    },
+    year: -270,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0228%3Atext%3DId.%3Apoem%3D4",
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 345,
+    text: {
+      ko: "내게 설 자리를 달라. 그러면 지구를 움직이겠다.",
+      en: "Give me a place to stand, and I will move the earth.",
+    },
+    author: {
+      ko: "아르키메데스",
+      en: "Archimedes",
+    },
+    original: "δῶς μοι πᾶ στῶ καὶ τὰν γᾶν κινάσω.",
+    lang: "grc",
+    source: {
+      ko: "파포스 『수학 집성』 8권이 전하는 말",
+      en: "Quoted by Pappus of Alexandria, *Synagoge* (Collection), book 8",
+    },
+    kind: "testimony",
+    year: -250,
+    circa: true,
+    sourceUrl: "https://en.wikiquote.org/wiki/Archimedes",
+    cited: true,
+    tags: ["challenge", "energy"],
+  },
+  {
+    id: 346,
+    text: {
+      ko: "바랄 수 없는 것을 바라지 않으면, 찾아내지 못할 것이다.",
+      en: "If one does not hope for the unhoped-for, one will not find it.",
+    },
+    author: {
+      ko: "헤라클레이토스",
+      en: "Heraclitus",
+    },
+    original: "ἐὰν μὴ ἔλπηται ἀνέλπιστον, οὐκ ἐξευρήσει",
+    lang: "grc",
+    source: {
+      ko: "단편 B18",
+      en: "Fragment B18",
+    },
+    year: -500,
+    circa: true,
+    sourceUrl: "https://en.wikiquote.org/wiki/Heraclitus",
+    cited: true,
+    tags: ["hope", "challenge"],
+  },
+  {
+    id: 347,
+    text: {
+      ko: "서재에 정원까지 있다면, 모자란 것은 아무것도 없을 것이다.",
+      en: "If you have a garden in your library, nothing will be lacking.",
+    },
+    author: {
+      ko: "키케로",
+      en: "Cicero",
+    },
+    original: "si hortum in bibliotheca habes, deerit nihil.",
+    lang: "la",
+    source: {
+      ko: "바로에게 보낸 편지, 『친구들에게 보낸 편지』 9권 4",
+      en: "Letter to Varro, *Letters to Friends* 9.4",
+    },
+    kind: "letter",
+    year: -46,
+    sourceUrl: "https://www.thelatinlibrary.com/cicero/fam9.shtml",
+    tags: ["meaning"],
+  },
+  {
+    id: 348,
+    text: {
+      ko: "어려운 때에 평정한 마음을 지킬 것을 기억하라.",
+      en: "Remember to keep a level mind when the way is steep.",
+    },
+    author: {
+      ko: "호라티우스",
+      en: "Horace",
+    },
+    original: "Aequam memento rebus in arduis / servare mentem",
+    lang: "la",
+    source: {
+      ko: "『송가』 2권 3",
+      en: "*Odes* 2.3",
+    },
+    year: -23,
+    sourceUrl: "https://www.thelatinlibrary.com/horace/carm2.shtml",
+    tags: ["challenge", "despair"],
+  },
+  {
+    id: 349,
+    text: {
+      ko: "작은 불씨 하나에 큰 불길이 뒤따른다.",
+      en: "A little spark is followed by great flame.",
+    },
+    author: {
+      ko: "단테 알리기에리",
+      en: "Dante Alighieri",
+    },
+    translator: {
+      en: "Henry Wadsworth Longfellow",
+      enUrl: "https://www.gutenberg.org/cache/epub/1004/pg1004.txt",
+    },
+    original: "Poca favilla gran fiamma seconda",
+    lang: "it",
+    source: {
+      ko: "『신곡』 천국편 1곡 34행",
+      en: "*Divine Comedy*, Paradiso 1.34",
+    },
+    year: 1320,
+    circa: true,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1012/pg1012.txt",
+    tags: ["energy", "hope"],
+  },
+  {
+    id: 350,
+    text: {
+      ko: "스승을 뛰어넘지 못하는 제자는 딱한 제자다.",
+      en: "He is a poor disciple who does not excel his master.",
+    },
+    author: {
+      ko: "레오나르도 다 빈치",
+      en: "Leonardo da Vinci",
+    },
+    translator: {
+      en: "Jean Paul Richter",
+      enUrl: "https://www.gutenberg.org/cache/epub/5000/pg5000.txt",
+    },
+    original: "Tristo è quel discepolo che non avanza il suo maestro.",
+    lang: "it",
+    source: {
+      ko: "수기, 포스터 코덱스 III",
+      en: "Notebooks, Codex Forster III",
+    },
+    kind: "diary",
+    year: 1493,
+    circa: true,
+    sourceUrl: "https://it.wikiquote.org/wiki/Leonardo_da_Vinci",
+    cited: true,
+    tags: ["challenge", "success"],
+  },
+  {
+    id: 351,
+    text: {
+      ko: "많이 읽고 많이 다니는 사람은 많이 보고 많이 안다.",
+      en: "He who reads much and travels much sees and knows a great deal.",
+    },
+    author: {
+      ko: "미겔 데 세르반테스",
+      en: "Miguel de Cervantes",
+    },
+    translator: {
+      en: "John Ormsby",
+      enUrl: "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+    },
+    original: "el que lee mucho y anda mucho, vee mucho y sabe mucho",
+    lang: "es",
+    source: {
+      ko: "『돈키호테』 2부 25장, 돈키호테의 말",
+      en: "*Don Quixote*, part 2, ch. 25, spoken by Don Quixote",
+    },
+    year: 1615,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2000/pg2000.txt",
+    tags: ["preparation", "energy"],
+  },
+  {
+    id: 352,
+    text: {
+      ko: "오늘은 언제나 아직이다.",
+      en: "Today is always still.",
+    },
+    author: {
+      ko: "안토니오 마차도",
+      en: "Antonio Machado",
+    },
+    original: "Hoy es siempre todavía.",
+    lang: "es",
+    source: {
+      ko: "『새로운 노래』, 「격언과 노래」 8",
+      en: "*New Songs* (Nuevas canciones), \"Proverbs and Songs\" 8",
+    },
+    year: 1924,
+    sourceUrl: "https://es.wikiquote.org/wiki/Antonio_Machado",
+    cited: true,
+    tags: ["hope", "energy"],
+  },
+  {
+    id: 353,
+    text: {
+      ko: "삶에서는 규칙적이고 시민처럼 평범하라. 그래야 작품에서 거세고 독창적일 수 있다.",
+      en: "Be regular in your life and ordinary like a bourgeois, so that you may be violent and original in your works.",
+    },
+    author: {
+      ko: "귀스타브 플로베르",
+      en: "Gustave Flaubert",
+    },
+    original: "soyez réglé dans votre vie et ordinaire comme un bourgeois, afin d’être violent et original dans vos œuvres.",
+    lang: "fr",
+    source: {
+      ko: "테넌트 부인에게 보낸 편지, 1876년 12월 25일",
+      en: "Letter to Madame Tennant, 25 December 1876",
+    },
+    kind: "letter",
+    year: 1876,
+    sourceUrl: "https://fr.wikisource.org/wiki/Correspondance_de_Gustave_Flaubert/Tome_7/1628",
+    tags: ["passion", "preparation"],
+  },
+  {
+    id: 354,
+    text: {
+      ko: "내 직업이자 내 기술은, 사는 것이다.",
+      en: "My trade and art is to live.",
+    },
+    author: {
+      ko: "미셸 드 몽테뉴",
+      en: "Michel de Montaigne",
+    },
+    translator: {
+      en: "Charles Cotton",
+      enUrl: "https://www.gutenberg.org/cache/epub/3600/pg3600.txt",
+    },
+    original: "Mon mestier et mon art, c’est vivre.",
+    lang: "fr",
+    source: {
+      ko: "『수상록』 2권 6장 「연습에 대하여」",
+      en: "*Essays* 2.6, \"Use Makes Perfect\"",
+    },
+    year: 1590,
+    circa: true,
+    sourceUrl: "https://fr.wikisource.org/wiki/Essais/Livre_II/Chapitre_6",
+    tags: ["meaning", "passion"],
+  },
+  {
+    id: 355,
+    text: {
+      ko: "마음에는 이성이 알지 못하는 저만의 까닭이 있다.",
+      en: "The heart has its reasons, which reason does not know.",
+    },
+    author: {
+      ko: "블레즈 파스칼",
+      en: "Blaise Pascal",
+    },
+    translator: {
+      en: "William Finlayson Trotter",
+      enUrl: "https://www.gutenberg.org/cache/epub/18269/pg18269.txt",
+    },
+    original: "Le cœur a ses raisons que la raison ne connaît point.",
+    lang: "fr",
+    source: {
+      ko: "『팡세』 단장 277 (브룅슈빅판)",
+      en: "*Pensées* 277 (Brunschvicg)",
+    },
+    year: 1670,
+    sourceUrl: "https://fr.wikiquote.org/wiki/Blaise_Pascal",
+    cited: true,
+    tags: ["passion", "meaning"],
+  },
+  {
+    id: 356,
+    text: {
+      ko: "목적지를 모르는 사람은 길을 가질 수 없다. 평생 같은 동그라미를 맴돌게 된다.",
+      en: "Whoever does not know the goal cannot have the way, and will trot around the same circle all life long.",
+    },
+    author: {
+      ko: "크리스티안 모르겐슈테른",
+      en: "Christian Morgenstern",
+    },
+    original: "Wer vom Ziel nicht weiß, / kann den Weg nicht haben, / wird im selben Kreis / all sein Leben traben.",
+    lang: "de",
+    source: {
+      ko: "『우리는 길을 찾았다』(1914) 40쪽",
+      en: "*Wir fanden einen Pfad* (We Found a Path, 1914), p. 40",
+    },
+    year: 1914,
+    sourceUrl: "https://de.wikiquote.org/wiki/Christian_Morgenstern",
+    cited: true,
+    tags: ["preparation", "meaning"],
+  },
+  {
+    id: 357,
+    text: {
+      ko: "이제부터 나는 행운을 바라지 않는다. 나 자신이 행운이다.",
+      en: "Henceforth I ask not good-fortune, I myself am good-fortune.",
+    },
+    author: {
+      ko: "월트 휘트먼",
+      en: "Walt Whitman",
+    },
+    original: "Henceforth I ask not good-fortune, I myself am good-fortune",
+    lang: "en",
+    source: {
+      ko: "『풀잎』 「열린 길의 노래」 1",
+      en: "*Leaves of Grass*, \"Song of the Open Road,\" 1",
+    },
+    year: 1856,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1322/pg1322.txt",
+    tags: ["freedom", "energy"],
+  },
+  {
+    id: 358,
+    text: {
+      ko: "자주, 오래 생각할수록 늘 새롭고 더 큰 감탄과 경외로 마음을 채우는 것이 둘 있다. 내 머리 위의 별이 빛나는 하늘과 내 안의 도덕 법칙이다.",
+      en: "Two things fill the mind with ever new and increasing admiration and awe, the oftener and the more steadily we reflect on them: the starry heavens above and the moral law within.",
+    },
+    author: {
+      ko: "임마누엘 칸트",
+      en: "Immanuel Kant",
+    },
+    translator: {
+      en: "Thomas Kingsmill Abbott",
+      enUrl: "https://www.gutenberg.org/cache/epub/5683/pg5683.txt",
+    },
+    original: "Zwei Dinge erfüllen das Gemüt mit immer neuer und zunehmender Bewunderung und Ehrfurcht, je öfter und anhaltender sich das Nachdenken damit beschäftigt: Der bestirnte Himmel über mir, und das moralische Gesetz in mir.",
+    lang: "de",
+    source: {
+      ko: "『실천이성비판』 맺음말",
+      en: "*Critique of Practical Reason*, Conclusion",
+    },
+    year: 1788,
+    sourceUrl: "https://de.wikiquote.org/wiki/Immanuel_Kant",
+    cited: true,
+    tags: ["meaning"],
+  },
+  {
+    id: 359,
+    text: {
+      ko: "벗을 얻는 유일한 길은 스스로 벗이 되는 것이다.",
+      en: "the only way to have a friend is to be one.",
+    },
+    author: {
+      ko: "랠프 월도 에머슨",
+      en: "Ralph Waldo Emerson",
+    },
+    original: "the only way to have a friend is to be one.",
+    lang: "en",
+    source: {
+      ko: "『에세이 1집』 「우정」",
+      en: "*Essays: First Series*, \"Friendship\"",
+    },
+    year: 1841,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2944/pg2944.txt",
+    tags: ["challenge", "meaning"],
+  },
+  {
+    id: 360,
+    text: {
+      ko: "할 수 있다는 증거는 하나뿐이다. 하는 것이다.",
+      en: "For ability there is only one proof: doing.",
+    },
+    author: {
+      ko: "마리 폰 에브너에셴바흐",
+      en: "Marie von Ebner-Eschenbach",
+    },
+    original: "Für das Können gibt es nur einen Beweis: das Tun",
+    lang: "de",
+    source: {
+      ko: "『아포리즘』",
+      en: "*Aphorisms* (Aphorismen)",
+    },
+    year: 1880,
+    sourceUrl: "https://de.wikiquote.org/wiki/Marie_von_Ebner-Eschenbach",
+    cited: true,
+    tags: ["energy", "success"],
+  },
+  {
+    id: 361,
+    text: {
+      ko: "덕 앞에 신들은 땀을 놓았다. 거기 이르는 길은 멀고 가파르며 처음에는 거칠다. 그러나 꼭대기에 닿으면, 그때는 쉬워진다.",
+      en: "Before virtue the gods have placed sweat. The road to her is long and steep, and rough at first; but when you reach the top, then she is easy.",
+    },
+    author: {
+      ko: "헤시오도스",
+      en: "Hesiod",
+    },
+    original: "τῆς δ᾽ ἀρετῆς ἱδρῶτα θεοὶ προπάροιθεν ἔθηκαν / ἀθάνατοι: μακρὸς δὲ καὶ ὄρθιος οἶμος ἐς αὐτὴν / καὶ τρηχὺς τὸ πρῶτον: ἐπὴν δ᾽ εἰς ἄκρον ἵκηται, / ῥηιδίη δὴ ἔπειτα πέλει",
+    lang: "grc",
+    source: {
+      ko: "『일과 날』 289~292행",
+      en: "*Works and Days* 289–292",
+    },
+    year: -700,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0131%3Acard%3D286",
+    tags: ["perseverance", "challenge"],
+  },
+  {
+    id: 362,
+    text: {
+      ko: "내가 나를 아낀다. 외로울수록, 벗이 없을수록, 기댈 데가 없을수록, 나는 더욱 나 자신을 존중할 것이다.",
+      en: "I care for myself. The more solitary, the more friendless, the more unsustained I am, the more I will respect myself.",
+    },
+    author: {
+      ko: "샬럿 브론테",
+      en: "Charlotte Brontë",
+    },
+    original: "I care for myself. The more solitary, the more friendless, the more unsustained I am, the more I will respect myself.",
+    lang: "en",
+    source: {
+      ko: "『제인 에어』 27장, 제인의 속말",
+      en: "*Jane Eyre*, ch. 27, Jane's inner voice",
+    },
+    year: 1847,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1260/pg1260.txt",
+    tags: ["freedom", "despair"],
+  },
+  {
+    id: 363,
+    text: {
+      ko: "지성의 목소리는 나지막하지만, 귀 기울이게 할 때까지 쉬지 않는다.",
+      en: "The voice of the intellect is quiet, but it does not rest until it has gained a hearing.",
+    },
+    author: {
+      ko: "지그문트 프로이트",
+      en: "Sigmund Freud",
+    },
+    original: "die Stimme des Intellekts ist leise, aber sie ruht nicht, ehe sie sich Gehör geschafft hat.",
+    lang: "de",
+    source: {
+      ko: "『환상의 미래』 10장",
+      en: "*The Future of an Illusion*, ch. 10",
+    },
+    year: 1927,
+    sourceUrl: "https://de.wikiquote.org/wiki/Sigmund_Freud",
+    cited: true,
+    tags: ["perseverance", "hope"],
+  },
+  {
+    id: 364,
+    text: {
+      ko: "그 누구도, 내가 그를 미워하게 만들어 내 영혼을 옹졸하고 비천하게 만들도록 두지 않으리라.",
+      en: "I would permit no man, no matter what his colour might be, to narrow and degrade my soul by making me hate him.",
+    },
+    author: {
+      ko: "부커 T. 워싱턴",
+      en: "Booker T. Washington",
+    },
+    original: "I would permit no man, no matter what his colour might be, to narrow and degrade my soul by making me hate him.",
+    lang: "en",
+    source: {
+      ko: "『노예의 굴레를 벗고』 11장",
+      en: "*Up from Slavery*, ch. 11",
+    },
+    year: 1901,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/2376/pg2376.txt",
+    tags: ["freedom", "challenge"],
+  },
+  {
+    id: 365,
+    text: {
+      ko: "풀의 눈부심, 꽃의 영광이 있던 그 시간을 무엇도 되돌려 줄 수 없다 해도, 우리는 슬퍼하지 않고, 오히려 뒤에 남은 것에서 힘을 찾으리라.",
+      en: "Though nothing can bring back the hour / Of splendour in the grass, of glory in the flower; / We will grieve not, rather find / Strength in what remains behind.",
+    },
+    author: {
+      ko: "윌리엄 워즈워스",
+      en: "William Wordsworth",
+    },
+    original: "Though nothing can bring back the hour / Of splendour in the grass, of glory in the flower; / We will grieve not, rather find / Strength in what remains behind",
+    lang: "en",
+    source: {
+      ko: "「어린 시절을 회상하고 영생불멸을 깨닫는 노래(송시)」",
+      en: "\"Ode: Intimations of Immortality from Recollections of Early Childhood\"",
+    },
+    year: 1807,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/8824/pg8824.txt",
+    tags: ["despair", "hope"],
+  },
+  {
+    id: 366,
+    text: {
+      ko: "사랑으로만, 오직 사랑으로만 삶은 지탱되고 움직인다.",
+      en: "Only by it, only by love is life held together and moved.",
+    },
+    author: {
+      ko: "이반 투르게네프",
+      en: "Ivan Turgenev",
+    },
+    original: "Только ею, только любовью держится и движется жизнь.",
+    lang: "ru",
+    source: {
+      ko: "산문시 「참새」, 1878년 4월",
+      en: "Prose poem \"The Sparrow,\" April 1878",
+    },
+    year: 1878,
+    sourceUrl: "https://ru.wikisource.org/wiki/%D0%92%D0%BE%D1%80%D0%BE%D0%B1%D0%B5%D0%B9_(%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2)",
+    tags: ["meaning", "fear"],
+  },
+  {
+    id: 367,
+    text: {
+      ko: "자연의 법칙에 어긋나지 않는다면, 참이기에는 너무 놀라운 것이란 없다.",
+      en: "Nothing is too wonderful to be true, if it be consistent with the laws of nature.",
+    },
+    author: {
+      ko: "마이클 패러데이",
+      en: "Michael Faraday",
+    },
+    original: "Nothing is too wonderful to be true, if it be consistent with the laws of nature",
+    lang: "en",
+    source: {
+      ko: "실험 일지 10040번, 1849년 3월 19일",
+      en: "Laboratory journal, entry 10,040, 19 March 1849",
+    },
+    kind: "diary",
+    year: 1849,
+    sourceUrl: "https://en.wikiquote.org/wiki/Michael_Faraday",
+    cited: true,
+    tags: ["passion", "hope"],
+  },
+  {
+    id: 368,
+    text: {
+      ko: "재능은 고요 속에서 자라고, 인격은 세상의 물결 속에서 자란다.",
+      en: "A talent is formed in stillness, a character in the stream of the world.",
+    },
+    author: {
+      ko: "요한 볼프강 폰 괴테",
+      en: "Johann Wolfgang von Goethe",
+    },
+    original: "Es bildet ein Talent sich in der Stille, ein Charakter in dem Strom der Welt.",
+    lang: "de",
+    source: {
+      ko: "희곡 『토르콰토 타소』 1막 2장, 레오노레의 대사",
+      en: "*Torquato Tasso*, act 1, scene 2, spoken by Leonore",
+    },
+    year: 1790,
+    sourceUrl: "https://de.wikiquote.org/wiki/Johann_Wolfgang_von_Goethe",
+    cited: true,
+    tags: ["preparation", "challenge"],
+  },
+  {
+    id: 369,
+    text: {
+      ko: "있는 그대로의 우리가 되는 것, 그리고 될 수 있는 우리가 되는 것, 그것이 삶의 유일한 목적이다.",
+      en: "To be what we are, and to become what we are capable of becoming, is the only end of life.",
+    },
+    author: {
+      ko: "로버트 루이스 스티븐슨",
+      en: "Robert Louis Stevenson",
+    },
+    original: "To be what we are, and to become what we are capable of becoming, is the only end of life.",
+    lang: "en",
+    source: {
+      ko: "『사람과 책에 대한 친근한 연구』 「헨리 데이비드 소로」",
+      en: "*Familiar Studies of Men and Books*, \"Henry David Thoreau\"",
+    },
+    year: 1880,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/425/pg425.txt",
+    tags: ["meaning", "freedom"],
+  },
+  {
+    id: 370,
+    text: {
+      ko: "사람은 고난을 겪으며 배운다.",
+      en: "Man by Suffering shall Learn.",
+    },
+    author: {
+      ko: "아이스킬로스",
+      en: "Aeschylus",
+    },
+    translator: {
+      en: "Gilbert Murray",
+      enUrl: "https://www.gutenberg.org/cache/epub/14417/pg14417.txt",
+    },
+    original: "πάθει μάθος",
+    lang: "grc",
+    source: {
+      ko: "『아가멤논』 177행, 장로들의 합창",
+      en: "*Agamemnon* 177, the chorus of elders",
+    },
+    year: -458,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0003%3Acard%3D176",
+    tags: ["despair", "perseverance"],
+  },
+  {
+    id: 371,
+    text: {
+      ko: "세상에 웃음과 좋은 기분만큼 막을 길 없이 옮는 것은 없다.",
+      en: "there is nothing in the world so irresistibly contagious as laughter and good-humour.",
+    },
+    author: {
+      ko: "찰스 디킨스",
+      en: "Charles Dickens",
+    },
+    original: "there is nothing in the world so irresistibly contagious as laughter and good-humour.",
+    lang: "en",
+    source: {
+      ko: "『크리스마스 캐럴』 3절",
+      en: "*A Christmas Carol*, Stave Three",
+    },
+    year: 1843,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/46/pg46.txt",
+    tags: ["energy", "hope"],
+  },
+  {
+    id: 372,
+    text: {
+      ko: "땅은 하늘로 가득하고, 흔한 떨기나무마다 신으로 불타고 있다. 그러나 보는 이만이 신발을 벗는다.",
+      en: "Earth’s crammed with heaven, / And every common bush afire with God: / But only he who sees, takes off his shoes.",
+    },
+    author: {
+      ko: "엘리자베스 배럿 브라우닝",
+      en: "Elizabeth Barrett Browning",
+    },
+    original: "Earth’s crammed with heaven, / And every common bush afire with God: / But only he who sees, takes off his shoes",
+    lang: "en",
+    source: {
+      ko: "『오로라 리』 7권",
+      en: "*Aurora Leigh*, book 7",
+    },
+    year: 1856,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/56621/pg56621.txt",
+    tags: ["meaning"],
+  },
+  {
+    id: 373,
+    text: {
+      ko: "네가 어떤 사람인지 배우고, 그런 사람이 되어라.",
+      en: "Learn what you are, and become it.",
+    },
+    author: {
+      ko: "핀다로스",
+      en: "Pindar",
+    },
+    original: "γένοι᾽ οἷος ἐσσὶ μαθών",
+    lang: "grc",
+    source: {
+      ko: "『피티아 송가』 2번 72행",
+      en: "*Pythian Odes* 2.72",
+    },
+    year: -470,
+    circa: true,
+    sourceUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0161%3Abook%3DP.%3Apoem%3D2",
+    tags: ["meaning", "freedom"],
+  },
+  {
+    id: 374,
+    text: {
+      ko: "운명은 우연의 문제가 아니라 선택의 문제다. 기다릴 것이 아니라 이루어 낼 것이다.",
+      en: "Destiny is not a matter of chance; it is a matter of choice. It is not a thing to be waited for; it is a thing to be achieved.",
+    },
+    author: {
+      ko: "윌리엄 제닝스 브라이언",
+      en: "William Jennings Bryan",
+    },
+    original: "Destiny is not a matter of chance; it is a matter of choice. It is not a thing to be waited for; it is a thing to be achieved.",
+    lang: "en",
+    source: {
+      ko: "연설 「미국의 사명」, 1899년 2월 22일 워싱턴",
+      en: "\"America's Mission,\" speech in Washington, D.C., 22 February 1899",
+    },
+    kind: "speech",
+    year: 1899,
+    sourceUrl: "https://en.wikiquote.org/wiki/William_Jennings_Bryan",
+    cited: true,
+    tags: ["challenge", "freedom"],
+  },
+  {
+    id: 375,
+    text: {
+      ko: "배움에는 끝이 없다.",
+      en: "There is no end to learning.",
+    },
+    author: {
+      ko: "로베르트 슈만",
+      en: "Robert Schumann",
+    },
+    original: "Es ist des Lernens kein Ende.",
+    lang: "de",
+    source: {
+      ko: "『음악의 집과 삶의 규칙』",
+      en: "*Musical House-Rules and Life-Maxims* (Musikalische Haus- und Lebensregeln)",
+    },
+    year: 1850,
+    sourceUrl: "https://de.wikiquote.org/wiki/Robert_Schumann",
+    cited: true,
+    tags: ["preparation", "perseverance"],
+  },
+  {
+    id: 376,
+    text: {
+      ko: "우리 가운데 누구도 평생 잔잔한 물 위에만 있으리라 기대하지 않는다.",
+      en: "We none of us expect to be in smooth water all our days.",
+    },
+    author: {
+      ko: "제인 오스틴",
+      en: "Jane Austen",
+    },
+    original: "We none of us expect to be in smooth water all our days.",
+    lang: "en",
+    source: {
+      ko: "『설득』 8장, 크로프트 부인의 말",
+      en: "*Persuasion*, ch. 8, spoken by Mrs. Croft",
+    },
+    year: 1817,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/105/pg105.txt",
+    tags: ["challenge", "fear"],
+  },
+  {
+    id: 377,
+    text: {
+      ko: "하루의 질을 바꾸는 것, 그것이 가장 높은 예술이다.",
+      en: "To affect the quality of the day, that is the highest of arts.",
+    },
+    author: {
+      ko: "헨리 데이비드 소로",
+      en: "Henry David Thoreau",
+    },
+    original: "To affect the quality of the day, that is the highest of arts.",
+    lang: "en",
+    source: {
+      ko: "『월든』 2장 「나는 어디서, 무엇을 위해 살았는가」",
+      en: "*Walden*, ch. 2, \"Where I Lived, and What I Lived For\"",
+    },
+    year: 1854,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+    tags: ["meaning", "energy"],
+  },
+  {
+    id: 378,
+    text: {
+      ko: "우리 마음이 준비되었다면, 모든 것이 준비된 것이다.",
+      en: "All things are ready, if our minds be so.",
+    },
+    author: {
+      ko: "윌리엄 셰익스피어",
+      en: "William Shakespeare",
+    },
+    original: "All things are ready, if our minds be so.",
+    lang: "en",
+    source: {
+      ko: "『헨리 5세』 4막 3장, 헨리 왕의 대사",
+      en: "*Henry V*, act 4, scene 3, spoken by King Henry",
+    },
+    year: 1599,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/1521/pg1521.txt",
+    tags: ["preparation", "fear"],
+  },
+  {
+    id: 379,
+    text: {
+      ko: "용기는 평화를 내주는 대가로 삶이 요구하는 값이다.",
+      en: "Courage is the price that Life exacts for granting peace.",
+    },
+    author: {
+      ko: "아멜리아 이어하트",
+      en: "Amelia Earhart",
+    },
+    original: "Courage is the price that Life exacts for granting peace.",
+    lang: "en",
+    source: {
+      ko: "시 「용기」",
+      en: "Poem, \"Courage\"",
+    },
+    year: 1928,
+    circa: true,
+    sourceUrl: "https://en.wikiquote.org/wiki/Amelia_Earhart",
+    cited: true,
+    tags: ["fear", "freedom"],
+  },
+  {
+    id: 380,
+    text: {
+      ko: "나는 나를 속여 스스로를 혐오하느니, 남들의 비웃음을 살지라도 나 자신에게 진실하고 싶다.",
+      en: "I prefer to be true to myself, even at the hazard of incurring the ridicule of others, rather than to be false, and incur my own abhorrence.",
+    },
+    author: {
+      ko: "프레더릭 더글러스",
+      en: "Frederick Douglass",
+    },
+    original: "I prefer to be true to myself, even at the hazard of incurring the ridicule of others, rather than to be false, and incur my own abhorrence.",
+    lang: "en",
+    source: {
+      ko: "『미국 노예, 프레더릭 더글러스의 삶에 관한 이야기』 5장",
+      en: "*Narrative of the Life of Frederick Douglass*, ch. 5",
+    },
+    year: 1845,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/23/pg23.txt",
+    tags: ["freedom", "fear"],
+  },
+  {
+    id: 381,
+    text: {
+      ko: "시월이 있는 세상에 살고 있어서 정말 기뻐요.",
+      en: "I’m so glad I live in a world where there are Octobers.",
+    },
+    author: {
+      ko: "루시 모드 몽고메리",
+      en: "L. M. Montgomery",
+    },
+    original: "I’m so glad I live in a world where there are Octobers.",
+    lang: "en",
+    source: {
+      ko: "『빨간 머리 앤』 16장, 앤의 말",
+      en: "*Anne of Green Gables*, ch. 16, spoken by Anne",
+    },
+    year: 1908,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/45/pg45.txt",
+    tags: ["energy", "hope"],
+  },
+  {
+    id: 382,
+    text: {
+      ko: "천사들이 날 수 있는 것은 스스로를 가볍게 여길 줄 알기 때문이다.",
+      en: "Angels can fly because they can take themselves lightly.",
+    },
+    author: {
+      ko: "G. K. 체스터턴",
+      en: "G. K. Chesterton",
+    },
+    original: "Angels can fly because they can take themselves lightly.",
+    lang: "en",
+    source: {
+      ko: "『정통』 7장 「영원한 혁명」",
+      en: "*Orthodoxy*, ch. 7, \"The Eternal Revolution\"",
+    },
+    year: 1908,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/16769/pg16769.txt",
+    tags: ["freedom"],
+  },
+  {
+    id: 383,
+    text: {
+      ko: "아름다움을 위해 가진 것을 모두 써라. 그것을 사고, 결코 값을 헤아리지 마라.",
+      en: "Spend all you have for loveliness, / Buy it and never count the cost.",
+    },
+    author: {
+      ko: "세라 티즈데일",
+      en: "Sara Teasdale",
+    },
+    original: "Spend all you have for loveliness, / Buy it and never count the cost",
+    lang: "en",
+    source: {
+      ko: "『사랑의 노래』 「맞바꿈(Barter)」",
+      en: "*Love Songs*, \"Barter\"",
+    },
+    year: 1917,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/442/pg442.txt",
+    tags: ["passion", "energy"],
+  },
+  {
+    id: 384,
+    text: {
+      ko: "우리의 처지가 새로우니, 우리는 새롭게 생각하고 새롭게 행동해야 한다.",
+      en: "As our case is new, so we must think anew, and act anew.",
+    },
+    author: {
+      ko: "에이브러햄 링컨",
+      en: "Abraham Lincoln",
+    },
+    original: "As our case is new, so we must think anew, and act anew.",
+    lang: "en",
+    source: {
+      ko: "의회에 보낸 연례 교서, 1862년 12월 1일",
+      en: "Annual Message to Congress, 1 December 1862",
+    },
+    kind: "speech",
+    year: 1862,
+    sourceUrl: "https://en.wikiquote.org/wiki/Abraham_Lincoln",
+    cited: true,
+    tags: ["challenge", "energy"],
+  },
+  {
+    id: 385,
+    text: {
+      ko: "자연과 함께 걸을 때마다 사람은 구한 것보다 훨씬 많은 것을 받는다.",
+      en: "in every walk with Nature one receives far more than he seeks.",
+    },
+    author: {
+      ko: "존 뮤어",
+      en: "John Muir",
+    },
+    original: "in every walk with Nature one receives far more than he seeks.",
+    lang: "en",
+    source: {
+      ko: "『가파른 산길(Steep Trails)』 9장",
+      en: "*Steep Trails*, ch. 9",
+    },
+    year: 1918,
+    sourceUrl: "https://www.gutenberg.org/cache/epub/326/pg326.txt",
+    tags: ["energy", "meaning"],
+  },
+  {
+    id: 386,
+    text: {
+      ko: "서두를 필요 없다. 반짝일 필요 없다. 자기 자신 말고는 그 누구도 될 필요 없다.",
+      en: "No need to hurry. No need to sparkle. No need to be anybody but oneself.",
+    },
+    author: {
+      ko: "버지니아 울프",
+      en: "Virginia Woolf",
+    },
+    original: "No need to hurry. No need to sparkle. No need to be anybody but oneself.",
+    lang: "en",
+    source: {
+      ko: "『자기만의 방』 1장",
+      en: "*A Room of One's Own*, ch. 1",
+    },
+    year: 1929,
+    sourceUrl: "https://en.wikiquote.org/wiki/Virginia_Woolf",
+    cited: true,
+    tags: ["freedom", "meaning"],
   },
 ];
