@@ -12,6 +12,7 @@ module.exports = [
     pillar: "A",
     approved: true, // 2026-12-31 Max
     when: "2027-01-02",
+    url: "https://www.instagram.com/p/Dhqf52BGRF_/",
     caption: `은나라를 세운 탕왕은 이 글을 세숫대야에 새겨 두었다.
 
 원문은 아홉 글자다. 새로울 신(新)이 세 번 들어간다.
