@@ -17,7 +17,7 @@ motimoti 를 실제 사용자에게 내놓기 전에 할 일. Max 와 하나씩 
 | 네이버 검색 등록 | **끝** — 소유 확인, sitemap 제출, 첫 화면 수집 요청 (2027-01-01) |
 | 인스타그램 | **돌아가는 중** — 매주 토요일 자동 게시, 1월분 승인됨. [PROMOTION_PLAN.md](PROMOTION_PLAN.md) |
 | 소셜 미디어 다음 단계 | **정리됨, 정할 것 4가지** — 스레드 동시 게시(추천 1순위)·릴스·필사 한 장·판권면 한 줄. [SOCIAL_MEDIA_STRATEGY.md](SOCIAL_MEDIA_STRATEGY.md) |
-| 첫 공개 글 (C1-3) | 아직 |
+| 첫 공개 글 (C1-3) | **초안 준비됨** — 디스콰이엇 → GeekNews → 독서 커뮤니티 순서, 엮은이 Max K. 이름으로. [docs/drafts/community-posts.md](docs/drafts/community-posts.md) |
 | 크롬 익스텐션 스토어 등록 (C2) | 아직 |
 | 나만의 명언 · AI 대화 (PLANNING 9장) | 시작 안 함 — 로그인 횟수(Umami `login`)를 보고 정한다 |
 
@@ -314,7 +314,7 @@ motimoti 를 실제 사용자에게 내놓기 전에 할 일. Max 와 하나씩 
   - **지우면 등록이 풀리는 것**: Cloudflare 의 TXT `google-site-verification`, `index.html` 의 `naver-site-verification` 태그
   - 명언을 더해도 다시 낼 것은 없다 — sitemap 은 배포 때 저절로 늘고, 검색 엔진이 다시 읽어 간다
   - [ ] 1월 중순에 한 번 보기 — 구글 「Pages」의 등록된 쪽 수, 네이버 「리포트」
-- [ ] 3. **만든 것을 보여 주는 곳에 첫 글** — 디스콰이엇(disquiet.io) 또는 GeekNews 「Show GN」. 너그럽고 의견이 잘 달린다(GeekNews 는 PC 로 많이 본다)
+- [ ] 3. (초안 2027-01-01 — docs/drafts/community-posts.md. 엮은이 Max K. 이름, AI 와 함께 만든 것을 밝힘, 저장소 링크는 넣지 않음) **만든 것을 보여 주는 곳에 첫 글** — 디스콰이엇(disquiet.io) 또는 GeekNews 「Show GN」. 너그럽고 의견이 잘 달린다(GeekNews 는 PC 로 많이 본다)
 - [ ] 4. **책을 좋아하는 사람들이 있는 곳** — 독서 커뮤니티, 북스타그램, 베트남은 페이스북 독서 그룹. 「앱을 만들었어요」가 아니라 **명언 한 줄 + 그 문장이 나온 자리(해설) + 끝에 링크**. 천천히, 한 곳씩
 - 아껴 둘 곳: Product Hunt · Hacker News(Show HN) · Reddit — 영어권이고 사실상 한 번뿐인 기회. 영어권 반응이 보일 때(D9)
 
